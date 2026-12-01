@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef } from 'react';
+import { useId, useRef } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFocusTrap } from '@/lib/useFocusTrap';
+import { useBackdropClose, useEscapeStack } from '@/lib/useEscapeStack';
 
 // Modal shell reutilizable. Cierra en Esc + click fuera; atrapa el foco
 // dentro del diálogo y lo restaura al cerrar (useFocusTrap).
@@ -19,13 +20,9 @@ export function Modal({
   const titleId = useId();
   useFocusTrap(panelRef, true);
 
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
-    }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  // Solo la capa de arriba responde a Escape (ver useEscapeStack).
+  useEscapeStack(onClose);
+  const fondo = useBackdropClose(onClose);
 
   const sizeCls = {
     sm: 'max-w-sm',
@@ -36,19 +33,28 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-background/70 backdrop-blur-sm flex items-center justify-center p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      className="fixed inset-0 z-50 bg-foreground/30 dark:bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
+      {...fondo}
     >
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={cn('modal-in bg-card border border-border text-foreground rounded-2xl shadow-elev-3 w-full p-5 max-h-[85vh] sm:max-h-[90vh] overflow-y-auto', sizeCls)}
+        className={cn(
+          // En teléfono es una hoja inferior a todo el ancho; desde `sm` es un diálogo centrado.
+          'modal-in bg-card border border-border text-foreground rounded-t-2xl sm:rounded-2xl shadow-elev-3 w-full p-5 sm:p-6 max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto',
+          sizeCls,
+        )}
       >
-        <div className="flex items-center justify-between mb-3">
-          <h3 id={titleId} className="text-lg font-semibold">{title}</h3>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="text-muted-foreground hover:text-foreground transition-colors">
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <h3 id={titleId} className="text-lg font-medium tracking-tight">{title}</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar"
+            className="-mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -60,7 +66,7 @@ export function Modal({
 
 export function ModalFooter({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex justify-end gap-2 pt-3 mt-3 border-t border-border">
+    <div className="flex flex-col-reverse gap-2 pt-4 mt-4 border-t border-border sm:flex-row sm:justify-end">
       {children}
     </div>
   );

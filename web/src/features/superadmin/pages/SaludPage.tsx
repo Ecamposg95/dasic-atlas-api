@@ -82,7 +82,7 @@ export function SaludPage() {
         )}
 
         {isError && (
-          <div className="flex items-center gap-2 font-mono text-sm text-rose-400">
+          <div className="flex items-center gap-2 font-mono text-sm text-danger">
             <XCircle className="h-4 w-4" /> Error al cargar. ¿El backend está corriendo?
           </div>
         )}
@@ -107,15 +107,15 @@ export function SaludPage() {
                 {data.db.status === 'ok' ? (
                   <CheckCircle2 className="h-4 w-4 text-primary" />
                 ) : (
-                  <XCircle className="h-4 w-4 text-rose-400" />
+                  <XCircle className="h-4 w-4 text-danger" />
                 )}
-                <span className={`font-mono text-sm font-bold ${data.db.status === 'ok' ? 'text-emerald-400' : 'text-rose-400'}`}>
+                <span className={`font-mono text-sm font-bold ${data.db.status === 'ok' ? 'text-success' : 'text-danger'}`}>
                   {data.db.status.toUpperCase()}
                 </span>
               </div>
               {data.db.error && (
                 <div className="px-3 pb-2">
-                  <pre className="font-mono text-[11px] text-rose-300 bg-rose-900/20 rounded p-2 whitespace-pre-wrap break-all">
+                  <pre className="font-mono text-[11px] text-danger bg-danger/10 rounded p-2 whitespace-pre-wrap break-all">
                     {data.db.error}
                   </pre>
                 </div>
@@ -131,8 +131,8 @@ export function SaludPage() {
                     key={key}
                     className={`font-mono text-[11px] px-2.5 py-1 rounded-full border font-medium ${
                       ok
-                        ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400'
-                        : 'border-rose-500/40 bg-rose-500/10 text-rose-400'
+                        ? 'border-success/30 bg-success/10 text-success'
+                        : 'border-danger/30 bg-danger/10 text-danger'
                     }`}
                   >
                     {ok ? '✓' : '✗'} {key}
@@ -156,13 +156,13 @@ export function SaludPage() {
                     <span className="font-mono text-[11px] text-muted-foreground">age</span>
                     <span
                       className={`font-mono text-xs font-bold ${
-                        data.fx.age_horas > 24 ? 'text-amber-400' : 'text-emerald-400'
+                        data.fx.age_horas > 24 ? 'text-warning' : 'text-success'
                       }`}
                     >
                       {data.fx.age_horas.toFixed(1)}h
                     </span>
                     {data.fx.age_horas > 24 && (
-                      <div className="flex items-center gap-1 text-amber-400">
+                      <div className="flex items-center gap-1 text-warning">
                         <AlertTriangle className="h-3.5 w-3.5" />
                         <span className="font-mono text-[10px]">dato viejo</span>
                       </div>
@@ -182,8 +182,8 @@ export function SaludPage() {
                       {COUNT_LABELS[key] ?? key}
                     </span>
                     <span
-                      className={`font-mono text-lg font-bold ${
-                        val === -1 ? 'text-rose-400' : 'text-emerald-300'
+                      className={`font-mono text-lg font-medium ${
+                        val === -1 ? 'text-danger' : 'text-success'
                       }`}
                     >
                       {val === -1 ? 'error' : val.toLocaleString()}

@@ -16,12 +16,13 @@ export function ListToolbar({
     <div className={cn('flex flex-wrap items-center gap-2', className)}>
       {onSearchChange && (
         <div className="relative flex-1 min-w-[200px] max-w-sm">
-          <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" aria-hidden="true" />
           <input
             value={search ?? ''}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder={searchPlaceholder}
-            className="w-full pl-8 pr-3 py-1.5 text-sm rounded-md bg-surface-2 border border-border focus:outline-none focus:ring-1 focus:ring-accent-glow"
+            aria-label={searchPlaceholder}
+            className="h-9 w-full pl-9 pr-3 text-sm rounded-full bg-card border border-border text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/25 focus-visible:border-ring transition-[box-shadow,border-color] duration-150"
           />
         </div>
       )}

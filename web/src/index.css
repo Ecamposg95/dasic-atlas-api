@@ -2,54 +2,110 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Paleta del sidebar como CSS vars. Decisión de producto (2026-08-04):
-   el sidebar es NEGRO ABSOLUTO en ambos temas — identidad industrial fija;
-   solo el área de contenido responde al tema claro/oscuro. */
+/* ── Tema de la app: estructura Atlas Tech, acento DASIC ─────────────────
+   Decisión de producto (2026-11-30): la app adopta la ESTRUCTURA de la marca
+   Atlas Tech (skill atlas-tech-brand, como Atlas ONE y Financials) y conserva
+   el esmeralda de DASIC como único color de acento.
+     · Claro  = neutros Niebla  (fondo gris niebla, tinta índigo).
+     · Oscuro = neutros Horizon (negro #050505, blanco cálido).
+     · El sidebar es NEGRO en ambos temas (decisión 2026-08-04, igual que Atlas ONE).
+   Los colores de estado (success/warning/danger/info/apoyo) son tokens: ningún
+   componente escribe `text-rose-600 dark:text-rose-400` a mano. */
 :root {
   --sidebar-bg: #000000;
   --sidebar-bottom: #000000;
-  --sidebar-text: #b6bdc9;
-  --sidebar-dim: #5d6673;
-  --sidebar-border: #1d2925;
+  --sidebar-text: #b9b6c4;
+  --sidebar-dim: #6f6c7c;
+  --sidebar-border: rgba(255, 255, 255, 0.1);
   --sidebar-hover: rgba(255, 255, 255, 0.06);
-  --sidebar-strong: #f4f6f9;
-  --sidebar-active: #2ee6a8;   /* accent glow (CIRCUITO · esmeralda técnica) */
-  --sidebar-activebg: rgba(46, 230, 168, 0.12);
+  --sidebar-strong: #f5f2ee;
+  --sidebar-active: #2ee6a8;   /* acento DASIC (esmeralda técnica) */
+  --sidebar-activebg: rgba(46, 230, 168, 0.14);
 
-  /* Acento de DASIC en canales RGB (tailwind: accent-glow / accent-deep). */
+  /* Acento de DASIC en canales RGB (tailwind: accent-glow / accent-deep).
+     Solo para rellenos, bordes y luz; como TEXTO se usa `primary`. */
   --accent-glow: 46 230 168;
   --accent-deep: 13 159 110;
 
-  /* Semantic design tokens — CIRCUITO light: neutros verdosos + esmeralda profunda */
-  --background: 150 20% 97%;
-  --surface: 0 0% 100%;
-  --surface-2: 150 15% 94%;
-  --foreground: 160 25% 10%;
-  --muted-foreground: 155 8% 42%;
-  --border: 150 14% 88%;
-  --border-strong: 150 12% 79%;
-  --ring: 160 84% 39%;
-  --primary: 161 90% 30%;
+  /* Neutros Niebla */
+  --background: 240 12% 93%;       /* #ECECF0 niebla */
+  --surface: 240 33% 99%;          /* card */
+  --surface-2: 240 14% 91%;        /* #E3E3EA */
+  --foreground: 243 32% 13%;       /* #17162B tinta índigo */
+  --muted-foreground: 243 12% 37%; /* #55546B */
+  --border: 240 11% 85%;
+  --border-strong: 240 9% 74%;
+  --ring: 160 84% 36%;
+  --primary: 163 94% 23%;          /* esmeralda para texto y botones (≥4.5:1 sobre niebla) */
   --primary-foreground: 150 40% 98%;
   --accent: 160 84% 39%;
-  --shadow-color: 160 25% 10%;
+  --shadow-color: 243 32% 13%;
+
+  /* Estados — afinados para TEXTO sobre el fondo del tema. */
+  --success: 163 94% 23%;
+  --warning: 28 92% 30%;
+  --danger: 345 83% 40%;
+  --info: 201 96% 31%;
+  --apoyo: 242 39% 44%;            /* índigo: segundo color (fantasmas, series de apoyo) */
+  /* Rellenos sólidos con texto blanco encima (iguales en ambos temas). */
+  --success-solid: 161 94% 27%;
+  --warning-solid: 26 90% 37%;
+  --danger-solid: 347 77% 45%;
+  --info-solid: 200 98% 35%;
+  --apoyo-solid: 242 39% 44%;
+
+  /* Gráficas: principal = acento, apoyo = índigo, resto gris. */
+  --chart-main: hsl(160 84% 34%);
+  --chart-apoyo: #7b86c6;
+  --chart-neutral: hsl(243 10% 62%);
+  --chart-grid: hsl(240 11% 85%);
+  --chart-success: hsl(161 94% 30%);
+  --chart-warning: hsl(32 92% 44%);
+  --chart-danger: hsl(347 77% 50%);
+  --chart-info: hsl(200 90% 42%);
+
+  /* Luz ambiental (velo): acento arriba-derecha, contraluz índigo abajo-izquierda. */
+  --ambiente:
+    radial-gradient(56rem 32rem at 100% -10%, rgb(var(--accent-glow) / 0.13), transparent 62%),
+    radial-gradient(48rem 30rem at -10% 110%, rgba(46, 43, 95, 0.12), transparent 62%);
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .3 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .dark {
   /* Sidebar: mismas vars negras de :root (no se sobreescriben). */
 
-  /* Semantic design tokens — CIRCUITO dark: negro absoluto verdoso */
-  --background: 155 12% 5%;
-  --surface: 150 11% 8%;
-  --surface-2: 150 10% 12%;
-  --foreground: 155 26% 93%;
-  --muted-foreground: 155 7% 55%;
-  --border: 153 15% 15%;
-  --border-strong: 153 12% 24%;
+  /* Neutros Horizon */
+  --background: 0 0% 2%;           /* #050505 */
+  --surface: 30 6% 6%;
+  --surface-2: 30 5% 10%;
+  --foreground: 34 26% 95%;        /* #F5F2EE blanco cálido */
+  --muted-foreground: 34 7% 63%;   /* #A8A29A */
+  --border: 30 4% 15%;
+  --border-strong: 30 4% 25%;
   --ring: 160 79% 54%;
   --primary: 160 79% 54%;
   --primary-foreground: 160 60% 5%;
   --accent: 160 79% 54%;
-  --shadow-color: 160 40% 2%;
+  --shadow-color: 0 0% 0%;
+
+  --success: 158 64% 55%;
+  --warning: 43 96% 58%;
+  --danger: 351 95% 72%;
+  --info: 198 93% 62%;
+  --apoyo: 230 53% 74%;            /* lavanda */
+
+  --chart-main: hsl(160 79% 54%);
+  --chart-apoyo: #6d73b0;
+  --chart-neutral: hsl(34 5% 42%);
+  --chart-grid: hsl(30 4% 17%);
+  --chart-success: hsl(158 64% 52%);
+  --chart-warning: hsl(40 92% 56%);
+  --chart-danger: hsl(351 90% 66%);
+  --chart-info: hsl(198 90% 58%);
+
+  --ambiente:
+    radial-gradient(64rem 36rem at 96% -12%, rgb(var(--accent-glow) / 0.12), transparent 62%),
+    radial-gradient(52rem 30rem at -8% 112%, rgba(91, 88, 184, 0.16), transparent 60%);
+  --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ── Consola de plataforma: marca Atlas Tech (skill atlas-tech-brand) ──
@@ -75,6 +131,10 @@
   --primary-foreground: 240 20% 97%;
   --accent: 17 89% 56%;
   --shadow-color: 243 32% 13%;
+  --chart-main: #f2622a;
+  --ambiente:
+    radial-gradient(56rem 32rem at 96% -12%, rgba(242, 98, 42, 0.16), transparent 62%),
+    radial-gradient(48rem 30rem at -10% 110%, rgba(46, 43, 95, 0.16), transparent 62%);
 }
 .dark.atlas-console {
   --accent-glow: 255 106 31;     /* ember */
@@ -92,14 +152,22 @@
   --primary-foreground: 0 0% 2%;
   --accent: 20 100% 56%;
   --shadow-color: 0 0% 0%;
+  --chart-main: #ff6a1f;
+  --ambiente:
+    radial-gradient(64rem 36rem at 94% -12%, rgba(255, 106, 31, 0.2), transparent 62%),
+    radial-gradient(52rem 30rem at -8% 112%, rgba(91, 88, 184, 0.18), transparent 60%);
 }
 
 @layer base {
   body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     letter-spacing: -0.011em;
   }
+  /* Los números de tablas y cifras se alinean por columna en toda la app. */
+  table, .tabular-nums { font-variant-numeric: tabular-nums; }
 }
 
 @keyframes modal-in {
@@ -203,19 +271,21 @@
   height: 100dvh;
 }
 
+/* Lienzo del contenido: grano de película (skill atlas-tech-brand §5) sobre
+   el velo de luz. El grano va como capa de fondo con el alfa horneado en el
+   SVG: así no hace falta un pseudo-elemento fijo que se encime al sidebar. */
 .app-canvas {
   background-color: hsl(var(--background));
-  background-image:
-    radial-gradient(1200px 600px at 100% 0%, hsl(var(--ring) / 0.05), transparent 60%),
-    radial-gradient(900px 500px at 0% 100%, hsl(var(--primary) / 0.04), transparent 55%);
-  background-attachment: fixed;
+  background-image: var(--grano), var(--ambiente);
+  background-attachment: scroll, fixed, fixed;
 }
+@media print { .app-canvas { background-image: none; } }
 
 @keyframes cot-row-in {
   from {
     opacity: 0;
     transform: translateY(-4px);
-    background-color: rgba(34, 211, 238, 0.08);
+    background-color: rgb(var(--accent-glow) / 0.1);
   }
   to {
     opacity: 1;

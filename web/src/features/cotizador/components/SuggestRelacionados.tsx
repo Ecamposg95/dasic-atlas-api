@@ -42,7 +42,7 @@ export function SuggestRelacionados() {
   return (
     <div className="bg-card border border-border rounded-xl p-3 mt-3">
       <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider font-bold text-muted-foreground mb-2">
-        <Sparkles className="h-3 w-3 text-violet-400" /> Suelen ir juntos
+        <Sparkles className="h-3 w-3 text-apoyo" /> Suelen ir juntos
       </div>
       <div className="flex gap-2 flex-wrap">
         {items.map((p) => (
@@ -51,7 +51,7 @@ export function SuggestRelacionados() {
             type="button"
             disabled={busyId === p.producto_id}
             onClick={() => onAdd(p.producto_id)}
-            className="text-xs px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow flex items-center gap-1 transition disabled:opacity-50 disabled:cursor-wait"
+            className="text-xs px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary flex items-center gap-1 transition disabled:opacity-50 disabled:cursor-wait"
             title={`Co-ocurrencia: ${p.co_apariciones} vez/veces`}
           >
             <Plus className="h-3 w-3" />

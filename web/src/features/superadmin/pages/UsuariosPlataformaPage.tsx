@@ -192,7 +192,7 @@ export function UsuariosPlataformaPage() {
           <p className="font-mono text-sm text-muted-foreground">Cargando usuarios…</p>
         )}
         {isError && (
-          <div className="font-mono text-sm text-rose-400 flex items-center gap-2">
+          <div className="font-mono text-sm text-danger flex items-center gap-2">
             <UserCog className="h-4 w-4" />
             Error al cargar usuarios. ¿Tienes permisos de superadmin?
           </div>
@@ -280,7 +280,7 @@ export function UsuariosPlataformaPage() {
                       <button
                         type="button"
                         onClick={() => setModalPassword(u)}
-                        className="font-mono text-xs text-amber-500/80 hover:text-amber-400 px-1.5 transition-colors"
+                        className="font-mono text-xs text-warning hover:text-warning px-1.5 transition-colors"
                       >
                         Password
                       </button>
@@ -288,7 +288,7 @@ export function UsuariosPlataformaPage() {
                         type="button"
                         onClick={() => handleToggleActivo(u)}
                         disabled={editarMut.isPending || isSelf(u)}
-                        className="font-mono text-xs text-muted-foreground hover:text-accent-glow px-1.5 transition-colors disabled:opacity-40"
+                        className="font-mono text-xs text-muted-foreground hover:text-primary px-1.5 transition-colors disabled:opacity-40"
                         title={isSelf(u) ? 'No puedes desactivarte a ti mismo' : u.activo ? 'Desactivar' : 'Activar'}
                       >
                         {u.activo ? 'Desactivar' : 'Activar'}
@@ -297,7 +297,7 @@ export function UsuariosPlataformaPage() {
                         type="button"
                         onClick={() => handleEliminar(u)}
                         disabled={eliminarMut.isPending || isSelf(u)}
-                        className="font-mono text-xs text-rose-500/70 hover:text-rose-400 px-1.5 transition-colors disabled:opacity-40"
+                        className="font-mono text-xs text-danger hover:text-danger px-1.5 transition-colors disabled:opacity-40"
                         title={isSelf(u) ? 'No puedes eliminarte a ti mismo' : 'Eliminar'}
                       >
                         Eliminar

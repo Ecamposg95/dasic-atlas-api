@@ -150,7 +150,7 @@ export function CrearRemisionPage() {
           backTo="/spa/remisiones"
           title={
             <span className="flex items-center gap-2">
-              <Truck className="h-5 w-5 text-accent-glow" /> Nueva remisión
+              <Truck className="h-5 w-5 text-primary" /> Nueva remisión
             </span>
           }
         />
@@ -175,7 +175,7 @@ export function CrearRemisionPage() {
                   onClick={() => navigate(`/spa/remisiones-nueva?orden=${o.id}`)}
                   className="w-full text-left px-2 py-2 hover:bg-surface-2/60 flex items-center justify-between"
                 >
-                  <span className="font-mono text-sm text-accent-glow">{o.folio}</span>
+                  <span className="font-mono text-sm text-primary">{o.folio}</span>
                   <span className="text-xs text-muted-foreground">{o.cliente ?? ''}</span>
                 </button>
               ))}
@@ -350,13 +350,13 @@ export function CrearRemisionPage() {
           backLabel="Volver"
           title={
             <span className="flex items-center gap-2">
-              <Truck className="h-5 w-5 text-accent-glow" /> Nueva remisión
+              <Truck className="h-5 w-5 text-primary" /> Nueva remisión
             </span>
           }
           actions={
             <>
               {s.ordenFolio && (
-                <span className="text-xs bg-accent-glow/10 text-accent-glow border border-accent-glow/40 px-2 py-1 rounded font-mono">
+                <span className="text-xs bg-accent-glow/10 text-primary border border-accent-glow/40 px-2 py-1 rounded font-mono">
                   {s.ordenFolio}
                 </span>
               )}
@@ -368,7 +368,7 @@ export function CrearRemisionPage() {
               <button
                 type="button"
                 onClick={() => s.setMostrarPrecios(!s.mostrarPrecios)}
-                className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition flex items-center gap-1"
+                className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition flex items-center gap-1"
               >
                 {s.mostrarPrecios ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                 {s.mostrarPrecios ? 'Precios visibles' : 'Precios ocultos'}
@@ -415,7 +415,7 @@ export function CrearRemisionPage() {
       <DocumentTotalsBar
         warnings={
           emitError && (
-            <div className="mb-2 rounded-md border border-amber-700/50 bg-amber-900/20 p-3 text-xs text-amber-200 space-y-1">
+            <div className="mb-2 rounded-md border border-warning/30 bg-warning/10 p-3 text-xs text-warning space-y-1">
               <div className="font-semibold">{emitError.mensaje}</div>
               <ul className="list-disc list-inside space-y-0.5">
                 {emitError.excesos.map((x) => {

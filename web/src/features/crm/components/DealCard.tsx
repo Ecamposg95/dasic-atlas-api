@@ -51,7 +51,7 @@ export function DealCard({ deal, clientesMap, usuariosMap, onEdit, onDelete }: P
             to={`/spa/crm/deals/${deal.id}`}
             onClick={(e) => e.stopPropagation()}
             draggable={false}
-            className="hover:text-accent-glow hover:underline transition-colors"
+            className="hover:text-primary hover:underline transition-colors"
           >
             {deal.titulo}
           </Link>
@@ -60,7 +60,7 @@ export function DealCard({ deal, clientesMap, usuariosMap, onEdit, onDelete }: P
           type="button"
           onClick={handleDelete}
           aria-label="Eliminar deal"
-          className="shrink-0 opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-rose-500 transition-all duration-100 mt-0.5"
+          className="shrink-0 opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-danger transition-all duration-100 mt-0.5"
         >
           <Trash2 className="h-3.5 w-3.5" />
         </button>
@@ -75,7 +75,7 @@ export function DealCard({ deal, clientesMap, usuariosMap, onEdit, onDelete }: P
 
       {/* Monto + owner row */}
       <div className="flex items-center justify-between mt-2 gap-2">
-        <span className="text-xs font-semibold text-accent-glow tabular-nums">
+        <span className="text-xs font-semibold text-primary tabular-nums">
           {formatMonto(deal.monto, deal.moneda)}
         </span>
         {owner && (
@@ -92,7 +92,7 @@ export function DealCard({ deal, clientesMap, usuariosMap, onEdit, onDelete }: P
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
-          className="mt-1.5 flex items-center gap-1 text-[10px] text-accent-glow hover:text-accent-glow/80 transition-colors"
+          className="mt-1.5 flex items-center gap-1 text-[10px] text-primary hover:text-primary/80 transition-colors"
         >
           <ExternalLink className="h-3 w-3 shrink-0" />
           Ver cotización

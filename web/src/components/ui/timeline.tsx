@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils';
 const TONES: Record<string, string> = {
   default: 'bg-muted-foreground',
   accent: 'bg-accent-glow',
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  danger: 'bg-rose-500',
+  success: 'bg-success-solid',
+  warning: 'bg-warning-solid',
+  danger: 'bg-danger-solid',
 };
 
 export function Timeline({ children, className }: { children: React.ReactNode; className?: string }) {

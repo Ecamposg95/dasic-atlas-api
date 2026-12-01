@@ -89,7 +89,7 @@ function ComparativaPanel({ productoId }: { productoId: number }) {
               <span
                 className={`text-xs font-medium tabular-nums ${
                   isMenor
-                    ? 'text-emerald-600 dark:text-emerald-400'
+                    ? 'text-success'
                     : 'text-foreground'
                 }`}
               >
@@ -99,7 +99,7 @@ function ComparativaPanel({ productoId }: { productoId: number }) {
             <div className="w-full bg-surface-2 rounded-full h-2">
               <div
                 className={`h-2 rounded-full ${
-                  isMenor ? 'bg-emerald-500' : 'bg-muted-foreground'
+                  isMenor ? 'bg-success-solid' : 'bg-muted-foreground'
                 }`}
                 style={{ width: `${pct}%` }}
               />
@@ -187,7 +187,7 @@ export function PreciosPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <Tags className="h-6 w-6 text-accent-glow" />
+            <Tags className="h-6 w-6 text-primary" />
             Precios proveedores
             {!isLoading && (
               <span className="text-muted-foreground text-sm font-normal">
@@ -302,12 +302,12 @@ export function PreciosPage() {
                           <Button
                             size="sm"
                             variant="outline"
-                            title="Eliminar precio"
+                            aria-label="Eliminar precio" title="Eliminar precio"
                             disabled={
                               eliminar.isPending && eliminar.variables === item.id
                             }
                             onClick={() => handleDelete(item.id, label)}
-                            className="text-rose-600 dark:text-rose-400 border-rose-200 dark:border-rose-900 hover:bg-rose-50 dark:hover:bg-rose-950 hover:text-rose-700 dark:hover:text-rose-300"
+                            className="text-danger border-danger/30 hover:bg-danger/10 hover:text-danger"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </Button>
@@ -335,7 +335,7 @@ export function PreciosPage() {
             <Card>
               <CardContent className="pt-5">
                 <div className="flex items-center gap-2 mb-4">
-                  <BarChart2 className="h-4 w-4 text-accent-glow" />
+                  <BarChart2 className="h-4 w-4 text-primary" />
                   <h3 className="text-sm font-semibold text-foreground">
                     Comparativa por proveedor
                   </h3>

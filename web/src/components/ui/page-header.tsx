@@ -25,7 +25,7 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <div className={cn('mb-5', className)}>
+    <div className={cn('mb-6', className)}>
       {backTo && (
         <Link
           to={backTo}
@@ -37,8 +37,8 @@ export function PageHeader({
       )}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-xl font-bold text-foreground tracking-tight truncate">{title}</h1>
-          {description && <p className="mt-0.5 text-sm text-muted-foreground">{description}</p>}
+          <h1 className="text-[26px] leading-[1.15] font-light text-foreground tracking-[-0.03em] break-words">{title}</h1>
+          {description && <p className="mt-1 text-sm text-muted-foreground">{description}</p>}
         </div>
         {actions && <div className="flex flex-wrap items-center gap-2 shrink-0">{actions}</div>}
       </div>

@@ -399,7 +399,7 @@ export function RemisionEditorPage() {
       aria-pressed={s.modo === m}
       className={`px-3 h-8 text-xs font-medium transition first:rounded-l-md last:rounded-r-md disabled:opacity-50 disabled:cursor-not-allowed ${
         s.modo === m
-          ? 'bg-accent-glow/15 text-accent-glow'
+          ? 'bg-accent-glow/15 text-primary'
           : 'text-muted-foreground hover:text-foreground'
       }`}
     >
@@ -414,7 +414,7 @@ export function RemisionEditorPage() {
           className="mb-0"
           title={
             <span className="flex items-center gap-2">
-              <Truck className="h-5 w-5 text-accent-glow" />
+              <Truck className="h-5 w-5 text-primary" />
               {savedId != null ? 'Editar remisión' : 'Nueva remisión'}
               {s.estadoDoc && (
                 <StatusBadge tone={remisionEstadoTone(s.estadoDoc)} label={remisionEstadoLabel(s.estadoDoc)} />
@@ -433,14 +433,14 @@ export function RemisionEditorPage() {
               <button
                 type="button"
                 onClick={() => navigate('/spa/remisiones/historial')}
-                className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition hidden md:flex items-center gap-1"
+                className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition hidden md:flex items-center gap-1"
               >
                 <History className="h-3 w-3" /> Historial
               </button>
               <button
                 type="button"
                 onClick={() => setDrawerBorradores(true)}
-                className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition hidden md:flex items-center gap-1"
+                className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition hidden md:flex items-center gap-1"
               >
                 <ClipboardList className="h-3 w-3" /> Borradores
               </button>
@@ -507,7 +507,7 @@ export function RemisionEditorPage() {
                       type="button"
                       onClick={() => void quitarClienteLibre()}
                       aria-label="Quitar cliente"
-                      className="shrink-0 text-muted-foreground hover:text-rose-400 transition"
+                      className="shrink-0 text-muted-foreground hover:text-danger transition"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -559,7 +559,7 @@ export function RemisionEditorPage() {
               <button
                 type="button"
                 onClick={() => s.setMostrarPrecios(!s.mostrarPrecios)}
-                className="text-[11px] px-2 py-1 h-8 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition flex items-center gap-1"
+                className="text-[11px] px-2 py-1 h-8 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition flex items-center gap-1"
               >
                 {s.mostrarPrecios ? <Eye className="h-3 w-3" /> : <EyeOff className="h-3 w-3" />}
                 {s.mostrarPrecios ? 'Precios visibles' : 'Precios ocultos'}
@@ -626,7 +626,7 @@ export function RemisionEditorPage() {
       <DocumentTotalsBar
         warnings={
           emitError && (
-            <div className="mb-2 rounded-md border border-amber-700/50 bg-amber-900/20 p-3 text-xs text-amber-200 space-y-1">
+            <div className="mb-2 rounded-md border border-warning/30 bg-warning/10 p-3 text-xs text-warning space-y-1">
               <div className="font-semibold">{emitError.mensaje}</div>
               <ul className="list-disc list-inside space-y-0.5">
                 {emitError.excesos.map((x) => {
@@ -735,7 +735,7 @@ function AccionesOverflowMovil({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Más acciones"
-        className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded border border-border-strong text-foreground hover:border-accent-glow hover:text-accent-glow transition"
+        className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded border border-border-strong text-foreground hover:border-accent-glow hover:text-primary transition"
       >
         <MoreVertical className="h-4 w-4" />
       </button>

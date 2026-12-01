@@ -57,7 +57,7 @@ function Panel({ estado }: { estado: AccesoEstado }) {
         {estado.suspendida ? (
           <Lock className="h-6 w-6 text-muted-foreground mt-0.5" aria-hidden="true" />
         ) : (
-          <Unlock className="h-6 w-6 text-emerald-500 mt-0.5" aria-hidden="true" />
+          <Unlock className="h-6 w-6 text-success mt-0.5" aria-hidden="true" />
         )}
         <div className="flex-1 min-w-[220px]">
           <div className="flex items-center gap-2 flex-wrap">
@@ -89,7 +89,7 @@ function Panel({ estado }: { estado: AccesoEstado }) {
               size="sm"
               disabled={set.isPending}
               onClick={() => enviar({ suspendida: false }, 'Acceso reactivado')}
-              className="bg-emerald-600 hover:bg-emerald-700 text-white"
+              className="bg-success-solid hover:bg-success-solid/90 text-white"
             >
               Reactivar acceso
             </Button>

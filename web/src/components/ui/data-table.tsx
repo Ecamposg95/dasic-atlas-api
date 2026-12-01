@@ -14,7 +14,7 @@ export function DataTable({
   return (
     <div
       className={cn(
-        'bg-card border border-border rounded-xl overflow-x-auto shadow-elev-1',
+        'bg-card border border-border rounded-2xl overflow-x-auto shadow-elev-1',
         maxBodyHeight && 'overflow-y-auto',
       )}
       style={maxBodyHeight ? { maxHeight: maxBodyHeight } : undefined}
@@ -34,7 +34,7 @@ export function DataTableHead({
   return (
     <thead
       className={cn(
-        'bg-surface-2 text-[10px] text-muted-foreground uppercase tracking-wider border-b border-border',
+        'bg-surface-2/70 text-[10px] font-medium text-muted-foreground uppercase tracking-[0.12em] border-b border-border',
         sticky && 'sticky top-0 z-10',
       )}
     >

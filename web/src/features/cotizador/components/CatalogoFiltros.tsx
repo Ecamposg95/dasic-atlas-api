@@ -75,7 +75,7 @@ export function CatalogoFiltros(props: Props) {
           onClick={() => props.onTipoChange('producto')}
           className={`px-2.5 py-1 text-[11px] rounded transition ${
             props.tipo === 'producto'
-              ? 'bg-surface-2 text-accent-glow'
+              ? 'bg-surface-2 text-primary'
               : 'text-muted-foreground hover:text-foreground'
           }`}
         >
@@ -86,7 +86,7 @@ export function CatalogoFiltros(props: Props) {
           onClick={() => props.onTipoChange('servicio')}
           className={`px-2.5 py-1 text-[11px] rounded transition ${
             props.tipo === 'servicio'
-              ? 'bg-surface-2 text-emerald-300'
+              ? 'bg-surface-2 text-success'
               : 'text-muted-foreground hover:text-foreground'
           }`}
         >

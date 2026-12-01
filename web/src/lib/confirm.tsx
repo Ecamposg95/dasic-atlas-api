@@ -38,7 +38,7 @@ export function ConfirmHost() {
 
   if (!current) return null;
   const tono = current.tono ?? 'warning';
-  const accent = tono === 'danger' ? 'text-rose-500' : 'text-amber-500';
+  const accent = tono === 'danger' ? 'text-danger' : 'text-warning';
   const titulo = current.titulo ?? (tono === 'danger' ? 'Confirmar acción' : 'Advertencia');
 
   const close = (result: boolean) => {

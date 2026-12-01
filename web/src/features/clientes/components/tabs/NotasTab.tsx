@@ -57,7 +57,7 @@ export function NotasTab({ clienteId }: { clienteId: number }) {
                     if (ok) borrar.mutate(n.id);
                   }}
                   disabled={borrar.isPending}
-                  className="text-xs text-rose-500 hover:underline disabled:opacity-50"
+                  className="text-xs text-danger hover:underline disabled:opacity-50"
                 >
                   Borrar
                 </button>

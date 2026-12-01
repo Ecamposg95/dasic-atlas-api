@@ -45,7 +45,7 @@ export function AvanceEntregaCard({ ordenId }: { ordenId: number }) {
         (error as unknown as ApiError)?.status === 401 ? (
           <div className="text-xs text-muted-foreground py-2">Redirigiendo a inicio de sesión…</div>
         ) : (
-          <div className="text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-900 rounded-md px-3 py-2">
+          <div className="text-xs text-danger bg-danger/10 border border-danger/30 rounded-md px-3 py-2">
             No se pudo cargar el avance de entrega.
           </div>
         )
@@ -72,7 +72,7 @@ export function AvanceEntregaCard({ ordenId }: { ordenId: number }) {
                       <td className="py-1.5 pr-2">
                         {item ? (
                           <>
-                            <span className="font-mono text-accent-glow">{item.sku}</span>{' '}
+                            <span className="font-mono text-primary">{item.sku}</span>{' '}
                             <span className="text-foreground">{item.nom}</span>
                           </>
                         ) : (
@@ -115,7 +115,7 @@ export function AvanceEntregaCard({ ordenId }: { ordenId: number }) {
               <ul className="divide-y divide-border/60">
                 {data.remisiones.map((r) => (
                   <li key={r.id} className="flex items-center justify-between gap-3 py-1.5 text-xs">
-                    <Link to={`/spa/remisiones/historial?ver=${r.id}`} className="font-mono text-accent-glow hover:underline">
+                    <Link to={`/spa/remisiones/historial?ver=${r.id}`} className="font-mono text-primary hover:underline">
                       {r.folio ?? `#${r.id} (borrador)`}
                     </Link>
                     <span className="text-muted-foreground flex-1">{fmtFecha(r.fecha)}</span>

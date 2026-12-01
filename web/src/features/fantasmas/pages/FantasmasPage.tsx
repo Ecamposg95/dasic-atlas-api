@@ -225,7 +225,7 @@ export function FantasmasPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <Ghost className="h-5 w-5 text-violet-600 dark:text-violet-400" /> Productos Fantasma apilados
+            <Ghost className="h-5 w-5 text-apoyo" /> Productos Fantasma apilados
           </span>
         }
         actions={
@@ -242,10 +242,10 @@ export function FantasmasPage() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-2">
         {ESTADOS.map((e) => {
           const tone: Record<typeof e.variant, string> = {
-            amber: 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-300',
-            sky: 'bg-sky-50 dark:bg-sky-900/20 text-sky-700 dark:text-sky-300',
-            emerald: 'bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300',
-            violet: 'bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300',
+            amber: 'bg-warning/10 text-warning',
+            sky: 'bg-info/10 text-info',
+            emerald: 'bg-success/10 text-success',
+            violet: 'bg-apoyo/10 text-apoyo',
             slate: 'bg-surface-2 text-foreground',
           };
           return (
@@ -260,7 +260,7 @@ export function FantasmasPage() {
               } ${tone[e.variant]}`}
             >
               <div className="text-[10px] uppercase font-bold opacity-80">{e.label}</div>
-              <div className="text-2xl font-bold">{counts[e.key]}</div>
+              <div className="text-2xl font-light tracking-tight">{counts[e.key]}</div>
             </button>
           );
         })}
@@ -317,12 +317,12 @@ export function FantasmasPage() {
 
       {/* Bulk bar */}
       {seleccionados.size > 0 && (
-        <div className="bg-violet-50 dark:bg-violet-900/20 border border-violet-300 dark:border-violet-700/50 rounded-lg p-3 flex items-center gap-3 text-sm">
-          <span className="font-medium text-violet-800 dark:text-violet-200">{seleccionados.size} seleccionado(s)</span>
-          <button onClick={onBulkDescartar} className="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 hover:underline text-xs">
+        <div className="bg-apoyo/10 border border-apoyo/30 rounded-lg p-3 flex items-center gap-3 text-sm">
+          <span className="font-medium text-apoyo">{seleccionados.size} seleccionado(s)</span>
+          <button onClick={onBulkDescartar} className="text-danger hover:text-danger hover:underline text-xs">
             <X className="h-3 w-3 inline mr-0.5" /> Descartar
           </button>
-          <button onClick={() => setModalAsignar(true)} className="text-accent-deep hover:text-accent-deep/80 dark:text-accent-glow dark:hover:text-accent-glow/80 hover:underline text-xs">
+          <button onClick={() => setModalAsignar(true)} className="text-primary hover:text-primary/80 hover:underline text-xs">
             <Truck className="h-3 w-3 inline mr-0.5" /> Asignar proveedor
           </button>
           <button onClick={clearSel} className="ml-auto text-muted-foreground hover:underline text-xs">Cancelar</button>
@@ -396,24 +396,24 @@ export function FantasmasPage() {
               <td className="px-3 py-2 text-center">{badgeEstado(f.estado)}</td>
               <td className="px-3 py-2 text-xs text-muted-foreground">{fmtDate(f.ultimo_visto_en)}</td>
               <td className="px-3 py-2 text-right whitespace-nowrap">
-                <button onClick={() => setModalDetalle(f.id)} title="Ver detalle"
-                        className="text-accent-deep hover:text-accent-deep/80 dark:text-accent-glow dark:hover:text-accent-glow/80 px-1">
+                <button onClick={() => setModalDetalle(f.id)} aria-label="Ver detalle" title="Ver detalle"
+                        className="text-primary hover:text-primary/80 px-1">
                   <Eye className="h-4 w-4 inline" />
                 </button>
                 {(f.estado === 'PENDIENTE' || f.estado === 'EN_OC' || f.estado === 'RECIBIDO') && (
-                  <button onClick={() => setModalEditar(f)} title="Editar"
+                  <button onClick={() => setModalEditar(f)} aria-label="Editar" title="Editar"
                           className="text-muted-foreground hover:text-foreground px-1">
                     <Pen className="h-4 w-4 inline" />
                   </button>
                 )}
                 {f.estado === 'PENDIENTE' && (
                   <>
-                    <button onClick={() => onPromover(f)} title="Promover a catálogo"
-                            className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 px-1">
+                    <button onClick={() => onPromover(f)} aria-label="Promover a catálogo" title="Promover a catálogo"
+                            className="text-apoyo hover:text-apoyo px-1">
                       <ArrowUp className="h-4 w-4 inline" />
                     </button>
-                    <button onClick={() => onDescartar(f)} title="Descartar"
-                            className="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 px-1">
+                    <button onClick={() => onDescartar(f)} aria-label="Descartar" title="Descartar"
+                            className="text-danger hover:text-danger px-1">
                       <X className="h-4 w-4 inline" />
                     </button>
                   </>
@@ -493,7 +493,7 @@ function DetalleModal({ id, onClose }: { id: number; onClose: () => void }) {
 
   return (
     <Modal title="Detalle fantasma" onClose={onClose} size="md">
-      {err && <div className="text-rose-600 dark:text-rose-400 text-sm">{err}</div>}
+      {err && <div className="text-danger text-sm">{err}</div>}
       {!d && !err && <div className="text-muted-foreground text-sm">Cargando…</div>}
       {d && (
         <div className="text-sm space-y-2">
@@ -515,7 +515,7 @@ function DetalleModal({ id, onClose }: { id: number; onClose: () => void }) {
               <ul className="text-xs space-y-1">
                 {d.cotizaciones.map((c) => (
                   <li key={c.id}>
-                    <span className="font-mono text-accent-deep dark:text-accent-glow">{c.folio}</span>
+                    <span className="font-mono text-primary">{c.folio}</span>
                     <span className="text-muted-foreground"> ({c.estatus})</span>
                     <span className="text-muted-foreground"> ×{c.cantidad}</span>
                   </li>
@@ -620,7 +620,7 @@ function EditarModal({
       </div>
       <label className="block text-xs text-muted-foreground mb-1">Observaciones</label>
       <Input value={observaciones} onChange={(e) => setObservaciones(e.target.value)} className="mb-3" placeholder="Notas del fantasma" />
-      {err && <div className="text-xs bg-rose-50 dark:bg-rose-900/30 border border-rose-300 dark:border-rose-700/50 rounded p-2 mb-3 text-rose-700 dark:text-rose-300">{err}</div>}
+      {err && <div className="text-xs bg-danger/10 border border-danger/30 rounded p-2 mb-3 text-danger">{err}</div>}
       <ModalFooter>
         <Button variant="ghost" size="sm" onClick={onClose} disabled={busy}>Cancelar</Button>
         <Button size="sm" onClick={onSubmit} disabled={busy}>

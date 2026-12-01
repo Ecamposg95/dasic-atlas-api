@@ -254,7 +254,7 @@ export function DealDetallePage() {
                     {detalle.cliente_id != null ? (
                       <Link
                         to={`/spa/empresas/${detalle.cliente_id}`}
-                        className="text-accent-glow hover:underline"
+                        className="text-primary hover:underline"
                       >
                         {detalle.cliente_nombre ?? `Cliente #${detalle.cliente_id}`}
                       </Link>
@@ -348,7 +348,7 @@ export function DealDetallePage() {
                   </div>
                   <Link
                     to="/spa/seguimiento"
-                    className="inline-flex items-center gap-1.5 text-xs text-accent-glow hover:underline shrink-0"
+                    className="inline-flex items-center gap-1.5 text-xs text-primary hover:underline shrink-0"
                   >
                     <ExternalLink className="h-3.5 w-3.5" />
                     Ver en seguimiento

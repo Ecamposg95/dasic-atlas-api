@@ -32,11 +32,11 @@ export function KardexModal({ producto, onClose }: { producto: Producto; onClose
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 py-3 border-b border-border text-xs">
             <div>
               <div className="text-muted-foreground uppercase font-bold text-[10px]">Stock actual</div>
-              <div className="text-lg font-bold">{fmt(data.inventario.stock_actual)}</div>
+              <div className="text-lg font-medium">{fmt(data.inventario.stock_actual)}</div>
             </div>
             <div>
               <div className="text-muted-foreground uppercase font-bold text-[10px]">Total movs.</div>
-              <div className="text-lg font-bold">{data.historico.total_movimientos}</div>
+              <div className="text-lg font-medium">{data.historico.total_movimientos}</div>
             </div>
             <div>
               <div className="text-muted-foreground uppercase font-bold text-[10px]">Primer mov.</div>
@@ -86,7 +86,7 @@ export function KardexModal({ producto, onClose }: { producto: Producto; onClose
                     <td className="p-3 text-center">
                       <Badge variant={TIPO_VARIANT[tipo] ?? 'slate'}>{tipo}</Badge>
                     </td>
-                    <td className={`p-3 text-right font-mono font-semibold ${esEgreso ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+                    <td className={`p-3 text-right font-mono font-semibold ${esEgreso ? 'text-danger' : 'text-success'}`}>
                       {esEgreso ? '−' : '+'}{fmt(Math.abs(m.cantidad))}
                     </td>
                     <td className="p-3 text-right font-mono">{fmt(m.stock_resultante)}</td>

@@ -54,7 +54,7 @@ export function FormField({
       <label htmlFor={controlId} className="mb-1 block text-xs text-muted-foreground">
         {label}
         {required && (
-          <span className="ml-0.5 text-rose-500" aria-hidden="true">
+          <span className="ml-0.5 text-danger" aria-hidden="true">
             *
           </span>
         )}
@@ -66,7 +66,7 @@ export function FormField({
         </p>
       )}
       {error && (
-        <p id={errorId} className={cn('mt-1 text-[11px] text-rose-500')}>
+        <p id={errorId} className={cn('mt-1 text-[11px] text-danger')}>
           {error}
         </p>
       )}

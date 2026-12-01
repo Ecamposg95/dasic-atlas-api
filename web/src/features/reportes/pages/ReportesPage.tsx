@@ -125,7 +125,7 @@ function VentasMesSection({
                 <td className="px-4 py-3 text-right tabular-nums text-foreground">
                   {row.ventas_count}
                 </td>
-                <td className="px-4 py-3 text-right tabular-nums text-accent-glow font-semibold">
+                <td className="px-4 py-3 text-right tabular-nums text-primary font-semibold">
                   ${fmt(row.ventas_mxn)}
                 </td>
               </DataTableRow>
@@ -173,7 +173,7 @@ function TopProductosSection({ dias }: { dias: number }) {
               <DataTableRow key={row.producto_id}>
                 <td className="px-4 py-3 text-muted-foreground text-xs">{idx + 1}</td>
                 <td className="px-4 py-3">
-                  <span className="font-mono text-xs text-accent-glow">
+                  <span className="font-mono text-xs text-primary">
                     {row.sku}
                   </span>
                   <span className="ml-2 text-foreground">{row.nombre}</span>
@@ -259,7 +259,7 @@ function TopClientesSection({ dias }: { dias: number }) {
                 <td className="px-4 py-3">
                   <div className="h-2 bg-surface-2 rounded overflow-hidden">
                     <div
-                      className="h-full bg-emerald-500 rounded"
+                      className="h-full bg-success-solid rounded"
                       style={{
                         width: `${Math.round((row.monto_mxn / maxMonto) * 100)}%`,
                       }}
@@ -338,7 +338,7 @@ function RankingVendedoresSection({ dias }: { dias: number }) {
                 <td className="px-4 py-3">
                   <div className="h-2 bg-surface-2 rounded overflow-hidden">
                     <div
-                      className="h-full bg-violet-500 rounded"
+                      className="h-full bg-apoyo-solid rounded"
                       style={{
                         width: `${Math.round((row.monto_mxn / maxMonto) * 100)}%`,
                       }}
@@ -381,7 +381,7 @@ export function ReportesPage({ embedded = false }: { embedded?: boolean }) {
           onClick={() => setDias(r.value)}
           className={`px-3 py-1.5 rounded-lg text-sm transition ${
             dias === r.value
-              ? 'bg-accent-glow/20 text-accent-glow font-semibold border border-accent-glow/40'
+              ? 'bg-accent-glow/20 text-primary font-semibold border border-accent-glow/40'
               : 'bg-surface-2 text-muted-foreground hover:bg-border'
           }`}
         >
@@ -400,7 +400,7 @@ export function ReportesPage({ embedded = false }: { embedded?: boolean }) {
         <PageHeader
           title={
             <span className="flex items-center gap-3">
-              <BarChart3 className="h-6 w-6 text-accent-glow" />
+              <BarChart3 className="h-6 w-6 text-primary" />
               Reportes
             </span>
           }

@@ -214,7 +214,7 @@ export function InventarioPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-accent-glow" /> Inventario
+            <Package className="h-5 w-5 text-primary" /> Inventario
           </span>
         }
         actions={
@@ -250,8 +250,8 @@ export function InventarioPage() {
           className={
             'rounded-xl border px-4 py-3 text-sm ' +
             (importFeedback.type === 'error'
-              ? 'border-rose-300 bg-rose-50 text-rose-900 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-200'
-              : 'border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200')
+              ? 'border-danger/30 bg-danger/10 text-danger'
+              : 'border-success/30 bg-success/10 text-success')
           }
         >
           <div className="flex items-start justify-between gap-3">
@@ -269,11 +269,11 @@ export function InventarioPage() {
             <p className="mt-1 text-xs text-muted-foreground">{importFeedback.hint}</p>
           )}
           {importFeedback.errores.length > 0 && (
-            <div className="mt-2 border-t border-rose-300/40 dark:border-rose-500/20 pt-2">
+            <div className="mt-2 border-t border-danger/30 pt-2">
               <button
                 type="button"
                 onClick={() => setExpandErrores((v) => !v)}
-                className="text-[11px] text-rose-700 dark:text-rose-200 hover:text-rose-900 dark:hover:text-white font-bold uppercase tracking-wide flex items-center gap-1"
+                className="text-[11px] text-danger hover:underline font-bold uppercase tracking-wide flex items-center gap-1"
               >
                 {expandErrores ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
                 Ver {importFeedback.errores.length} error(es) por fila
@@ -281,7 +281,7 @@ export function InventarioPage() {
               {expandErrores && (
                 <ul className="mt-2 space-y-1 text-[11px] font-mono">
                   {importFeedback.errores.slice(0, 50).map((err, i) => (
-                    <li key={i} className="text-rose-700 dark:text-rose-200">{err}</li>
+                    <li key={i} className="text-danger">{err}</li>
                   ))}
                   {importFeedback.errores.length > 50 && (
                     <li className="text-muted-foreground italic">
@@ -403,7 +403,7 @@ export function InventarioPage() {
               <td className="px-3 py-2 text-right whitespace-nowrap">
                 <button
                   onClick={() => setModalEditar(p)}
-                  title="Editar"
+                  aria-label="Editar" title="Editar"
                   className="text-muted-foreground hover:text-foreground px-1"
                 >
                   <Pencil className="h-4 w-4 inline" />
@@ -414,24 +414,24 @@ export function InventarioPage() {
                 {!p.es_servicio && puedeVerCosto && (
                   <button
                     onClick={() => setModalAjuste(p)}
-                    title="Ajustar stock"
-                    className="text-accent-deep hover:text-accent-deep/80 dark:text-accent-glow dark:hover:text-accent-glow/80 px-1"
+                    aria-label="Ajustar stock" title="Ajustar stock"
+                    className="text-primary hover:text-primary/80 px-1"
                   >
                     <Sliders className="h-4 w-4 inline" />
                   </button>
                 )}
                 <button
                   onClick={() => setModalKardex(p)}
-                  title="Kardex"
-                  className="text-violet-600 hover:text-violet-700 dark:text-violet-400 dark:hover:text-violet-300 px-1"
+                  aria-label="Kardex" title="Kardex"
+                  className="text-apoyo hover:text-apoyo px-1"
                 >
                   <ClipboardList className="h-4 w-4 inline" />
                 </button>
                 {isAdmin && (
                   <button
                     onClick={() => onDelete(p)}
-                    title="Eliminar"
-                    className="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 px-1"
+                    aria-label="Eliminar" title="Eliminar"
+                    className="text-danger hover:text-danger px-1"
                     disabled={deleteMut.isPending}
                   >
                     <Trash2 className="h-4 w-4 inline" />

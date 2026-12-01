@@ -82,15 +82,15 @@ export function AjusteStockModal({ producto, onClose }: Props) {
         <div className="grid grid-cols-2 gap-3 p-3 bg-surface-2 rounded-lg text-sm">
           <div>
             <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-0.5">Stock actual</div>
-            <div className="text-xl font-bold text-foreground">{producto.stock_actual}</div>
+            <div className="text-xl font-medium text-foreground">{producto.stock_actual}</div>
           </div>
           <div>
             <div className="text-[10px] text-muted-foreground uppercase tracking-wider mb-0.5">Stock proyectado</div>
             <div
-              className={`text-xl font-bold ${
+              className={`text-xl font-medium ${
                 Number.isFinite(deltaNum) && deltaNum < 0 && nuevoStock < producto.stock_minimo
-                  ? 'text-rose-600 dark:text-rose-400'
-                  : 'text-emerald-600 dark:text-emerald-400'
+                  ? 'text-danger'
+                  : 'text-success'
               }`}
             >
               {nuevoStock}
@@ -123,7 +123,7 @@ export function AjusteStockModal({ producto, onClose }: Props) {
         </div>
 
         {err && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">
             {err}
           </div>
         )}

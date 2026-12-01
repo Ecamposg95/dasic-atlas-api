@@ -12,7 +12,7 @@ function fmtMoney(n: number, m: string) {
 function SubtotalesLine({ subtotales }: { subtotales: SubtotalPorMoneda[] }) {
   if (subtotales.length === 0) return <span className="text-muted-foreground">—</span>;
   return (
-    <span className="font-mono text-sm text-accent-glow">
+    <span className="font-mono text-sm text-primary">
       {subtotales.map((s, i) => (
         <span key={s.moneda}>
           {i > 0 && <span className="text-muted-foreground"> · </span>}
@@ -67,7 +67,7 @@ export function PreviewOCDrawer() {
         onClose={() => setOpen(false)}
         title={
           <span className="flex items-center gap-2">
-            <Truck className="h-4 w-4 text-accent-glow" /> Preview OCs
+            <Truck className="h-4 w-4 text-primary" /> Preview OCs
           </span>
         }
         footer={
@@ -121,7 +121,7 @@ export function PreviewOCDrawer() {
                       {g.items.map((it) => (
                         <li key={it.uid} className="flex items-baseline gap-2">
                           <span className="text-muted-foreground">•</span>
-                          <span className="font-mono text-accent-glow shrink-0">
+                          <span className="font-mono text-primary shrink-0">
                             {it.sku}
                           </span>
                           <span className="text-muted-foreground shrink-0">×{it.qty}</span>
@@ -139,25 +139,25 @@ export function PreviewOCDrawer() {
               })}
 
               {grupoSinProv && (
-                <div className="bg-amber-900/10 border border-amber-700/50 rounded-lg p-3">
-                  <div className="flex items-center gap-2 mb-2 text-amber-300 font-semibold text-sm">
+                <div className="bg-warning/10 border border-warning/30 rounded-lg p-3">
+                  <div className="flex items-center gap-2 mb-2 text-warning font-semibold text-sm">
                     <AlertTriangle className="h-4 w-4" />
                     Sin proveedor ({grupoSinProv.items.length} línea
                     {grupoSinProv.items.length === 1 ? '' : 's'})
                   </div>
-                  <ul className="space-y-1 text-xs text-amber-200/80">
+                  <ul className="space-y-1 text-xs text-warning">
                     {grupoSinProv.items.map((it) => (
                       <li key={it.uid} className="flex items-baseline gap-2">
-                        <span className="text-amber-500/60">•</span>
-                        <span className="font-mono text-amber-300 shrink-0">
+                        <span className="text-warning">•</span>
+                        <span className="font-mono text-warning shrink-0">
                           {it.sku}
                         </span>
-                        <span className="text-amber-300/70 shrink-0">×{it.qty}</span>
+                        <span className="text-warning shrink-0">×{it.qty}</span>
                         <span className="truncate flex-1">{it.nom}</span>
                       </li>
                     ))}
                   </ul>
-                  <p className="text-[11px] text-amber-300/70 mt-2">
+                  <p className="text-[11px] text-warning mt-2">
                     Asigna proveedor para que estas líneas generen OC.
                     {' '}
                     {grupoSinProv.items.some((i) => i.tipo_linea === 'producto_catalogo') && (

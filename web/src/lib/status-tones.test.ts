@@ -1,98 +1,124 @@
+import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { statusTone, toneClasses, type StatusTone } from './status-tones';
 
 /**
  * Contraste de los tonos de estado, calculado — no revisado a ojo.
  *
- * `status-tones.ts` no tenía ni un prefijo `dark:` y usaba los tonos de la
- * rampa oscura, así que en tema claro pintaba `emerald-400` sobre un lavado
- * casi blanco: 1.66:1, contra el mínimo de 4.5:1 de WCAG AA. Afectaba a las 11
- * pantallas que usan `StatusBadge`, y no se detecta leyendo el código: hay que
- * hacer la cuenta.
+ * Historia: `status-tones.ts` usaba la rampa oscura de Tailwind sin `dark:` y
+ * en tema claro pintaba `emerald-400` sobre un lavado casi blanco: 1.66:1,
+ * contra el mínimo de 4.5:1 de WCAG AA. No se detecta leyendo el código: hay
+ * que hacer la cuenta.
+ *
+ * Hoy los tonos salen de los tokens de `index.css` (`--success`, `--warning`,
+ * `--info`, `--danger`), así que este test LEE ese archivo y calcula el
+ * contraste real de cada tono en tema claro y oscuro. Si alguien retoca un
+ * token y lo deja ilegible, falla aquí.
  */
 
-// Valores de la paleta de Tailwind usados por el mapa de tonos.
-const PALETA: Record<string, string> = {
-  'emerald-100': '#d1fae5', 'emerald-700': '#047857',
-  'emerald-400': '#34d399', 'emerald-500': '#10b981',
-  'amber-100': '#fef3c7', 'amber-700': '#b45309',
-  'amber-400': '#fbbf24', 'amber-500': '#f59e0b',
-  'sky-100': '#e0f2fe', 'sky-700': '#0369a1',
-  'sky-400': '#38bdf8', 'sky-500': '#0ea5e9',
-  'rose-100': '#ffe4e6', 'rose-700': '#be123c',
-  'rose-400': '#fb7185', 'rose-500': '#f43f5e',
-};
+const CSS = readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../index.css'), 'utf8');
 
-/** Fondo de card en tema oscuro (token `--card` de index.css). */
-const CARD_OSCURO = '#0f1720';
-
-function luminancia(hex: string): number {
-  const canal = (i: number) => {
-    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * canal(1) + 0.7152 * canal(3) + 0.0722 * canal(5);
-}
-
-function contraste(a: string, b: string): number {
-  const [x, y] = [luminancia(a), luminancia(b)];
-  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
-}
-
-/** Mezcla `fg` con opacidad `alpha` sobre `bg` (las clases `/15` de Tailwind). */
-function mezclar(fg: string, alpha: number, bg: string): string {
-  let out = '#';
-  for (const i of [1, 3, 5]) {
-    const c = Math.round(
-      parseInt(fg.slice(i, i + 2), 16) * alpha + parseInt(bg.slice(i, i + 2), 16) * (1 - alpha),
-    );
-    out += c.toString(16).padStart(2, '0');
+/** Tokens HSL (`--x: H S% L%;`) del bloque que abre con `selector {`. */
+function tokens(selector: string): Record<string, [number, number, number]> {
+  const inicio = CSS.indexOf(`\n${selector} {`);
+  if (inicio < 0) throw new Error(`No encontré el bloque ${selector} en index.css`);
+  const bloque = CSS.slice(inicio, CSS.indexOf('\n}', inicio));
+  const out: Record<string, [number, number, number]> = {};
+  for (const m of bloque.matchAll(/--([\w-]+):\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%\s*;/g)) {
+    out[m[1]] = [Number(m[2]), Number(m[3]), Number(m[4])];
   }
   return out;
 }
 
+type RGB = [number, number, number];
+
+function hslARgb([h, s, l]: [number, number, number]): RGB {
+  const sat = s / 100;
+  const luz = l / 100;
+  const a = sat * Math.min(luz, 1 - luz);
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12;
+    return luz - a * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+  };
+  return [f(0), f(8), f(4)];
+}
+
+function luminancia(rgb: RGB): number {
+  const [r, g, b] = rgb.map((c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contraste(a: RGB, b: RGB): number {
+  const [x, y] = [luminancia(a), luminancia(b)];
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
+}
+
+/** Mezcla `fg` con opacidad `alpha` sobre `bg` (las clases `/10` de Tailwind). */
+function mezclar(fg: RGB, alpha: number, bg: RGB): RGB {
+  return [0, 1, 2].map((i) => fg[i] * alpha + bg[i] * (1 - alpha)) as RGB;
+}
+
 const MINIMO_AA = 4.5;
-const TONOS_CON_COLOR: Array<{ tono: StatusTone; base: string }> = [
-  { tono: 'success', base: 'emerald' },
-  { tono: 'warning', base: 'amber' },
-  { tono: 'info', base: 'sky' },
-  { tono: 'danger', base: 'rose' },
-];
+const TONOS: StatusTone[] = ['success', 'warning', 'info', 'danger'];
+const CLARO = tokens(':root');
+// El tema oscuro solo redefine lo que cambia; lo demás lo hereda de :root.
+const OSCURO = { ...CLARO, ...tokens('.dark') };
 
-describe('contraste de los tonos de estado', () => {
-  it.each(TONOS_CON_COLOR)('$tono cumple AA en tema claro', ({ base }) => {
-    // Texto -700 sobre fondo -100, que es lo que declara el mapa.
-    const r = contraste(PALETA[`${base}-700`], PALETA[`${base}-100`]);
-    expect(r).toBeGreaterThanOrEqual(MINIMO_AA);
+describe.each([
+  ['claro', CLARO],
+  ['oscuro', OSCURO],
+])('contraste en tema %s', (_nombre, t) => {
+  const card = hslARgb(t.surface);
+
+  it.each(TONOS)('%s: texto sobre su tinte al 10% cumple AA', (tono) => {
+    // Lo que pinta StatusBadge / Badge: `bg-<tono>/10 text-<tono>` sobre la card.
+    const color = hslARgb(t[tono]);
+    expect(contraste(color, mezclar(color, 0.1, card))).toBeGreaterThanOrEqual(MINIMO_AA);
   });
 
-  it.each(TONOS_CON_COLOR)('$tono cumple AA en tema oscuro', ({ base }) => {
-    // Texto -400 sobre el fondo de card mezclado con -500 al 15%.
-    const fondo = mezclar(PALETA[`${base}-500`], 0.15, CARD_OSCURO);
-    const r = contraste(PALETA[`${base}-400`], fondo);
-    expect(r).toBeGreaterThanOrEqual(MINIMO_AA);
+  it.each(TONOS)('%s: texto directo sobre el fondo de página cumple AA', (tono) => {
+    expect(contraste(hslARgb(t[tono]), hslARgb(t.background))).toBeGreaterThanOrEqual(MINIMO_AA);
   });
 
-  it('el par de la rampa oscura sobre fondo claro NO cumple — es el bug que se corrigió', () => {
-    // Documenta por qué existe este archivo: la combinación anterior daba 1.66.
-    const fondoClaro = mezclar(PALETA['emerald-500'], 0.15, '#ffffff');
-    expect(contraste(PALETA['emerald-400'], fondoClaro)).toBeLessThan(MINIMO_AA);
+  it('primary (texto de acento y enlaces) cumple AA sobre fondo y card', () => {
+    const primary = hslARgb(t.primary);
+    expect(contraste(primary, hslARgb(t.background))).toBeGreaterThanOrEqual(MINIMO_AA);
+    expect(contraste(primary, card)).toBeGreaterThanOrEqual(MINIMO_AA);
   });
+
+  it('el botón primario (texto sobre primary) cumple AA', () => {
+    expect(contraste(hslARgb(t['primary-foreground']), hslARgb(t.primary))).toBeGreaterThanOrEqual(MINIMO_AA);
+  });
+
+  it('el texto secundario cumple AA sobre fondo y card', () => {
+    const muted = hslARgb(t['muted-foreground']);
+    expect(contraste(muted, hslARgb(t.background))).toBeGreaterThanOrEqual(MINIMO_AA);
+    expect(contraste(muted, card)).toBeGreaterThanOrEqual(MINIMO_AA);
+  });
+
+  it.each(['success-solid', 'warning-solid', 'danger-solid', 'info-solid'])(
+    '%s lleva texto blanco legible',
+    (solido) => {
+      expect(contraste([1, 1, 1], hslARgb(t[solido]))).toBeGreaterThanOrEqual(MINIMO_AA);
+    },
+  );
 });
 
-describe('toneClasses declara ambos temas', () => {
-  it.each(TONOS_CON_COLOR)('$tono trae variante dark:', ({ tono }) => {
+describe('toneClasses usa solo tokens de estado', () => {
+  it.each(TONOS)('%s no trae colores crudos ni variante dark:', (tono) => {
     const clases = toneClasses(tono);
-    // Sin `dark:` el tono solo sirve para un tema, que es como empezó el bug.
-    expect(clases).toMatch(/dark:/);
-    expect(clases).toMatch(/dark:text-/);
-    expect(clases).toMatch(/dark:bg-/);
+    // Un token consciente del tema no necesita `dark:`; si reaparece, alguien
+    // volvió a escribir un color crudo, que es como empezó el bug.
+    expect(clases).not.toMatch(/dark:/);
+    expect(clases).not.toMatch(/-(rose|amber|emerald|sky|red|green|blue)-\d/);
+    expect(clases).toContain(`text-${tono}`);
+    expect(clases).toContain(`bg-${tono}/`);
   });
 
-  it('neutral usa tokens semánticos y por eso no necesita dark:', () => {
-    const clases = toneClasses('neutral');
-    expect(clases).toContain('text-muted-foreground');
-    expect(clases).not.toMatch(/dark:/);
+  it('neutral usa tokens semánticos', () => {
+    expect(toneClasses('neutral')).toContain('text-muted-foreground');
   });
 });
 

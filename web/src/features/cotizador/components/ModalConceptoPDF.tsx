@@ -39,7 +39,7 @@ export function ModalConceptoPDF() {
       <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="concepto-title" className="bg-card border border-border rounded-xl shadow-2xl max-w-lg w-full p-5">
         <div className="flex items-center justify-between mb-3">
           <h3 id="concepto-title" className="text-lg font-semibold flex items-center gap-2">
-            <FileText className="h-4 w-4 text-accent-glow" /> Concepto unificado para PDF
+            <FileText className="h-4 w-4 text-primary" /> Concepto unificado para PDF
           </h3>
           <button
             type="button"

@@ -76,7 +76,7 @@ export function PartidasSeleccionTable() {
                   />
                 </td>
                 <td className="p-2 align-top">
-                  <div className="font-mono text-xs text-accent-glow">{l.sku}</div>
+                  <div className="font-mono text-xs text-primary">{l.sku}</div>
                   <div className="text-sm">{l.descripcion}</div>
                 </td>
                 <td className="p-2 align-top text-right font-mono text-xs">{fmtQty(l.cotizado ?? 0)}</td>

@@ -155,7 +155,7 @@ export function PrecioFormModal({ productos, proveedores, onSave, onClose, busy 
         </FormField>
 
         {err && (
-          <div className="text-xs bg-rose-50 dark:bg-rose-900/30 border border-rose-300 dark:border-rose-700/50 rounded p-2 text-rose-700 dark:text-rose-300">
+          <div className="text-xs bg-danger/10 border border-danger/30 rounded p-2 text-danger">
             {err}
           </div>
         )}

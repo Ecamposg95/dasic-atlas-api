@@ -63,7 +63,7 @@ export function CancelarRemisionModal({ remisionId, folio, onClose, onCancelada 
           />
         </div>
         {err && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">
             {err}
           </div>
         )}

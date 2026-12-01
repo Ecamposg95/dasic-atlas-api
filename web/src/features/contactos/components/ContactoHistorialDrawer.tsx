@@ -31,7 +31,7 @@ export function ContactoHistorialDrawer({ contacto, onClose }: { contacto: Conta
           {data.map((o) => (
             <li key={o.id} className="flex items-center justify-between gap-2 border border-border rounded-lg px-3 py-2">
               <div className="min-w-0">
-                <a href={`/spa/cotizador?edit=${o.id}`} className="font-mono text-sm text-accent-glow hover:underline">{o.folio}</a>
+                <a href={`/spa/cotizador?edit=${o.id}`} className="font-mono text-sm text-primary hover:underline">{o.folio}</a>
                 <div className="text-[11px] text-muted-foreground">{o.fecha ? o.fecha.slice(0, 10) : ''}</div>
               </div>
               <div className="text-right">

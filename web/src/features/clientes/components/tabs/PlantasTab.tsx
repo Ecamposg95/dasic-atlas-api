@@ -91,16 +91,16 @@ export function PlantasTab({ clienteId }: { clienteId: number }) {
                     <button
                       type="button"
                       onClick={() => abrirEditar(p)}
-                      className="p-1 text-muted-foreground hover:text-accent-glow"
-                      title="Editar"
+                      className="p-1 text-muted-foreground hover:text-primary"
+                      aria-label="Editar" title="Editar"
                     >
                       <Pencil className="h-4 w-4" />
                     </button>
                     <button
                       type="button"
                       onClick={() => void onEliminar(p)}
-                      className="p-1 text-muted-foreground hover:text-rose-500"
-                      title="Eliminar"
+                      className="p-1 text-muted-foreground hover:text-danger"
+                      aria-label="Eliminar" title="Eliminar"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>

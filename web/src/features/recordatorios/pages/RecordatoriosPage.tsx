@@ -127,7 +127,7 @@ function PosponerModal({ rec, onClose }: { rec: Recordatorio; onClose: () => voi
         </p>
         <div className="space-y-1">
           <label className="text-sm font-medium text-foreground" htmlFor="posponer-fecha">
-            Nueva fecha de contacto <span className="text-rose-500">*</span>
+            Nueva fecha de contacto <span className="text-danger">*</span>
           </label>
           <Input
             id="posponer-fecha"
@@ -197,7 +197,7 @@ export function RecordatoriosPage() {
         <PageHeader
           title={
             <span className="flex items-center gap-3">
-              <BellRing className="h-6 w-6 text-accent-glow" /> Recordatorios
+              <BellRing className="h-6 w-6 text-primary" /> Recordatorios
             </span>
           }
           actions={
@@ -266,7 +266,7 @@ export function RecordatoriosPage() {
                           {rec.folio ? (
                             <Link
                               to="/spa/seguimiento"
-                              className="font-mono text-xs text-accent-deep dark:text-accent-glow hover:underline"
+                              className="font-mono text-xs text-primary hover:underline"
                             >
                               {rec.folio}
                             </Link>
@@ -310,8 +310,8 @@ export function RecordatoriosPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                title="Marcar como completado"
-                                className="h-7 w-7 text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-400"
+                                aria-label="Marcar como completado" title="Marcar como completado"
+                                className="h-7 w-7 text-muted-foreground hover:text-success"
                                 disabled={completar.isPending}
                                 onClick={() => handleCompletar(rec)}
                               >
@@ -324,8 +324,8 @@ export function RecordatoriosPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                title="Posponer"
-                                className="h-7 w-7 text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400"
+                                aria-label="Posponer" title="Posponer"
+                                className="h-7 w-7 text-muted-foreground hover:text-warning"
                                 onClick={() => setPosponerRec(rec)}
                               >
                                 <Clock className="h-3.5 w-3.5" />
@@ -336,8 +336,8 @@ export function RecordatoriosPage() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              title="Eliminar"
-                              className="h-7 w-7 text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
+                              aria-label="Eliminar" title="Eliminar"
+                              className="h-7 w-7 text-muted-foreground hover:text-danger"
                               disabled={eliminar.isPending}
                               onClick={() => handleEliminar(rec)}
                             >

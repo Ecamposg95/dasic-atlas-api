@@ -34,9 +34,9 @@ function EntregasMeta({ e }: { e: NonNullable<DocRowVM['entregas']> }) {
     <div className="text-[10px] text-muted-foreground/70 leading-tight whitespace-nowrap">
       <span title="Cotizado">C&nbsp;{fmtQty(e.cotizado)}</span>
       {' · '}
-      <span className="text-emerald-400" title="Entregado">E&nbsp;{fmtQty(e.entregado)}</span>
+      <span className="text-success" title="Entregado">E&nbsp;{fmtQty(e.entregado)}</span>
       {' · '}
-      <span className="text-amber-300" title="Pendiente">P&nbsp;{fmtQty(e.pendiente)}</span>
+      <span className="text-warning" title="Pendiente">P&nbsp;{fmtQty(e.pendiente)}</span>
     </div>
   );
 }
@@ -86,16 +86,16 @@ export function DocumentRow({
 
   const rowClass = `${
     esServicio
-      ? 'bg-emerald-950/30 border-l-4 border-l-emerald-500 hover:bg-emerald-950/45'
+      ? 'bg-success/10 border-l-4 border-l-success hover:bg-success/15'
       : esFantasma
-        ? 'bg-amber-950/30 border-l-4 border-l-amber-500 hover:bg-amber-950/45'
+        ? 'bg-warning/10 border-l-4 border-l-warning hover:bg-warning/15'
         : 'hover:bg-surface-2/60'
   }${excluida ? ' opacity-40' : ''}`;
   const skuClass = esServicio
-    ? 'text-emerald-300'
+    ? 'text-success'
     : esFantasma
-      ? 'text-amber-300'
-      : 'text-accent-glow';
+      ? 'text-warning'
+      : 'text-primary';
 
   return (
     <tr
@@ -129,26 +129,26 @@ export function DocumentRow({
         <div className="flex items-center gap-1.5 flex-wrap">
           {drag?.handle}
           {esFantasma && (
-            <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-amber-950 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-warning-solid text-white px-1.5 py-0.5 rounded flex items-center gap-0.5">
               <Ghost className="h-2.5 w-2.5" /> Fantasma
             </span>
           )}
           {esServicio && (
-            <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500 text-emerald-950 px-1.5 py-0.5 rounded flex items-center gap-0.5">
+            <span className="text-[10px] font-bold uppercase tracking-wider bg-success-solid text-white px-1.5 py-0.5 rounded flex items-center gap-0.5">
               <Wrench className="h-2.5 w-2.5" /> Servicio
             </span>
           )}
           <span className={`font-mono text-xs font-bold ${skuClass}`}>{vm.sku}</span>
           {vm.productCurrency !== vm.monedaDocumento && (
             <span
-              className="text-[10px] font-bold border border-amber-700/50 bg-amber-900/20 text-amber-300 px-1.5 py-0.5 rounded"
+              className="text-[10px] font-bold border border-warning/30 bg-warning/10 text-warning px-1.5 py-0.5 rounded"
               title={`Línea en ${vm.productCurrency} convertida a ${vm.monedaDocumento}${vm.toleranciaTc != null ? ` con TC del Banxico ±${vm.toleranciaTc} de tolerancia` : ''}`}
             >
               {vm.productCurrency} → {vm.monedaDocumento}
             </span>
           )}
           {vm.esOverride && !esFantasma && !esServicio && (
-            <span className="text-[10px] font-bold bg-violet-900/30 text-violet-300 px-1.5 py-0.5 rounded uppercase">
+            <span className="text-[10px] font-bold bg-apoyo/10 text-apoyo px-1.5 py-0.5 rounded uppercase">
               <Pen className="inline h-2.5 w-2.5 mr-0.5" /> Editado
             </span>
           )}
@@ -165,12 +165,12 @@ export function DocumentRow({
           {vm.tieneNota && (
             <button
               type="button"
-              title="Nota de línea"
+              aria-label="Nota de línea" title="Nota de línea"
               onClick={(e) => {
                 e.stopPropagation();
                 window.dispatchEvent(new CustomEvent('cot:open-nota', { detail: { uid: vm.uid } }));
               }}
-              className="text-accent-glow hover:opacity-80"
+              className="text-primary hover:opacity-80"
             >
               <MessageSquare className="h-3.5 w-3.5" />
             </button>
@@ -374,7 +374,7 @@ export function DocumentRow({
                   cb.onRemove(vm.uid);
                   setMenuOpen(false);
                 }}
-                className="w-full text-left text-[11px] px-2 py-1.5 hover:bg-rose-900/30 text-rose-400 flex items-center gap-2"
+                className="w-full text-left text-[11px] px-2 py-1.5 hover:bg-danger/10 text-danger flex items-center gap-2"
               >
                 <Trash2 className="h-3 w-3" /> Eliminar
               </button>
@@ -408,7 +408,7 @@ export function SortableDocumentRow(props: {
   const handle = (
     <button
       type="button"
-      title="Arrastra para reordenar"
+      aria-label="Arrastra para reordenar" title="Arrastra para reordenar"
       onClick={(e) => e.stopPropagation()}
       className="cursor-grab active:cursor-grabbing text-muted-foreground hover:text-foreground touch-none"
       {...attributes}
@@ -456,21 +456,21 @@ export function DocumentRowCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5 flex-wrap">
             {esFantasma && (
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500 text-amber-950 px-1.5 py-0.5 rounded">Fantasma</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-warning-solid text-white px-1.5 py-0.5 rounded">Fantasma</span>
             )}
             {esServicio && (
-              <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500 text-emerald-950 px-1.5 py-0.5 rounded">Servicio</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider bg-success-solid text-white px-1.5 py-0.5 rounded">Servicio</span>
             )}
-            <span className="font-mono text-xs font-bold text-accent-glow">{vm.sku}</span>
+            <span className="font-mono text-xs font-bold text-primary">{vm.sku}</span>
             {vm.productCurrency !== vm.monedaDocumento && (
-              <span className="text-[10px] font-bold border border-amber-700/50 bg-amber-900/20 text-amber-300 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] font-bold border border-warning/30 bg-warning/10 text-warning px-1.5 py-0.5 rounded">
                 {vm.productCurrency} → {vm.monedaDocumento}
               </span>
             )}
           </div>
           <div className="text-[13px] text-muted-foreground mt-0.5">{vm.nom}</div>
         </div>
-        <button type="button" onClick={() => cb.onRemove(vm.uid)} className="text-rose-400 text-[11px] shrink-0 hover:underline">
+        <button type="button" onClick={() => cb.onRemove(vm.uid)} className="text-danger text-[11px] shrink-0 hover:underline">
           Eliminar
         </button>
       </div>
@@ -613,7 +613,7 @@ export function DocumentRowCard({
 
       {cb.onEdit && (
         <div className="flex items-center justify-end">
-          <button type="button" onClick={() => cb.onEdit?.(vm.uid)} className="text-[11px] text-accent-glow hover:underline">
+          <button type="button" onClick={() => cb.onEdit?.(vm.uid)} className="text-[11px] text-primary hover:underline">
             Editar línea
           </button>
         </div>
@@ -625,7 +625,7 @@ export function DocumentRowCard({
             type="button"
             onClick={() => cb.onToggleExpand(vm.uid)}
             aria-expanded={vm.expanded}
-            className="text-[11px] text-accent-glow flex items-center gap-1"
+            className="text-[11px] text-primary flex items-center gap-1"
           >
             {vm.expanded ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
             {vm.expanded ? 'Cerrar detalles' : 'Detalles'}

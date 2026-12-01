@@ -60,7 +60,7 @@ export function RowExpanded({
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">{fuente}</div>
             {item.productCurrency !== moneda && (
-              <div className="text-[10px] text-amber-400 mt-0.5">
+              <div className="text-[10px] text-warning mt-0.5">
                 Se aplica TC automáticamente.
               </div>
             )}

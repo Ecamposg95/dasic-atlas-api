@@ -54,7 +54,6 @@ function Row({ item }: { item: ConfigItem }) {
               },
             )
           }
-          className="bg-accent-glow hover:bg-accent-glow/90 text-slate-950"
         >
           Guardar
         </Button>

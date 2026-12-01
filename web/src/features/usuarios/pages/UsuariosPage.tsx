@@ -163,7 +163,7 @@ export function UsuariosPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <UserCog className="h-5 w-5 text-accent-glow" /> Usuarios
+            <UserCog className="h-5 w-5 text-primary" /> Usuarios
           </span>
         }
         actions={
@@ -258,14 +258,14 @@ export function UsuariosPage() {
                 </button>
                 <button
                   onClick={() => setModalPassword(u)}
-                  className="text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 px-1.5 text-xs"
+                  className="text-warning hover:text-warning px-1.5 text-xs"
                 >
                   Contraseña
                 </button>
                 <button
                   onClick={() => onEliminar(u)}
                   disabled={eliminarMut.isPending || u.id === user?.id}
-                  className="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 px-1.5 text-xs disabled:opacity-40"
+                  className="text-danger hover:text-danger px-1.5 text-xs disabled:opacity-40"
                   title={
                     u.id === user?.id
                       ? 'No puedes eliminarte a ti mismo'

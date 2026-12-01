@@ -3,17 +3,17 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider transition-colors',
+  'inline-flex items-center rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.08em] transition-colors',
   {
     variants: {
       variant: {
         default: 'border-border bg-surface-2 text-muted-foreground',
-        cyan: 'border-accent-glow/30 bg-accent-glow/15 text-accent-deep dark:border-accent-glow/40 dark:bg-accent-glow/10 dark:text-accent-glow',
-        amber: 'border-amber-300 bg-amber-100 text-amber-700 dark:border-amber-700/50 dark:bg-amber-900/30 dark:text-amber-300',
-        emerald: 'border-emerald-300 bg-emerald-100 text-emerald-700 dark:border-emerald-700/50 dark:bg-emerald-900/30 dark:text-emerald-300',
-        rose: 'border-rose-300 bg-rose-100 text-rose-700 dark:border-rose-700/50 dark:bg-rose-900/30 dark:text-rose-300',
-        sky: 'border-sky-300 bg-sky-100 text-sky-700 dark:border-sky-700/50 dark:bg-sky-900/30 dark:text-sky-300',
-        violet: 'border-violet-300 bg-violet-100 text-violet-700 dark:border-violet-700/50 dark:bg-violet-900/30 dark:text-violet-300',
+        cyan: 'border-primary/30 bg-primary/10 text-primary',
+        amber: 'border-warning/30 bg-warning/10 text-warning',
+        emerald: 'border-success/30 bg-success/10 text-success',
+        rose: 'border-danger/30 bg-danger/10 text-danger',
+        sky: 'border-info/30 bg-info/10 text-info',
+        violet: 'border-apoyo/30 bg-apoyo/10 text-apoyo',
         slate: 'border-border bg-surface-2 text-muted-foreground',
       },
     },

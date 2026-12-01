@@ -51,7 +51,7 @@ export function DrawerBorradores() {
         onClose={() => setOpen(false)}
         title={
           <span className="flex items-center gap-2">
-            <ClipboardList className="h-4 w-4 text-accent-glow" /> Borradores apilados
+            <ClipboardList className="h-4 w-4 text-primary" /> Borradores apilados
           </span>
         }
         footer={
@@ -92,7 +92,7 @@ export function DrawerBorradores() {
               className="block p-3 rounded border border-border hover:border-accent-glow bg-background transition"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-mono text-xs font-bold text-accent-glow">{b.folio}</span>
+                <span className="font-mono text-xs font-bold text-primary">{b.folio}</span>
                 <span className="text-[10px] text-muted-foreground">
                   {fmtDate(b.actualizado_en)}
                 </span>
@@ -101,7 +101,7 @@ export function DrawerBorradores() {
                 {b.cliente_nombre ?? 'Sin cliente'}
               </div>
               <div className="flex items-center justify-between mt-1">
-                <span className="font-mono text-xs font-bold text-accent-glow">
+                <span className="font-mono text-xs font-bold text-primary">
                   {fmtMoney(b.total, b.moneda)}
                 </span>
                 <div className="flex items-center gap-2">

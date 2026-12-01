@@ -29,7 +29,7 @@ export function ContactosTab({ clienteId }: { clienteId: number }) {
           <div key={c.id} className="flex items-center justify-between rounded-md border border-border px-3 py-2">
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 text-sm">
-                {c.es_principal && <Star className="h-3.5 w-3.5 text-amber-500 shrink-0" />}
+                {c.es_principal && <Star className="h-3.5 w-3.5 text-warning shrink-0" />}
                 <span className="font-medium truncate">{c.nombre}</span>
                 {c.cargo && <span className="text-xs text-muted-foreground">· {c.cargo}</span>}
               </div>
@@ -38,18 +38,18 @@ export function ContactosTab({ clienteId }: { clienteId: number }) {
             <div className="flex items-center gap-1 shrink-0">
               <button
                 onClick={() => navigate(`/spa/cotizador?cliente=${clienteId}&contacto=${c.id}`)}
-                className="p-1 text-muted-foreground hover:text-emerald-500"
-                title="Cotizar"
+                className="p-1 text-muted-foreground hover:text-success"
+                aria-label="Cotizar" title="Cotizar"
               >
                 <FileText className="h-4 w-4" />
               </button>
-              <button onClick={() => abrirEditar(c)} className="p-1 text-muted-foreground hover:text-accent-glow" title="Editar"><Pencil className="h-4 w-4" /></button>
+              <button onClick={() => abrirEditar(c)} className="p-1 text-muted-foreground hover:text-primary" aria-label="Editar" title="Editar"><Pencil className="h-4 w-4" /></button>
               <button
                 onClick={async () => {
                   if (await confirm({ mensaje: `¿Eliminar a ${c.nombre}?`, tono: 'danger' })) eliminar.mutate(c.id);
                 }}
-                className="p-1 text-muted-foreground hover:text-rose-500"
-                title="Eliminar"
+                className="p-1 text-muted-foreground hover:text-danger"
+                aria-label="Eliminar" title="Eliminar"
               >
                 <Trash2 className="h-4 w-4" />
               </button>

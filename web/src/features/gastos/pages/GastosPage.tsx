@@ -78,7 +78,7 @@ function GastoRow({ item, onEdit, onDelete, isDeleting }: RowProps) {
           <Button
             size="sm"
             variant="secondary"
-            title="Editar gasto"
+            aria-label="Editar gasto" title="Editar gasto"
             onClick={() => onEdit(item)}
           >
             <Pencil className="h-3.5 w-3.5" />
@@ -86,10 +86,10 @@ function GastoRow({ item, onEdit, onDelete, isDeleting }: RowProps) {
           <Button
             size="sm"
             variant="outline"
-            title="Eliminar gasto"
+            aria-label="Eliminar gasto" title="Eliminar gasto"
             disabled={isDeleting}
             onClick={() => onDelete(item)}
-            className="text-rose-600 border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:text-rose-400 dark:border-rose-900 dark:hover:bg-rose-950 dark:hover:text-rose-300"
+            className="text-danger border-danger/30 hover:bg-danger/10 hover:text-danger"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </Button>
@@ -217,7 +217,7 @@ export function GastosPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <Receipt className="h-6 w-6 text-accent-glow" />
+            <Receipt className="h-6 w-6 text-primary" />
             Gastos
           </span>
         }

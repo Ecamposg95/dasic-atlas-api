@@ -1,6 +1,8 @@
 import { useEmpresaResumen } from '../../hooks/useEmpresa360';
 
-const money = (n: number) => `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
+// El signo va antes del símbolo: «-$189.38», no «$-189.38».
+const money = (n: number) =>
+  `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 export function ResumenTab({ clienteId }: { clienteId: number }) {
   const { data, isLoading } = useEmpresaResumen(clienteId);
@@ -17,9 +19,15 @@ export function ResumenTab({ clienteId }: { clienteId: number }) {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-1">
       {cards.map(([label, val]) => (
-        <div key={label} className="rounded-lg border border-border bg-surface-2 p-3">
-          <div className="text-xs text-muted-foreground">{label}</div>
-          <div className="text-lg font-semibold text-foreground mt-1">{val}</div>
+        <div key={label} className="rounded-2xl border border-border bg-card p-4 shadow-elev-1">
+          <div className="text-[10.5px] uppercase tracking-[0.12em] text-muted-foreground">{label}</div>
+          <div
+            className={`text-xl font-light tracking-tight tabular-nums mt-1.5 ${
+              val.startsWith('-') ? 'text-danger' : 'text-foreground'
+            }`}
+          >
+            {val}
+          </div>
         </div>
       ))}
     </div>

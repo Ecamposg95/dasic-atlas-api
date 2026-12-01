@@ -54,6 +54,23 @@ export default {
           DEFAULT: 'hsl(var(--primary) / <alpha-value>)',
           foreground: 'hsl(var(--primary-foreground) / <alpha-value>)',
         },
+        // Estados. DEFAULT está afinado para texto y tintes (`text-danger`,
+        // `bg-danger/10`, `border-danger/30`); `solid` es el relleno pleno
+        // que lleva texto blanco encima (`bg-danger-solid text-white`).
+        success: { DEFAULT: 'hsl(var(--success) / <alpha-value>)', solid: 'hsl(var(--success-solid) / <alpha-value>)' },
+        warning: { DEFAULT: 'hsl(var(--warning) / <alpha-value>)', solid: 'hsl(var(--warning-solid) / <alpha-value>)' },
+        danger: { DEFAULT: 'hsl(var(--danger) / <alpha-value>)', solid: 'hsl(var(--danger-solid) / <alpha-value>)' },
+        info: { DEFAULT: 'hsl(var(--info) / <alpha-value>)', solid: 'hsl(var(--info-solid) / <alpha-value>)' },
+        // Segundo color de la marca (índigo/lavanda): fantasmas, series de apoyo.
+        apoyo: { DEFAULT: 'hsl(var(--apoyo) / <alpha-value>)', solid: 'hsl(var(--apoyo-solid) / <alpha-value>)' },
+      },
+      // Marca Atlas: tipografía ligera, nunca 700. `font-bold` heredado rinde
+      // 600 y `font-semibold` 500 sin tocar cada componente.
+      fontWeight: {
+        semibold: '500',
+        bold: '600',
+        extrabold: '600',
+        black: '600',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Arial', 'sans-serif'],
@@ -65,9 +82,13 @@ export default {
         'elev-3': '0 8px 32px -8px hsl(var(--shadow-color) / 0.20)',
         'glow-accent': '0 0 0 1px hsl(var(--ring) / 0.20), 0 0 24px -6px hsl(var(--ring) / 0.35)',
       },
+      // Radios Atlas: más generosos. Card/modal = 2xl (22px), campos = lg (12px).
       borderRadius: {
-        xl: '0.875rem',
-        '2xl': '1.25rem',
+        DEFAULT: '0.5rem',
+        md: '0.625rem',
+        lg: '0.75rem',
+        xl: '1rem',
+        '2xl': '1.375rem',
       },
       transitionTimingFunction: {
         premium: 'cubic-bezier(0.16, 1, 0.3, 1)',

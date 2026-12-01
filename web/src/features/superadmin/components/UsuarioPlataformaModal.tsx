@@ -133,7 +133,7 @@ export function UsuarioPlataformaModal({ mode, usuario, onSave, onClose, busy }:
             </select>
           </FormField>
           {rol === 'superadmin' && (
-            <p className="font-mono text-[10px] text-amber-400 mt-1">
+            <p className="font-mono text-[10px] text-warning mt-1">
               Superadmin tiene acceso total a la consola de plataforma.
             </p>
           )}
@@ -179,7 +179,7 @@ export function UsuarioPlataformaModal({ mode, usuario, onSave, onClose, busy }:
 
         {/* Error inline */}
         {err && (
-          <div className="font-mono text-[11px] bg-rose-900/30 border border-rose-700/50 rounded p-2 text-rose-300">
+          <div className="font-mono text-[11px] bg-danger/10 border border-danger/30 rounded p-2 text-danger">
             {err}
           </div>
         )}

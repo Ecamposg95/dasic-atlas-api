@@ -74,18 +74,18 @@ export function PipelineMetricasBar({ pipelineId }: { pipelineId: number | null 
             label="Ganados"
             value={String(metricas.ganados.count)}
             monto={montoDe(metricas.ganados)}
-            toneClass="text-emerald-600 dark:text-emerald-400"
+            toneClass="text-success"
           />
           <MetricChip
             label="Perdidos"
             value={String(metricas.perdidos.count)}
             monto={montoDe(metricas.perdidos)}
-            toneClass="text-rose-600 dark:text-rose-400"
+            toneClass="text-danger"
           />
           <MetricChip
             label="Conversión"
             value={tasa != null && !Number.isNaN(tasa) ? `${tasa.toLocaleString('es-MX', { maximumFractionDigits: 1 })}%` : '—'}
-            toneClass="text-accent-deep dark:text-accent-glow"
+            toneClass="text-primary"
           />
         </>
       ) : (
@@ -107,7 +107,7 @@ export function PipelineMetricasBar({ pipelineId }: { pipelineId: number | null 
             className={cn(
               'px-2.5 py-1 text-[11px] font-medium transition-colors',
               dias === p
-                ? 'bg-accent-glow/15 text-accent-deep dark:text-accent-glow'
+                ? 'bg-accent-glow/15 text-primary'
                 : 'text-muted-foreground hover:bg-surface-2 hover:text-foreground',
             )}
           >

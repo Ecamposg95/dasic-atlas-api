@@ -92,7 +92,7 @@ export function RegistrarRecepcionModal({ id, folio, onClose }: Props) {
                     <td className="p-1.5">
                       <div className="text-foreground">
                         {l.producto?.nombre ?? l.descripcion_libre ?? l.sku_libre ?? '—'}
-                        {l.producto_id == null && <span className="ml-1 text-[10px] text-amber-500">fantasma</span>}
+                        {l.producto_id == null && <span className="ml-1 text-[10px] text-warning">fantasma</span>}
                       </div>
                       {(l.clave_unidad_sat || l.clave_prod_serv) && (
                         <div className="text-[10px] font-mono text-muted-foreground">SAT {l.clave_prod_serv ?? '—'} · {l.clave_unidad_sat ?? '—'}</div>

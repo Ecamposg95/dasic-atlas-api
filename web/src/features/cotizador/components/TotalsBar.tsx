@@ -241,13 +241,13 @@ export function TotalsBar() {
 
   const margenStat: DocStat = {
     statKey: 'margen',
-    label: <><TrendingUp className="h-3 w-3 text-emerald-400" /> Margen</>,
+    label: <><TrendingUp className="h-3 w-3 text-success" /> Margen</>,
     value: `${fmtMoney(margen, moneda)} (${margenPct.toFixed(1)}%)`,
-    valueClass: `font-mono text-sm font-semibold ${margen < 0 ? 'text-rose-400' : margenPct < 15 ? 'text-amber-300' : 'text-emerald-300'}`,
+    valueClass: `font-mono text-sm font-semibold ${margen < 0 ? 'text-danger' : margenPct < 15 ? 'text-warning' : 'text-success'}`,
   };
   const totalStat: DocStat = {
     statKey: 'total',
-    label: <><Coins className="h-3 w-3 text-accent-glow" /> Total</>,
+    label: <><Coins className="h-3 w-3 text-primary" /> Total</>,
     value: <span aria-live="polite">{fmtMoney(total, moneda)}</span>,
     emphasis: 'accent',
   };
@@ -264,29 +264,29 @@ export function TotalsBar() {
 
   const avgClass =
     margenStats.avg < 5
-      ? 'bg-rose-900/30 text-rose-300 border-rose-700/50'
+      ? 'bg-danger/10 text-danger border-danger/30'
       : margenStats.avg < 15
-        ? 'bg-amber-900/30 text-amber-300 border-amber-700/50'
-        : 'bg-emerald-900/30 text-emerald-300 border-emerald-700/50';
+        ? 'bg-warning/10 text-warning border-warning/30'
+        : 'bg-success/10 text-success border-success/30';
 
   return (
     <DocumentTotalsBar
       warnings={
         <>
           {err && (
-            <div className="mb-2 text-[11px] bg-rose-900/30 border border-rose-700/50 text-rose-300 rounded px-2 py-1.5 flex items-center gap-1.5">
+            <div className="mb-2 text-[11px] bg-danger/10 border border-danger/30 text-danger rounded px-2 py-1.5 flex items-center gap-1.5">
               <AlertTriangle className="h-3 w-3 shrink-0" />
               {err}
             </div>
           )}
           {reasons.length > 0 && cart.length > 0 && (
-            <div className="mb-1 text-[11px] text-amber-400 flex items-center gap-1">
+            <div className="mb-1 text-[11px] text-warning flex items-center gap-1">
               <AlertTriangle className="h-3 w-3" />
               Pendiente para guardar: {reasons.join(', ')}
             </div>
           )}
           {margenStats.bajas > 0 && (
-            <div className="mb-1 text-[11px] text-amber-400 flex items-center gap-1">
+            <div className="mb-1 text-[11px] text-warning flex items-center gap-1">
               <AlertTriangle className="h-3 w-3" />
               {margenStats.criticas > 0
                 ? `${margenStats.criticas} línea(s) con utilidad crítica (<5 %)`
@@ -302,13 +302,13 @@ export function TotalsBar() {
                 Por moneda nativa
               </span>
               {breakdown.usd_count > 0 && (
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border bg-accent-glow/10 text-accent-glow border-accent-glow/40">
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border bg-accent-glow/10 text-primary border-accent-glow/40">
                   USD {breakdown.usd_count} línea{breakdown.usd_count === 1 ? '' : 's'} · $
                   {breakdown.usd.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>
               )}
               {breakdown.mxn_count > 0 && (
-                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border bg-emerald-900/30 text-emerald-300 border-emerald-700/50">
+                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border bg-success/10 text-success border-success/30">
                   MXN {breakdown.mxn_count} línea{breakdown.mxn_count === 1 ? '' : 's'} · $
                   {breakdown.mxn.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                 </span>

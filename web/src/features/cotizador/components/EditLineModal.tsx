@@ -167,7 +167,7 @@ export function EditLineModal() {
       <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="editline-title" className="bg-card border border-border rounded-xl shadow-2xl max-w-lg w-full p-5 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
           <h3 id="editline-title" className="text-lg font-semibold flex items-center gap-2">
-            <Pen className="h-4 w-4 text-accent-glow" /> Editar línea
+            <Pen className="h-4 w-4 text-primary" /> Editar línea
           </h3>
           <button type="button" onClick={onClose} aria-label="Cerrar" className="text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />
@@ -176,8 +176,8 @@ export function EditLineModal() {
 
         <div className={`inline-block text-[11px] font-bold uppercase px-2 py-0.5 rounded mb-3 ${
           esFantasma
-            ? 'bg-purple-900/30 text-purple-300'
-            : 'bg-accent-glow/10 text-accent-glow'
+            ? 'bg-apoyo/10 text-apoyo'
+            : 'bg-accent-glow/10 text-primary'
         }`}>
           {esFantasma
             ? '👻 Fantasma'
@@ -226,7 +226,7 @@ export function EditLineModal() {
             )}
 
             {!esFantasma && esCatalogo && (
-              <div className="text-xs bg-amber-900/20 border border-amber-700/50 rounded p-2 mb-3 text-amber-300">
+              <div className="text-xs bg-warning/10 border border-warning/30 rounded p-2 mb-3 text-warning">
                 {isAdmin
                   ? '«Guardar» aplica el override solo en esta cotización. Usa «Guardar y actualizar catálogo» para modificar también el producto maestro.'
                   : 'Override solo en esta cotización. El catálogo no se modifica.'}
@@ -234,7 +234,7 @@ export function EditLineModal() {
             )}
 
             {err && (
-              <div className="text-xs bg-rose-900/30 border border-rose-700/50 rounded p-2 mb-3 text-rose-300">
+              <div className="text-xs bg-danger/10 border border-danger/30 rounded p-2 mb-3 text-danger">
                 {err}
               </div>
             )}
@@ -252,7 +252,7 @@ export function EditLineModal() {
                 <button
                   type="button"
                   onClick={() => { setShowReplace(true); setSearchQ(''); }}
-                  className="text-xs text-accent-glow hover:underline ml-auto flex items-center gap-1"
+                  className="text-xs text-primary hover:underline ml-auto flex items-center gap-1"
                 >
                   <Shuffle className="h-3 w-3" /> Reemplazar producto
                 </button>
@@ -272,7 +272,7 @@ export function EditLineModal() {
                   );
                 }, 100);
               }}
-              className="text-xs text-muted-foreground hover:text-accent-glow hover:underline mb-3 flex items-center gap-1"
+              className="text-xs text-muted-foreground hover:text-primary hover:underline mb-3 flex items-center gap-1"
             >
               <MessageSquare className="h-3 w-3" /> Editar nota larga / productos similares…
             </button>
@@ -309,7 +309,7 @@ export function EditLineModal() {
                   onClick={() => onPickReplacement(p)}
                   className="w-full text-left px-3 py-2 rounded hover:bg-surface-2/60 transition border border-transparent hover:border-accent-glow/40"
                 >
-                  <div className="font-mono text-[11px] font-bold text-accent-glow">
+                  <div className="font-mono text-[11px] font-bold text-primary">
                     {p.sku_comercial || p.sku || '—'}
                   </div>
                   <div className="text-xs text-foreground truncate">{p.nombre}</div>

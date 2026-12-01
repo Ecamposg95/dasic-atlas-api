@@ -83,11 +83,11 @@ export function AgregarLineaFantasmaModal({
             <Input type="number" step="0.01" min="0" value={precio} onChange={(e) => setPrecio(e.target.value)} className="text-right font-mono" />
           </div>
         </div>
-        {err && <div className="text-xs bg-rose-50 dark:bg-rose-900/30 border border-rose-300 dark:border-rose-700/50 rounded p-2 text-rose-700 dark:text-rose-300">{err}</div>}
+        {err && <div className="text-xs bg-danger/10 border border-danger/30 rounded p-2 text-danger">{err}</div>}
       </div>
       <ModalFooter>
         <Button variant="ghost" size="sm" onClick={handleClose}>Cancelar</Button>
-        <Button size="sm" onClick={onSave} className="bg-amber-600 hover:bg-amber-700 text-white">Agregar</Button>
+        <Button size="sm" onClick={onSave} className="bg-warning-solid hover:bg-warning-solid/90 text-white">Agregar</Button>
       </ModalFooter>
     </Modal>
   );

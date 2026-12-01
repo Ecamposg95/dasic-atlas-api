@@ -54,7 +54,7 @@ export function OrdenPicker({
     return (
       <div className="w-full flex items-center justify-between gap-2 px-3 py-2 border border-border-strong rounded-md bg-card">
         <div className="min-w-0">
-          <div className="text-sm font-medium font-mono text-accent-glow truncate">
+          <div className="text-sm font-medium font-mono text-primary truncate">
             {value.folio}
           </div>
           {value.cliente_nombre && (
@@ -66,7 +66,7 @@ export function OrdenPicker({
             type="button"
             onClick={onClear}
             aria-label="Quitar orden"
-            className="shrink-0 text-muted-foreground hover:text-rose-400 transition"
+            className="shrink-0 text-muted-foreground hover:text-danger transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -84,7 +84,7 @@ export function OrdenPicker({
   }
   if (error) {
     return (
-      <div className="text-xs text-rose-400 px-3 py-2 border border-rose-800 rounded-md bg-card">
+      <div className="text-xs text-danger px-3 py-2 border border-danger/30 rounded-md bg-card">
         Error al cargar órdenes
       </div>
     );
@@ -128,7 +128,7 @@ export function OrdenPicker({
                 }}
                 className="w-full text-left px-3 py-2 hover:bg-surface-2/60 transition border-b border-border last:border-b-0"
               >
-                <div className="text-sm font-mono text-accent-glow">{o.folio}</div>
+                <div className="text-sm font-mono text-primary">{o.folio}</div>
                 <div className="text-[11px] text-muted-foreground truncate">{o.cliente ?? ''}</div>
               </button>
             ))

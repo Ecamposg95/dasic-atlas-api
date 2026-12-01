@@ -26,8 +26,8 @@ export function AtajosPopover({ atajos }: { atajos: AtajoHandler[] }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-20 right-4 z-30 h-10 w-10 rounded-full bg-surface-2 border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow shadow-lg flex items-center justify-center"
-        title="Atajos de teclado (?)"
+        className="fixed bottom-20 right-4 z-30 h-10 w-10 rounded-full bg-surface-2 border border-border-strong hover:border-accent-glow text-foreground hover:text-primary shadow-lg flex items-center justify-center"
+        aria-label="Atajos de teclado (?)" title="Atajos de teclado (?)"
       >
         <Keyboard className="h-4 w-4" />
       </button>
@@ -37,7 +37,7 @@ export function AtajosPopover({ atajos }: { atajos: AtajoHandler[] }) {
           <div className="bg-card border border-border rounded-xl shadow-2xl max-w-md w-full p-5">
             <div className="flex items-center justify-between mb-3">
               <h3 className="text-lg font-semibold flex items-center gap-2">
-                <Keyboard className="h-4 w-4 text-accent-glow" /> Atajos de teclado
+                <Keyboard className="h-4 w-4 text-primary" /> Atajos de teclado
               </h3>
               <button type="button" onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground">
                 <X className="h-4 w-4" />
