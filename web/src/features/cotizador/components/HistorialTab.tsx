@@ -37,9 +37,9 @@ const ESTATUS_OPCIONES: Array<{ key: EstatusOrden | ''; label: string }> = [
 ];
 
 const ESTATUS_CLASS: Record<EstatusOrden, string> = {
-  cotizacion: 'bg-accent-glow/10 text-accent-glow border border-accent-glow/40',
-  pendiente: 'bg-amber-900/30 text-amber-300 border border-amber-700/50',
-  pagada: 'bg-emerald-900/30 text-emerald-300 border border-emerald-700/50',
+  cotizacion: 'bg-accent-glow/10 text-primary border border-accent-glow/40',
+  pendiente: 'bg-warning/10 text-warning border border-warning/30',
+  pagada: 'bg-success/10 text-success border border-success/30',
   cancelada: 'bg-surface-2 text-muted-foreground border border-border-strong',
 };
 
@@ -249,14 +249,14 @@ export function HistorialTab({ clienteIdFiltro: _clienteIdFiltro }: { clienteIdF
             )}
             {items.map((o) => (
               <tr key={o.id} className="border-b border-border hover:bg-surface-2/60">
-                <td className="p-2 font-mono text-[11px] font-bold text-accent-glow">{o.folio}</td>
+                <td className="p-2 font-mono text-[11px] font-bold text-primary">{o.folio}</td>
                 <td className="p-2 text-foreground max-w-xs truncate">{o.cliente ?? '—'}</td>
                 <td className="p-2"><span className={badgeEstatus(o.estatus)}>{o.estatus.toUpperCase()}</span></td>
                 <td className="p-2 text-right font-mono font-bold">{fmtMoney(o.total, o.moneda)}</td>
                 <td className="p-2 text-center text-[11px] text-muted-foreground">{fmtDate(o.fecha)}</td>
                 <td className="p-2 text-center">
                   {o.version > 1 && (
-                    <span className="text-[10px] bg-amber-900/30 text-amber-300 px-1.5 py-0.5 rounded">v{o.version}</span>
+                    <span className="text-[10px] bg-warning/10 text-warning px-1.5 py-0.5 rounded">v{o.version}</span>
                   )}
                 </td>
                 <td className="p-2">

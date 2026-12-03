@@ -127,7 +127,7 @@ export function GastoFormModal({ mode, gasto, categorias, onSave, onClose, busy 
         </div>
 
         {err && (
-          <div className="text-xs bg-rose-100 border border-rose-300 rounded p-2 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300">
+          <div className="text-xs bg-danger/15 border border-danger/30 rounded p-2 text-danger">
             {err}
           </div>
         )}

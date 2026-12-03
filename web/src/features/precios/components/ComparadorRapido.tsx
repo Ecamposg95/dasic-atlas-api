@@ -55,7 +55,7 @@ export function ComparadorRapido() {
         {queryText && (
           <div className="mt-4">
             {error ? (
-              <p className="text-sm text-rose-600 dark:text-rose-400">
+              <p className="text-sm text-danger">
                 No se pudo comparar. Intenta de nuevo.
               </p>
             ) : items.length === 0 && !isFetching ? (
@@ -82,7 +82,7 @@ export function ComparadorRapido() {
                           key={`${it.proveedor_id}-${it.precio_id}`}
                           className={
                             isWinner
-                              ? 'bg-emerald-50 dark:bg-emerald-900/20 border-b border-border'
+                              ? 'bg-success/10 border-b border-border'
                               : 'border-b border-border'
                           }
                         >
@@ -90,7 +90,7 @@ export function ComparadorRapido() {
                             <span className="inline-flex items-center gap-1">
                               {idx + 1}
                               {isWinner && (
-                                <Trophy className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                                <Trophy className="h-3.5 w-3.5 text-success" />
                               )}
                             </span>
                           </td>
@@ -100,7 +100,7 @@ export function ComparadorRapido() {
                           <td
                             className={`p-2 text-right font-mono tabular-nums ${
                               isWinner
-                                ? 'text-emerald-700 dark:text-emerald-300 font-semibold'
+                                ? 'text-success font-semibold'
                                 : 'text-foreground'
                             }`}
                           >

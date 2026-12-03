@@ -73,7 +73,7 @@ export function PromoverModal({
           </div>
         </div>
         <p className="text-[11px] text-muted-foreground">Cantidad 0 crea el producto sin entrada de stock. Cualquier cantidad &gt; 0 registra una ENTRADA auditada en el kardex.</p>
-        {err && <div className="text-xs bg-rose-50 dark:bg-rose-900/30 border border-rose-300 dark:border-rose-700/50 rounded p-2 text-rose-700 dark:text-rose-300">{err}</div>}
+        {err && <div className="text-xs bg-danger/10 border border-danger/30 rounded p-2 text-danger">{err}</div>}
       </div>
       <ModalFooter>
         <Button variant="ghost" size="sm" onClick={onClose} disabled={mut.isPending}>Cancelar</Button>

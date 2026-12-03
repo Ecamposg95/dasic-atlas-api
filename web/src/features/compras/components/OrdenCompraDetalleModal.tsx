@@ -46,7 +46,7 @@ export function OrdenCompraDetalleModal({
     <Modal title="Detalle de Orden de Compra" onClose={onClose} size="xl">
       {isLoading && <div className="text-muted-foreground text-sm py-4">Cargando…</div>}
       {error && (
-        <div className="text-rose-600 dark:text-rose-400 text-sm py-4">
+        <div className="text-danger text-sm py-4">
           No se pudo cargar el detalle.
         </div>
       )}
@@ -56,7 +56,7 @@ export function OrdenCompraDetalleModal({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-sm">
             <div>
               <div className="text-xs text-muted-foreground mb-0.5">Folio</div>
-              <div className="font-mono font-bold text-accent-deep dark:text-accent-glow">
+              <div className="font-mono font-bold text-primary">
                 {oc.folio ?? `#${oc.id}`}
               </div>
             </div>
@@ -85,7 +85,7 @@ export function OrdenCompraDetalleModal({
                 <div className="text-xs text-muted-foreground mb-0.5">Cotización origen</div>
                 <a
                   href={`/spa/cotizador?edit=${oc.cotizacion_id}`}
-                  className="text-accent-deep hover:underline text-xs dark:text-accent-glow"
+                  className="text-primary hover:underline text-xs"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -145,7 +145,7 @@ export function OrdenCompraDetalleModal({
           <div className="flex justify-end">
             <div className="text-right">
               <div className="text-xs text-muted-foreground mb-0.5">Total OC</div>
-              <div className="text-lg font-bold text-accent-deep dark:text-accent-glow">
+              <div className="text-lg font-medium text-primary">
                 {fmtMoney(oc.total, oc.moneda)} {oc.moneda}
               </div>
             </div>

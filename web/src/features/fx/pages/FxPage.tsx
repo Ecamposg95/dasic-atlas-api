@@ -106,7 +106,7 @@ function OverrideModal({ onClose, onSaved }: OverrideModalProps) {
       <div className="space-y-3">
         <div>
           <label className="block text-xs text-muted-foreground mb-1">
-            Fecha <span className="text-rose-600 dark:text-rose-400">*</span>
+            Fecha <span className="text-danger">*</span>
           </label>
           <Input
             type="date"
@@ -116,7 +116,7 @@ function OverrideModal({ onClose, onSaved }: OverrideModalProps) {
         </div>
         <div>
           <label className="block text-xs text-muted-foreground mb-1">
-            TC USD/MXN <span className="text-rose-600 dark:text-rose-400">*</span>
+            TC USD/MXN <span className="text-danger">*</span>
           </label>
           <Input
             type="number"
@@ -137,7 +137,7 @@ function OverrideModal({ onClose, onSaved }: OverrideModalProps) {
           />
         </div>
         {err && (
-          <div className="text-xs bg-rose-50 dark:bg-rose-900/30 border border-rose-300 dark:border-rose-700/50 rounded p-2 text-rose-700 dark:text-rose-300">
+          <div className="text-xs bg-danger/10 border border-danger/30 rounded p-2 text-danger">
             {err}
           </div>
         )}
@@ -193,7 +193,7 @@ export function FxPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <Coins className="h-6 w-6 text-accent-glow" /> Tipo de cambio USD/MXN
+            <Coins className="h-6 w-6 text-primary" /> Tipo de cambio USD/MXN
           </span>
         }
       />
@@ -208,7 +208,7 @@ export function FxPage() {
                 <Skeleton className="h-9 w-48" />
               ) : (
                 <>
-                  <p className="text-3xl font-bold tabular-nums text-accent-glow">
+                  <p className="text-3xl font-light tracking-tight tabular-nums text-primary">
                     {tcHoy
                       ? Number(tcHoy.usd_mxn).toLocaleString('es-MX', {
                           minimumFractionDigits: 4,

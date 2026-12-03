@@ -69,7 +69,7 @@ export function HeaderCotizacion() {
   return (
     <>
       {showClienteBanner && (
-        <div className="mb-2 px-3 py-2 rounded-md bg-amber-900/20 border border-amber-700/50 text-amber-200 text-xs flex items-center gap-2">
+        <div className="mb-2 px-3 py-2 rounded-md bg-warning/10 border border-warning/30 text-warning text-xs flex items-center gap-2">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           <span>Selecciona un cliente para que esta cotización pueda guardarse.</span>
         </div>

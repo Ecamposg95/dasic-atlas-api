@@ -301,8 +301,8 @@ export function OrdenCompraFormModal({ onClose }: Props) {
                       type="button"
                       onClick={() => removeLinea(idx)}
                       disabled={crearMut.isPending || lineas.length <= 1}
-                      className="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 disabled:opacity-30"
-                      title={lineas.length <= 1 ? 'Debe haber al menos una línea' : 'Quitar línea'}
+                      className="text-danger hover:text-danger disabled:opacity-30"
+                      aria-label={lineas.length <= 1 ? 'Debe haber al menos una línea' : 'Quitar línea'} title={lineas.length <= 1 ? 'Debe haber al menos una línea' : 'Quitar línea'}
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -326,7 +326,7 @@ export function OrdenCompraFormModal({ onClose }: Props) {
                 </td>
                 <td colSpan={2} className="px-2 py-2 text-right font-bold text-foreground">
                   Total estimado:{' '}
-                  <span className="font-mono text-accent-deep dark:text-accent-glow">
+                  <span className="font-mono text-primary">
                     {fmtMoneda(totalEstimado)}
                   </span>
                 </td>
@@ -337,7 +337,7 @@ export function OrdenCompraFormModal({ onClose }: Props) {
         </div>
 
         {formErr && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">
             {formErr}
           </div>
         )}

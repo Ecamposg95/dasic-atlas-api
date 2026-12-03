@@ -1,10 +1,11 @@
 import { Area, AreaChart, ResponsiveContainer } from 'recharts';
+import { CHART } from '@/lib/chart-theme';
 
 const TONES: Record<string, string> = {
-  emerald: '#10b981',
-  cyan: '#2ee6a8',
-  rose: '#f43f5e',
-  slate: '#94a3b8',
+  emerald: CHART.success,
+  cyan: CHART.main,
+  rose: CHART.danger,
+  slate: CHART.neutral,
 };
 
 export function Sparkline({

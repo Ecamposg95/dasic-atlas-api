@@ -63,7 +63,7 @@ interface KpiProps {
   loading?: boolean;
 }
 
-function KpiCard({ label, value, sub, Icon, color = 'text-accent-glow', loading }: KpiProps) {
+function KpiCard({ label, value, sub, Icon, color = 'text-primary', loading }: KpiProps) {
   return (
     <Card>
       <CardContent className="pt-5">
@@ -73,7 +73,7 @@ function KpiCard({ label, value, sub, Icon, color = 'text-accent-glow', loading 
             {loading ? (
               <Skeleton className="h-8 w-32" />
             ) : (
-              <p className={`text-2xl font-bold tabular-nums ${color}`}>{value}</p>
+              <p className={`text-2xl font-light tracking-tight tabular-nums ${color}`}>{value}</p>
             )}
             {sub && !loading && <p className="text-xs text-muted-foreground mt-1">{sub}</p>}
           </div>
@@ -110,7 +110,7 @@ function VencimientoRow({ item }: { item: VencimientoItem }) {
             href={`/api/ventas/${item.orden_venta_id}/pdf`}
             target="_blank"
             rel="noreferrer"
-            className="text-accent-glow hover:underline"
+            className="text-primary hover:underline"
           >
             OV-{item.orden_venta_id}
           </a>
@@ -209,7 +209,7 @@ export function CuentasPorCobrarPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <TrendingDown className="h-6 w-6 text-accent-glow" /> Centro de cobranza
+            <TrendingDown className="h-6 w-6 text-primary" /> Centro de cobranza
           </span>
         }
         description="Cuentas por cobrar · Aging · Top deudores"
@@ -250,7 +250,7 @@ export function CuentasPorCobrarPage() {
             value={`$${fmtMXN(resumen?.total_pendiente ?? 0)}`}
             sub="MXN"
             Icon={Wallet}
-            color="text-accent-glow"
+            color="text-primary"
             loading={loadingResumen}
           />
           <KpiCard
@@ -258,7 +258,7 @@ export function CuentasPorCobrarPage() {
             value={`$${fmtMXN(resumen?.total_vencido ?? 0)}`}
             sub="MXN"
             Icon={AlertTriangle}
-            color="text-rose-600 dark:text-rose-400"
+            color="text-danger"
             loading={loadingResumen}
           />
           <KpiCard
@@ -266,7 +266,7 @@ export function CuentasPorCobrarPage() {
             value={`$${fmtMXN(resumen?.por_vencer_7d ?? 0)}`}
             sub="MXN"
             Icon={Clock}
-            color="text-amber-600 dark:text-amber-400"
+            color="text-warning"
             loading={loadingResumen}
           />
           <KpiCard

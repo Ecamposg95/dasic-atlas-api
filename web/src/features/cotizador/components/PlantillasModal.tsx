@@ -143,7 +143,7 @@ export function PlantillasModal() {
       <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="plantillas-title" className="bg-card border border-border rounded-xl shadow-2xl max-w-xl w-full p-5 max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-3">
           <h3 id="plantillas-title" className="text-lg font-semibold flex items-center gap-2">
-            <Folder className="h-4 w-4 text-accent-glow" /> Plantillas
+            <Folder className="h-4 w-4 text-primary" /> Plantillas
           </h3>
           <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar" className="text-muted-foreground hover:text-foreground">
             <X className="h-4 w-4" />
@@ -154,14 +154,14 @@ export function PlantillasModal() {
           <button
             type="button"
             onClick={() => setModo('cargar')}
-            className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'cargar' ? 'text-accent-glow border-accent-glow' : 'text-muted-foreground border-transparent'}`}
+            className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'cargar' ? 'text-primary border-accent-glow' : 'text-muted-foreground border-transparent'}`}
           >
             Cargar
           </button>
           <button
             type="button"
             onClick={() => setModo('guardar')}
-            className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'guardar' ? 'text-accent-glow border-accent-glow' : 'text-muted-foreground border-transparent'}`}
+            className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'guardar' ? 'text-primary border-accent-glow' : 'text-muted-foreground border-transparent'}`}
           >
             Guardar carrito actual
           </button>
@@ -188,9 +188,9 @@ export function PlantillasModal() {
                   variant="ghost"
                   disabled={borrar.isPending}
                   onClick={() => onBorrar(p)}
-                  title={p.es_propia ? 'Borrar plantilla' : 'Solo el dueño o un admin puede borrar'}
+                  aria-label={p.es_propia ? 'Borrar plantilla' : 'Solo el dueño o un admin puede borrar'} title={p.es_propia ? 'Borrar plantilla' : 'Solo el dueño o un admin puede borrar'}
                 >
-                  <Trash2 className="h-3 w-3 text-rose-400" />
+                  <Trash2 className="h-3 w-3 text-danger" />
                 </Button>
               </div>
             ))}

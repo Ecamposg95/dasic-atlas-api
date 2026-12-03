@@ -52,7 +52,7 @@ export function CatalogosPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <BookMarked className="h-5 w-5 text-accent-glow" />
+            <BookMarked className="h-5 w-5 text-primary" />
             Catálogos
           </span>
         }
@@ -63,19 +63,19 @@ export function CatalogosPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
           <div className="bg-card border border-border rounded-lg px-3 py-2">
             <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Marcas</div>
-            <div className="text-xl font-bold">{resumen.total_marcas}</div>
+            <div className="text-xl font-medium">{resumen.total_marcas}</div>
           </div>
           <div className="bg-card border border-border rounded-lg px-3 py-2">
             <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Productos</div>
-            <div className="text-xl font-bold">{resumen.total_productos}</div>
+            <div className="text-xl font-medium">{resumen.total_productos}</div>
           </div>
           <div className="bg-card border border-border rounded-lg px-3 py-2">
             <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Categorías</div>
-            <div className="text-xl font-bold">{resumen.total_categorias_producto}</div>
+            <div className="text-xl font-medium">{resumen.total_categorias_producto}</div>
           </div>
           <div className="bg-card border border-border rounded-lg px-3 py-2">
             <div className="text-[10px] uppercase font-bold text-muted-foreground mb-1">Unidades</div>
-            <div className="text-xl font-bold">{resumen.total_unidades}</div>
+            <div className="text-xl font-medium">{resumen.total_unidades}</div>
           </div>
         </div>
       )}

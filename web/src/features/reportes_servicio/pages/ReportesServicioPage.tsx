@@ -115,7 +115,7 @@ function ConversionSection({ dias }: { dias: number }) {
             className="bg-card border border-border rounded-xl p-4"
           >
             <p className="text-xs text-muted-foreground mb-1">{k.label}</p>
-            <p className="text-2xl font-bold text-accent-glow">{k.value}</p>
+            <p className="text-2xl font-light tracking-tight text-primary">{k.value}</p>
             <p className="text-xs text-muted-foreground mt-1">{k.sub}</p>
           </div>
         ))}
@@ -336,7 +336,7 @@ function VencimientosSection({ dias }: { dias: number }) {
           ) : (
             items.map((row) => (
               <DataTableRow key={row.id}>
-                <td className="px-4 py-3 font-mono text-xs text-accent-glow">
+                <td className="px-4 py-3 font-mono text-xs text-primary">
                   {row.folio}
                 </td>
                 <td className="px-4 py-3 text-foreground">
@@ -397,7 +397,7 @@ function OrdenesPendientesSection() {
           ) : (
             items.map((row) => (
               <DataTableRow key={row.id}>
-                <td className="px-4 py-3 font-mono text-xs text-accent-glow">
+                <td className="px-4 py-3 font-mono text-xs text-primary">
                   {row.folio}
                 </td>
                 <td className="px-4 py-3 text-foreground">
@@ -446,7 +446,7 @@ export function ReportesServicioPage({ embedded = false }: { embedded?: boolean 
           onClick={() => setDias(r.value)}
           className={`px-3 py-1.5 rounded-lg text-sm transition ${
             dias === r.value
-              ? 'bg-accent-glow/20 text-accent-glow font-semibold border border-accent-glow/40'
+              ? 'bg-accent-glow/20 text-primary font-semibold border border-accent-glow/40'
               : 'bg-surface-2 text-muted-foreground hover:bg-border'
           }`}
         >
@@ -464,8 +464,8 @@ export function ReportesServicioPage({ embedded = false }: { embedded?: boolean 
       ) : (
         <header className="flex items-center justify-between gap-2 flex-wrap">
           <div className="flex items-center gap-3">
-            <Activity className="h-6 w-6 text-accent-glow" />
-            <h1 className="text-2xl font-semibold">Analítica de servicios</h1>
+            <Activity className="h-6 w-6 text-primary" />
+            <h1 className="text-2xl font-light tracking-tight">Analítica de servicios</h1>
           </div>
           {rangos}
         </header>

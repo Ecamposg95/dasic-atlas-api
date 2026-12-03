@@ -18,9 +18,9 @@ const TABS = ['Resumen', 'Contactos', 'Plantas', 'Activos', 'Estado de cuenta', 
 type Tab = (typeof TABS)[number];
 
 const estatusBadge: Record<string, string> = {
-  activo: 'bg-emerald-500/15 text-emerald-400',
+  activo: 'bg-success/15 text-success',
   inactivo: 'bg-muted-foreground/15 text-muted-foreground',
-  prospecto: 'bg-sky-500/15 text-sky-400',
+  prospecto: 'bg-info/15 text-info',
 };
 
 export function EmpresaDetallePage() {

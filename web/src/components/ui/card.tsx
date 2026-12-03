@@ -9,8 +9,9 @@ const Card = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      'rounded-xl border border-border bg-card text-foreground shadow-elev-2 transition-shadow duration-200 ease-premium hover:shadow-elev-3',
-      accent && 'border-t-2 border-t-accent-glow',
+      // Sin elevación al pasar el cursor: una card estática no debe sugerir clic.
+      'rounded-2xl border border-border bg-card text-foreground shadow-elev-1',
+      accent && 'border-t-2 border-t-primary',
       className,
     )}
     {...props}
@@ -29,7 +30,7 @@ const CardTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HT
   ({ className, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn('text-lg font-semibold tracking-tight text-foreground', className)}
+      className={cn('text-lg font-medium tracking-tight text-foreground', className)}
       {...props}
     />
   ),

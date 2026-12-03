@@ -76,7 +76,7 @@ function RenombrarModal({
           </p>
         </div>
         {err && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">{err}</div>
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">{err}</div>
         )}
       </div>
       <ModalFooter>
@@ -148,7 +148,7 @@ function RenombrarLegacyModal({
           />
         </div>
         {err && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">{err}</div>
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">{err}</div>
         )}
       </div>
       <ModalFooter>
@@ -206,14 +206,14 @@ export function UnidadesTab() {
               <td className="p-3 text-right whitespace-nowrap">
                 <button
                   onClick={() => setModalRename(u)}
-                  title="Renombrar"
+                  aria-label="Renombrar" title="Renombrar"
                   className="text-muted-foreground hover:text-foreground px-1"
                 >
                   <Pen className="h-4 w-4 inline" />
                 </button>
                 <button
                   onClick={() => setModalLegacy(u)}
-                  title="Renombrar en productos (legacy)"
+                  aria-label="Renombrar en productos (legacy)" title="Renombrar en productos (legacy)"
                   className="text-muted-foreground hover:text-foreground px-1"
                 >
                   <History className="h-4 w-4 inline" />

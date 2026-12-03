@@ -20,7 +20,7 @@ export function TabsCotizador({
         onClick={() => onChange('editor')}
         className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition border-b-2 -mb-[2px] ${
           active === 'editor'
-            ? 'text-accent-glow border-accent-glow'
+            ? 'text-primary border-accent-glow'
             : 'text-muted-foreground border-transparent hover:text-foreground'
         }`}
       >
@@ -33,7 +33,7 @@ export function TabsCotizador({
         onClick={() => onChange('historial')}
         className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold transition border-b-2 -mb-[2px] ${
           active === 'historial'
-            ? 'text-accent-glow border-accent-glow'
+            ? 'text-primary border-accent-glow'
             : 'text-muted-foreground border-transparent hover:text-foreground'
         }`}
       >

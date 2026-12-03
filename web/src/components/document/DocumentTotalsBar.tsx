@@ -33,9 +33,9 @@ export function DocumentTotalsBar({
                 className={
                   s.valueClass ??
                   (s.emphasis === 'big'
-                    ? 'font-mono text-lg md:text-2xl font-semibold text-foreground'
+                    ? 'font-mono text-lg md:text-2xl font-light tracking-tight text-foreground'
                     : s.emphasis === 'accent'
-                      ? 'font-mono text-lg md:text-2xl font-bold text-accent-glow'
+                      ? 'font-mono text-lg md:text-2xl font-light tracking-tight text-primary'
                       : 'font-mono text-xs text-muted-foreground')
                 }
               >

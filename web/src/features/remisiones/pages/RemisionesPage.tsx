@@ -101,7 +101,7 @@ function RecepcionModal({ remisionId, folio, onClose }: RecepcionModalProps) {
       <div className="space-y-3">
         <div>
           <label className="block text-xs text-muted-foreground mb-1">
-            Recibido por <span className="text-rose-600 dark:text-rose-400">*</span>
+            Recibido por <span className="text-danger">*</span>
           </label>
           <Input
             value={recibidoPor}
@@ -210,7 +210,7 @@ function DetalleModal({ remisionId, onClose, onEditar, onRecepcion, onCancelar }
           </div>
 
           {data.estado === 'cancelada' && (
-            <div className="rounded-md border border-rose-700/50 bg-rose-900/20 p-3 text-xs text-rose-200 space-y-1">
+            <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger space-y-1">
               <div className="font-semibold">Remisión cancelada</div>
               <div>{data.motivo_cancelacion || 'Sin motivo registrado.'}</div>
             </div>
@@ -312,7 +312,7 @@ function DetalleModal({ remisionId, onClose, onEditar, onRecepcion, onCancelar }
                   variant="outline"
                   onClick={onCrearCotizacion}
                   disabled={crearCotizacion.isPending}
-                  className="text-cyan-600 border-cyan-300 hover:bg-cyan-50 hover:text-cyan-700 dark:text-cyan-400 dark:border-cyan-900 dark:hover:bg-cyan-950 dark:hover:text-cyan-300"
+                  className="text-primary border-primary/30 hover:bg-primary/10 hover:text-primary"
                 >
                   <Repeat className="h-3.5 w-3.5 mr-1" />
                   {crearCotizacion.isPending ? 'Creando…' : 'Crear cotización'}
@@ -323,7 +323,7 @@ function DetalleModal({ remisionId, onClose, onEditar, onRecepcion, onCancelar }
                   size="sm"
                   variant="outline"
                   onClick={() => onCancelar(data.id, data.folio)}
-                  className="text-rose-600 border-rose-300 hover:bg-rose-50 hover:text-rose-700 dark:text-rose-400 dark:border-rose-900 dark:hover:bg-rose-950 dark:hover:text-rose-300"
+                  className="text-danger border-danger/30 hover:bg-danger/10 hover:text-danger"
                 >
                   <Ban className="h-3.5 w-3.5 mr-1" />
                   Cancelar
@@ -371,12 +371,12 @@ function RemisionRow({ item, onVerDetalle, onRecepcion, onEditar }: RowProps) {
   const puedeRecibir = useCan('recibir_remision');
   return (
     <DataTableRow>
-      <td className="px-4 py-3 font-mono text-xs text-accent-glow">{item.folio ?? '—'}</td>
+      <td className="px-4 py-3 font-mono text-xs text-primary">{item.folio ?? '—'}</td>
       <td className="px-4 py-3">
         {item.orden_folio ? (
           <Link
             to={`/spa/cotizador?edit=${item.orden_venta_id}`}
-            className="text-accent-glow hover:underline text-xs font-mono"
+            className="text-primary hover:underline text-xs font-mono"
           >
             {item.orden_folio}
           </Link>
@@ -437,7 +437,7 @@ function RemisionRow({ item, onVerDetalle, onRecepcion, onEditar }: RowProps) {
               variant="outline"
               title="Registrar recepción"
               onClick={() => onRecepcion(item.id, item.folio)}
-              className="text-emerald-600 border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 dark:text-emerald-400 dark:border-emerald-900 dark:hover:bg-emerald-950 dark:hover:text-emerald-300"
+              className="text-success border-success/30 hover:bg-success/10 hover:text-success"
             >
               <CheckSquare className="h-3.5 w-3.5 mr-1" />
               Recibir
@@ -538,7 +538,7 @@ export function RemisionesPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <Truck className="h-6 w-6 text-accent-glow" />
+            <Truck className="h-6 w-6 text-primary" />
             Remisiones
           </span>
         }
@@ -603,7 +603,7 @@ export function RemisionesPage() {
               </div>
             )}
             {ordenVentaFiltro !== null && (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-glow/40 bg-accent-glow/10 px-2.5 py-1 text-xs text-accent-glow">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-glow/40 bg-accent-glow/10 px-2.5 py-1 text-xs text-primary">
                 Filtrando por orden {ordenFolioFiltro ?? `#${ordenVentaFiltro}`}
                 <button
                   type="button"

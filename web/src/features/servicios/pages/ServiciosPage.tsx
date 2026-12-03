@@ -143,7 +143,7 @@ export function ServiciosPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <Wrench className="h-5 w-5 text-accent-glow" /> Servicios
+            <Wrench className="h-5 w-5 text-primary" /> Servicios
           </span>
         }
         actions={
@@ -226,7 +226,7 @@ export function ServiciosPage() {
           )}
           {items.map((s) => (
             <DataTableRow key={s.id}>
-              <td className="px-3 py-2 font-mono text-xs text-accent-deep dark:text-accent-glow">{s.codigo}</td>
+              <td className="px-3 py-2 font-mono text-xs text-primary">{s.codigo}</td>
               <td className="px-3 py-2 font-medium text-foreground">{s.nombre}</td>
               <td className="px-3 py-2">
                 {s.categoria_servicio ? (
@@ -258,7 +258,7 @@ export function ServiciosPage() {
                   <button
                     onClick={() => onEliminar(s)}
                     disabled={eliminarMut.isPending}
-                    className="text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 px-1.5 text-xs disabled:opacity-40"
+                    className="text-danger hover:text-danger px-1.5 text-xs disabled:opacity-40"
                   >
                     Eliminar
                   </button>

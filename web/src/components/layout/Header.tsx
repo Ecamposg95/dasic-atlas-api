@@ -58,7 +58,7 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
   }
 
   return (
-    <header className="h-14 border-b border-border px-4 md:px-6 flex items-center justify-between bg-card/70 backdrop-blur-xl shrink-0">
+    <header className="h-14 border-b border-border px-4 md:px-6 flex items-center justify-between bg-background/75 backdrop-blur-xl shrink-0">
       <div className="flex items-center gap-2 min-w-0">
         <button
           type="button"
@@ -73,7 +73,7 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
           <nav aria-label="Ruta actual" className="flex items-center gap-1.5 text-sm min-w-0">
             <span className="text-muted-foreground hidden sm:inline">{crumb[0]}</span>
             <ChevronRight className="h-3.5 w-3.5 text-muted-foreground/60 hidden sm:inline" />
-            <span className="font-semibold text-foreground truncate">{crumb[1]}</span>
+            <span className="font-medium text-foreground truncate">{crumb[1]}</span>
           </nav>
         ) : (
           <span className="text-sm font-semibold text-foreground truncate">{branding.productName}</span>
@@ -88,11 +88,11 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="flex items-center gap-2 px-2 py-1 rounded-lg hover:bg-surface-2 transition group"
+              className="flex items-center gap-2 pl-1 pr-2 py-1 rounded-full hover:bg-surface-2 transition group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               aria-haspopup="menu"
               aria-expanded={open}
             >
-              <span className="h-8 w-8 rounded-full bg-gradient-to-br from-accent-glow to-accent-deep text-slate-950 text-xs font-bold flex items-center justify-center shadow">
+              <span className="h-8 w-8 rounded-full bg-gradient-to-br from-accent-glow to-accent-deep text-atlas-black text-xs font-medium flex items-center justify-center">
                 {initialsOf(user)}
               </span>
               <div className="hidden sm:flex flex-col items-start leading-tight">
@@ -107,7 +107,7 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
             {open && (
               <div
                 role="menu"
-                className="absolute right-0 top-full mt-1 w-56 bg-card border border-border rounded-lg shadow-elev-2 overflow-hidden z-50"
+                className="absolute right-0 top-full mt-1 w-56 bg-card border border-border rounded-xl shadow-elev-3 overflow-hidden z-50"
               >
                 <div className="px-3 py-2 border-b border-border">
                   <div className="text-sm text-foreground truncate">{user.nombre || '—'}</div>
@@ -117,7 +117,7 @@ export function Header({ onMenuClick }: { onMenuClick?: () => void }) {
                   type="button"
                   onClick={onLogout}
                   disabled={busy}
-                  className="w-full text-left px-3 py-2.5 text-sm text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-900/30 flex items-center gap-2 transition disabled:opacity-50"
+                  className="w-full text-left px-3 py-2.5 text-sm text-danger hover:bg-danger/10 flex items-center gap-2 transition disabled:opacity-50"
                 >
                   <LogOut className="h-3.5 w-3.5" />
                   {busy ? 'Cerrando…' : 'Cerrar sesión'}

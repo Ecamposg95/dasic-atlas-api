@@ -208,7 +208,7 @@ export function ClientesPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-accent-glow" /> Empresas
+            <Users className="h-5 w-5 text-primary" /> Empresas
           </span>
         }
         description={
@@ -350,7 +350,7 @@ export function ClientesPage() {
                 <td className="px-3 py-2 text-right whitespace-nowrap">
                   <button
                     onClick={() => navigate(`/spa/empresas/${c.id}`)}
-                    className="text-accent-deep hover:text-accent-deep/80 dark:text-accent-glow dark:hover:text-accent-glow/80 px-1.5 text-xs"
+                    className="text-primary hover:text-primary/80 px-1.5 text-xs"
                     title="Ver ficha completa"
                   >
                     Ver
@@ -373,7 +373,7 @@ export function ClientesPage() {
                     <button
                       onClick={() => onEliminar(c)}
                       title="Eliminar"
-                      className="text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 px-1.5 text-xs"
+                      className="text-danger hover:text-danger px-1.5 text-xs"
                       disabled={eliminarMut.isPending}
                     >
                       Eliminar

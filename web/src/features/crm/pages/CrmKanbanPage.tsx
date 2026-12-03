@@ -144,7 +144,7 @@ export function CrmKanbanPage() {
           className="mb-0"
           title={
             <span className="flex items-center gap-2">
-              <KanbanSquare className="h-5 w-5 text-accent-glow shrink-0" />
+              <KanbanSquare className="h-5 w-5 text-primary shrink-0" />
               CRM · Pipeline
             </span>
           }

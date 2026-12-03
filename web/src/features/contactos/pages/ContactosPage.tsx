@@ -93,7 +93,7 @@ export function ContactosPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <Contact className="h-5 w-5 text-accent-glow" /> Contactos
+            <Contact className="h-5 w-5 text-primary" /> Contactos
           </span>
         }
         actions={
@@ -159,16 +159,16 @@ export function ContactosPage() {
                   {c.es_principal && <Badge variant="cyan" className="ml-1">Principal</Badge>}
                 </td>
                 <td className="p-2">
-                  <button type="button" onClick={() => setEmpresaId(c.cliente_id)} className="text-accent-glow hover:underline">{c.empresa_nombre}</button>
+                  <button type="button" onClick={() => setEmpresaId(c.cliente_id)} className="text-primary hover:underline">{c.empresa_nombre}</button>
                 </td>
                 <td className="p-2 text-muted-foreground">{c.cargo || '—'}</td>
                 <td className="p-2 text-muted-foreground truncate max-w-[160px]" title={c.email || ''}>{c.email || '—'}</td>
                 <td className="p-2 text-muted-foreground">{c.telefono || '—'}</td>
                 <td className="p-2">
                   <div className="flex items-center justify-center gap-1">
-                    <button type="button" title="Cotizar" onClick={() => onCotizar(c)} className="p-1.5 rounded hover:bg-surface-2/60 text-accent-glow"><FileText className="h-4 w-4" /></button>
-                    <button type="button" title="Historial" onClick={() => setHistContacto(c)} className="p-1.5 rounded hover:bg-surface-2/60 text-muted-foreground"><History className="h-4 w-4" /></button>
-                    <button type="button" title="Editar" onClick={() => { setEditing(c); setFormOpen(true); }} className="p-1.5 rounded hover:bg-surface-2/60 text-muted-foreground"><Pencil className="h-4 w-4" /></button>
+                    <button type="button" aria-label="Cotizar" title="Cotizar" onClick={() => onCotizar(c)} className="p-1.5 rounded hover:bg-surface-2/60 text-primary"><FileText className="h-4 w-4" /></button>
+                    <button type="button" aria-label="Historial" title="Historial" onClick={() => setHistContacto(c)} className="p-1.5 rounded hover:bg-surface-2/60 text-muted-foreground"><History className="h-4 w-4" /></button>
+                    <button type="button" aria-label="Editar" title="Editar" onClick={() => { setEditing(c); setFormOpen(true); }} className="p-1.5 rounded hover:bg-surface-2/60 text-muted-foreground"><Pencil className="h-4 w-4" /></button>
                     <DeleteContactoButton contacto={c} />
                   </div>
                 </td>
@@ -204,7 +204,7 @@ function DeleteContactoButton({ contacto }: { contacto: ContactoGlobal }) {
   return (
     <button
       type="button"
-      title="Eliminar"
+      aria-label="Eliminar" title="Eliminar"
       onClick={async () => {
         if (!(await confirm({ mensaje: `¿Eliminar a ${contacto.nombre}?`, tono: 'danger' }))) return;
         eliminar.mutate(contacto.id, {
@@ -212,7 +212,7 @@ function DeleteContactoButton({ contacto }: { contacto: ContactoGlobal }) {
           onError: () => toast({ kind: 'error', title: 'No se pudo eliminar' }),
         });
       }}
-      className="p-1.5 rounded hover:bg-rose-50 dark:hover:bg-rose-900/20 text-rose-500"
+      className="p-1.5 rounded hover:bg-danger/10 text-danger"
     >
       <Trash2 className="h-4 w-4" />
     </button>

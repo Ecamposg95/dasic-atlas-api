@@ -5,10 +5,11 @@ import type { HeatmapDia } from '../types';
 function intensity(v: number, max: number): string {
   if (v <= 0 || max <= 0) return 'bg-surface-2';
   const r = v / max;
-  if (r > 0.75) return 'bg-emerald-600';
-  if (r > 0.5) return 'bg-emerald-500';
-  if (r > 0.25) return 'bg-emerald-400';
-  return 'bg-emerald-300 dark:bg-emerald-700';
+  // Rampa de un solo tono (el acento) por opacidad: funciona en ambos temas.
+  if (r > 0.75) return 'bg-primary';
+  if (r > 0.5) return 'bg-primary/70';
+  if (r > 0.25) return 'bg-primary/45';
+  return 'bg-primary/25';
 }
 
 export function ActivityHeatmap({
@@ -44,7 +45,7 @@ export function ActivityHeatmap({
     <Card>
       <CardHeader className="pb-2 pt-4 px-4">
         <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
-          <CalendarDays className="h-4 w-4 text-violet-400" /> Actividad — {total} cotizaciones
+          <CalendarDays className="h-4 w-4 text-apoyo" /> Actividad — {total} cotizaciones
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-4">

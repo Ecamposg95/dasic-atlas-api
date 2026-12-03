@@ -98,7 +98,7 @@ export function RegistrarPagoModal({ orden, onClose }: Props) {
       >
       <div className="space-y-3 text-sm">
         <p className="text-muted-foreground text-xs">
-          OC: <span className="font-mono text-accent-deep dark:text-accent-glow">{orden.folio ?? `#${orden.id}`}</span> —{' '}
+          OC: <span className="font-mono text-primary">{orden.folio ?? `#${orden.id}`}</span> —{' '}
           Proveedor:{' '}
           {cargandoDetalle ? (
             <span className="inline-block h-3 w-24 align-middle bg-surface-2 rounded animate-pulse" />
@@ -108,7 +108,7 @@ export function RegistrarPagoModal({ orden, onClose }: Props) {
         </p>
 
         {fallaDetalle && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">
             No se pudo cargar el proveedor de la OC. Cierra y vuelve a intentar.
           </div>
         )}
@@ -133,7 +133,7 @@ export function RegistrarPagoModal({ orden, onClose }: Props) {
         </FormField>
 
         {err && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">
             {err}
           </div>
         )}

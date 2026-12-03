@@ -1,25 +1,18 @@
 export type StatusTone = 'success' | 'warning' | 'info' | 'danger' | 'neutral';
 
-// Cada tono declara su pareja clara y su variante `dark:`.
+// Los tonos salen de los tokens de estado de `index.css` (`--success`,
+// `--warning`, `--info`, `--danger`), que cambian solos entre tema claro y
+// oscuro: aquí no hay ni un color crudo ni un prefijo `dark:`.
 //
-// Antes solo tenía los tonos de la rampa OSCURA y ningún prefijo `dark:`, así
-// que en tema claro pintaba texto `emerald-400` sobre un lavado casi blanco:
-// **1.66:1 de contraste**, contra el mínimo de 4.5:1 que exige WCAG AA. Era
-// ilegible en las 11 pantallas que usan `StatusBadge`. `badge.tsx` ya lo hacía
-// bien desde siempre — esto es espejo de aquello, no un criterio nuevo.
-//
-// El par claro da 4.84:1 y el oscuro 9.39:1. `status-tones.test.ts` lo verifica
-// calculando el contraste, para que nadie los vuelva a tocar a ojo.
+// Historia: la primera versión usaba la rampa OSCURA de Tailwind sin `dark:`
+// y en tema claro pintaba `emerald-400` sobre un lavado casi blanco (1.66:1
+// contra el mínimo de 4.5:1 de WCAG AA). `status-tones.test.ts` calcula el
+// contraste a partir de los tokens para que nadie los ajuste a ojo.
 const TONE_CLASSES: Record<StatusTone, string> = {
-  success:
-    'bg-emerald-100 text-emerald-700 border-emerald-300 dark:bg-emerald-500/15 dark:text-emerald-400 dark:border-emerald-500/30',
-  warning:
-    'bg-amber-100 text-amber-700 border-amber-300 dark:bg-amber-500/15 dark:text-amber-400 dark:border-amber-500/30',
-  info:
-    'bg-sky-100 text-sky-700 border-sky-300 dark:bg-sky-500/15 dark:text-sky-400 dark:border-sky-500/30',
-  danger:
-    'bg-rose-100 text-rose-700 border-rose-300 dark:bg-rose-500/15 dark:text-rose-400 dark:border-rose-500/30',
-  // Neutral ya usaba tokens semánticos: se adapta al tema por sí solo.
+  success: 'bg-success/10 text-success border-success/30',
+  warning: 'bg-warning/10 text-warning border-warning/30',
+  info: 'bg-info/10 text-info border-info/30',
+  danger: 'bg-danger/10 text-danger border-danger/30',
   neutral: 'bg-surface-2 text-muted-foreground border-border',
 };
 

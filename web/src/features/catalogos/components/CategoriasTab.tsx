@@ -70,7 +70,7 @@ function RenombrarModal({
           </p>
         </div>
         {err && (
-          <div className="text-xs bg-rose-100 border border-rose-300 text-rose-700 dark:bg-rose-900/30 dark:border-rose-700/50 dark:text-rose-300 rounded p-2">{err}</div>
+          <div className="text-xs bg-danger/15 border border-danger/30 text-danger rounded p-2">{err}</div>
         )}
       </div>
       <ModalFooter>
@@ -144,15 +144,15 @@ export function CategoriasTab() {
               <td className="p-3 text-right whitespace-nowrap">
                 <button
                   onClick={() => setModalRename(c)}
-                  title="Renombrar"
+                  aria-label="Renombrar" title="Renombrar"
                   className="text-muted-foreground hover:text-foreground px-1"
                 >
                   <Pen className="h-4 w-4 inline" />
                 </button>
                 <button
                   onClick={() => onEliminar(c)}
-                  title="Eliminar"
-                  className="text-rose-600 dark:text-rose-400 hover:text-rose-700 dark:hover:text-rose-300 px-1 disabled:opacity-40"
+                  aria-label="Eliminar" title="Eliminar"
+                  className="text-danger hover:text-danger px-1 disabled:opacity-40"
                   disabled={eliminarMut.isPending}
                 >
                   <Trash2 className="h-4 w-4 inline" />

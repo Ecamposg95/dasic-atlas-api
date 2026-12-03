@@ -78,7 +78,7 @@ export function TCMiniTable() {
   const idleColClass = 'border-border bg-surface-2 text-muted-foreground';
   const deltaBadge =
     'inline-flex items-center gap-0.5 text-[10px] font-bold px-1 py-px rounded ' +
-    'bg-emerald-950/50 border border-emerald-700/50 text-emerald-300';
+    'bg-success/15 border border-success/30 text-success';
 
   return (
     <div className={`mt-1 space-y-1 ${containerClass}`}>
@@ -87,7 +87,7 @@ export function TCMiniTable() {
           type="button"
           onClick={onRefresh}
           disabled={refresh.isPending || !fx}
-          className="text-[10px] flex items-center gap-1 text-muted-foreground hover:text-accent-glow transition disabled:opacity-50"
+          className="text-[10px] flex items-center gap-1 text-muted-foreground hover:text-primary transition disabled:opacity-50"
           title="Refrescar TC oficial desde Banxico"
         >
           <RefreshCw className={`h-2.5 w-2.5 ${refresh.isPending ? 'animate-spin' : ''}`} />

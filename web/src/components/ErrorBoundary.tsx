@@ -16,7 +16,7 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <div className="min-h-screen flex items-center justify-center bg-background px-6">
           <div className="max-w-md text-center">
-            <h1 className="text-2xl font-bold text-foreground mb-3">
+            <h1 className="text-2xl font-light tracking-tight text-foreground mb-3">
               Algo se rompió
             </h1>
             <p className="text-sm text-muted-foreground mb-6">
@@ -29,7 +29,7 @@ export class ErrorBoundary extends Component<Props, State> {
               Recargar
             </button>
             {this.state.error && (
-              <pre className="mt-6 text-left text-xs text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/30 p-3 rounded-lg overflow-auto max-h-40">
+              <pre className="mt-6 text-left text-xs text-danger bg-danger/10 p-3 rounded-lg overflow-auto max-h-40">
                 {String(this.state.error.message ?? this.state.error)}
               </pre>
             )}

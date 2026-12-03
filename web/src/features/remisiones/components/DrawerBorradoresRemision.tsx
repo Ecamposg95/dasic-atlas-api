@@ -53,7 +53,7 @@ function DrawerBorradoresRemisionInner({
         onClose={onClose}
         title={
           <span className="flex items-center gap-2">
-            <ClipboardList className="h-4 w-4 text-accent-glow" /> Borradores de remisión
+            <ClipboardList className="h-4 w-4 text-primary" /> Borradores de remisión
           </span>
         }
         footer={
@@ -95,7 +95,7 @@ function DrawerBorradoresRemisionInner({
               className="block w-full text-left p-3 rounded border border-border hover:border-accent-glow bg-background transition"
             >
               <div className="flex items-center justify-between mb-1">
-                <span className="font-mono text-xs font-bold text-accent-glow">
+                <span className="font-mono text-xs font-bold text-primary">
                   Borrador #{b.id}
                 </span>
                 <span className="text-[10px] text-muted-foreground">

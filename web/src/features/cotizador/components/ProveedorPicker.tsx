@@ -49,8 +49,8 @@ export function ProveedorPicker({ value, onChange, placeholder = 'Sin asignar â€
           <button
             type="button"
             onClick={() => { onChange(null); setQ(''); }}
-            title="Limpiar proveedor"
-            className="absolute right-7 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-rose-400"
+            aria-label="Limpiar proveedor" title="Limpiar proveedor"
+            className="absolute right-7 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-danger"
           >
             <X className="h-3 w-3" />
           </button>
@@ -72,7 +72,7 @@ export function ProveedorPicker({ value, onChange, placeholder = 'Sin asignar â€
                 aria-selected={p.id === value}
                 onClick={() => { onChange(p.id); setOpen(false); setQ(''); }}
                 className={`w-full text-left px-3 py-1.5 text-xs transition border-b border-border last:border-b-0 ${
-                  p.id === value ? 'bg-accent-glow/10 text-accent-glow' : 'text-foreground hover:bg-surface-2/60'
+                  p.id === value ? 'bg-accent-glow/10 text-primary' : 'text-foreground hover:bg-surface-2/60'
                 }`}
               >
                 {p.nombre_empresa}

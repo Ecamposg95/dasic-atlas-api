@@ -4,7 +4,8 @@ import { LayoutDashboard, AlertTriangle, TrendingUp, Package, CreditCard, BellRi
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { PageHeader } from '@/components/ui/page-header';
-import { toast } from '@/lib/toast';
+import { QueryError } from '@/components/ui/query-error';
+import { useQueryClient } from '@tanstack/react-query';
 import { useHero } from '../hooks/useHero';
 import { usePipeline } from '../hooks/usePipeline';
 import { useAlertas } from '../hooks/useAlertas';
@@ -36,19 +37,13 @@ function fmtPct(n: number) {
 
 function useSafeQuery<T>(
   queryResult: { data: T | undefined; isLoading: boolean; error: unknown },
-  label: string,
 ) {
   const { data, isLoading, error } = queryResult;
   useEffect(() => {
-    if (!error) return;
     const status = (error as { status?: number } | undefined)?.status;
-    if (status === 401) {
-      window.location.href = '/spa/login';
-      return;
-    }
-    toast({ kind: 'error', title: `Error cargando ${label}` });
-  }, [error, label]);
-  return { data, isLoading };
+    if (status === 401) window.location.href = '/spa/login';
+  }, [error]);
+  return { data, isLoading, error };
 }
 
 // ─── Alert badge severity ──────────────────────────────────────────────────────
@@ -70,15 +65,22 @@ function severityLabel(s: Severity) {
 // ─── Main Page ─────────────────────────────────────────────────────────────────
 
 export function DashboardPage() {
-  const heroQ = useSafeQuery(useHero(), 'hero');
-  const pipelineQ = useSafeQuery(usePipeline(), 'pipeline');
-  const alertasQ = useSafeQuery(useAlertas(), 'alertas');
-  const topsQ = useSafeQuery(useTops(), 'tops');
-  const tendenciaQ = useSafeQuery(useTendencia(), 'tendencia');
-  const heatmapQ = useSafeQuery(useHeatmap(), 'heatmap');
-  const resumenRecQ = useSafeQuery(useResumenRecordatorios(), 'recordatorios-resumen');
-  const vencidosRecQ = useSafeQuery(useRecordatorios('vencidos'), 'recordatorios-vencidos');
-  const hoyRecQ = useSafeQuery(useRecordatorios('hoy'), 'recordatorios-hoy');
+  const heroQ = useSafeQuery(useHero());
+  const pipelineQ = useSafeQuery(usePipeline());
+  const alertasQ = useSafeQuery(useAlertas());
+  const topsQ = useSafeQuery(useTops());
+  const tendenciaQ = useSafeQuery(useTendencia());
+  const heatmapQ = useSafeQuery(useHeatmap());
+  const resumenRecQ = useSafeQuery(useResumenRecordatorios());
+  const vencidosRecQ = useSafeQuery(useRecordatorios('vencidos'));
+  const hoyRecQ = useSafeQuery(useRecordatorios('hoy'));
+
+  const qc = useQueryClient();
+  // Una consulta caída ya no se ve igual que "sin datos": se avisa arriba, con
+  // reintento, en vez de dejar los indicadores en "—" indefinidamente.
+  const errorCarga = [heroQ, pipelineQ, alertasQ, topsQ, tendenciaQ, heatmapQ, resumenRecQ, vencidosRecQ, hoyRecQ]
+    .map((q) => q.error)
+    .find((e) => e && (e as { status?: number }).status !== 401);
 
   const hero = heroQ.data;
   const pipeline = pipelineQ.data;
@@ -121,7 +123,11 @@ export function DashboardPage() {
       alertItems.push({
         key: `saldo-${c.id}`,
         severity,
-        text: `${c.empresa}: saldo ${fmtMoney(c.saldo)} sin pago hace ${c.dias_sin_pago} días`,
+        // El backend manda 999 cuando el cliente nunca ha abonado: no son días reales.
+        text:
+          c.dias_sin_pago >= 999
+            ? `${c.empresa}: saldo ${fmtMoney(c.saldo)} sin pagos registrados`
+            : `${c.empresa}: saldo ${fmtMoney(c.saldo)} sin pago hace ${c.dias_sin_pago} días`,
         link: `/spa/cuentas-por-cobrar`,
       });
     });
@@ -146,7 +152,7 @@ export function DashboardPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <LayoutDashboard className="h-5 w-5 text-accent-glow" />
+            <LayoutDashboard className="h-5 w-5 text-primary" />
             Dashboard
           </span>
         }
@@ -154,12 +160,20 @@ export function DashboardPage() {
         className="mb-0"
       />
 
+      {errorCarga ? (
+        <QueryError
+          error={errorCarga}
+          title="No se pudieron cargar algunos indicadores"
+          onRetry={() => qc.invalidateQueries()}
+        />
+      ) : null}
+
       {/* Row 1: KPIs hero */}
       <section>
         <h2 className="text-xs text-muted-foreground uppercase font-semibold tracking-wide mb-2">
           Ventas — mes actual
         </h2>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3">
           <KpiCard
             label="Ventas del mes"
             value={fmtMoney(hero?.ventas.monto_mxn ?? 0)}
@@ -218,7 +232,7 @@ export function DashboardPage() {
       <div className="grid lg:grid-cols-2 gap-4 items-start">
       <section>
         <h2 className="text-xs text-muted-foreground uppercase font-semibold tracking-wide mb-2 flex items-center gap-1">
-          <AlertTriangle className="h-3.5 w-3.5 text-amber-400" />
+          <AlertTriangle className="h-3.5 w-3.5 text-warning" />
           Alertas
         </h2>
         {alertasQ.isLoading ? (
@@ -237,7 +251,7 @@ export function DashboardPage() {
                 </Badge>
                 <span className="text-sm text-foreground flex-1 leading-snug">{a.text}</span>
                 {a.link && (
-                  <Link to={a.link} className="text-xs text-accent-glow hover:text-accent-glow/80 shrink-0 self-center">
+                  <Link to={a.link} className="text-xs text-primary hover:text-primary/80 shrink-0 self-center">
                     ver →
                   </Link>
                 )}
@@ -247,7 +261,7 @@ export function DashboardPage() {
               hiddenAlertLink ? (
                 <Link
                   to={hiddenAlertLink}
-                  className="block text-xs text-accent-glow hover:text-accent-glow/80 px-3 py-1"
+                  className="block text-xs text-primary hover:text-primary/80 px-3 py-1"
                 >
                   y {hiddenAlertCount} más…
                 </Link>
@@ -263,7 +277,7 @@ export function DashboardPage() {
 
       <section>
         <h2 className="text-xs text-muted-foreground uppercase font-semibold tracking-wide mb-2 flex items-center gap-1">
-          <BellRing className="h-3.5 w-3.5 text-accent-glow" />
+          <BellRing className="h-3.5 w-3.5 text-primary" />
           Recordatorios
         </h2>
         <Card>
@@ -284,7 +298,7 @@ export function DashboardPage() {
               </div>
               <Link
                 to="/spa/recordatorios"
-                className="ml-auto text-xs text-accent-glow hover:text-accent-glow/80 self-center"
+                className="ml-auto text-xs text-primary hover:text-primary/80 self-center"
               >
                 ver todos →
               </Link>
@@ -306,7 +320,7 @@ export function DashboardPage() {
                   <ul className="space-y-1.5">
                     {items.map((r) => (
                       <li key={r.id} className="flex items-center gap-2 text-xs">
-                        <span className={`shrink-0 w-1.5 h-1.5 rounded-full ${r.dias < 0 ? 'bg-rose-500' : 'bg-amber-400'}`} />
+                        <span className={`shrink-0 w-1.5 h-1.5 rounded-full ${r.dias < 0 ? 'bg-danger-solid' : 'bg-warning-solid'}`} />
                         <span className="font-mono text-muted-foreground shrink-0">
                           {r.folio ?? `#${r.orden_id}`}
                         </span>
@@ -337,7 +351,7 @@ export function DashboardPage() {
           <Card>
             <CardHeader className="pb-2 pt-4 px-4">
               <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
-                <Package className="h-4 w-4 text-violet-400" />
+                <Package className="h-4 w-4 text-apoyo" />
                 Top productos cotizados
               </CardTitle>
             </CardHeader>
@@ -374,7 +388,7 @@ export function DashboardPage() {
           <Card>
             <CardHeader className="pb-2 pt-4 px-4">
               <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
-                <TrendingUp className="h-4 w-4 text-emerald-400" />
+                <TrendingUp className="h-4 w-4 text-success" />
                 Top clientes del mes
               </CardTitle>
             </CardHeader>
@@ -394,7 +408,7 @@ export function DashboardPage() {
                           {fmtMoney(c.monto_mxn)} · {fmtInt(c.orden_count)} orden(es)
                         </p>
                         {c.saldo > 0 && (
-                          <p className="text-xs text-amber-700 dark:text-amber-400">Saldo: {fmtMoney(c.saldo)}</p>
+                          <p className="text-xs text-warning">Saldo: {fmtMoney(c.saldo)}</p>
                         )}
                       </div>
                     </li>
@@ -409,7 +423,7 @@ export function DashboardPage() {
             <Card>
               <CardHeader className="pb-2 pt-4 px-4">
                 <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
-                  <CreditCard className="h-4 w-4 text-accent-glow" />
+                  <CreditCard className="h-4 w-4 text-primary" />
                   Top vendedores del mes
                 </CardTitle>
               </CardHeader>

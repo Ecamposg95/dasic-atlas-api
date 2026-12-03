@@ -66,7 +66,7 @@ interface RowProps {
 function BorradorRow({ item, onDiscard, isDiscarding, onContinuar }: RowProps) {
   return (
     <DataTableRow>
-      <td className="px-4 py-3 font-mono text-xs text-accent-glow">{item.folio}</td>
+      <td className="px-4 py-3 font-mono text-xs text-primary">{item.folio}</td>
       <td className="px-4 py-3 text-foreground">
         {item.cliente_nombre ?? <span className="text-muted-foreground/70 italic">Sin cliente</span>}
       </td>
@@ -88,10 +88,10 @@ function BorradorRow({ item, onDiscard, isDiscarding, onContinuar }: RowProps) {
           <Button
             size="sm"
             variant="outline"
-            title="Descartar borrador"
+            aria-label="Descartar borrador" title="Descartar borrador"
             disabled={isDiscarding}
             onClick={() => onDiscard(item.id)}
-            className="text-rose-400 border-rose-900 hover:bg-rose-950 hover:text-rose-300"
+            className="text-danger border-danger/30 hover:bg-danger/15 hover:text-danger"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </Button>
@@ -147,7 +147,7 @@ export function BorradoresPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <FileClock className="h-6 w-6 text-accent-glow" /> Borradores de cotizaciones
+            <FileClock className="h-6 w-6 text-primary" /> Borradores de cotizaciones
           </span>
         }
         description={

@@ -39,7 +39,7 @@ export function CambiarPasswordModal({ usuario, onSave, onClose, busy }: Props) 
       <div className="space-y-3">
         <div>
           <label className="block text-xs text-muted-foreground mb-1">
-            Nueva contraseña <span className="text-rose-400">*</span>
+            Nueva contraseña <span className="text-danger">*</span>
           </label>
           <Input
             type="password"
@@ -50,7 +50,7 @@ export function CambiarPasswordModal({ usuario, onSave, onClose, busy }: Props) 
         </div>
         <div>
           <label className="block text-xs text-muted-foreground mb-1">
-            Confirmar contraseña <span className="text-rose-400">*</span>
+            Confirmar contraseña <span className="text-danger">*</span>
           </label>
           <Input
             type="password"
@@ -61,7 +61,7 @@ export function CambiarPasswordModal({ usuario, onSave, onClose, busy }: Props) 
         </div>
 
         {err && (
-          <div className="text-xs bg-rose-50 dark:bg-rose-900/30 border border-rose-300 dark:border-rose-700/50 rounded p-2 text-rose-700 dark:text-rose-300">
+          <div className="text-xs bg-danger/10 border border-danger/30 rounded p-2 text-danger">
             {err}
           </div>
         )}

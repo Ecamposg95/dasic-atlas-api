@@ -267,7 +267,7 @@ export function CotizadorPage() {
           className="mb-0"
           title={
             <span className="flex items-center gap-2">
-              <FileText className="h-5 w-5 text-accent-glow" />
+              <FileText className="h-5 w-5 text-primary" />
               {editingId ? 'Editar cotización' : 'Nueva cotización'}
             </span>
           }
@@ -276,13 +276,13 @@ export function CotizadorPage() {
             {dealIdParam && (
               <span
                 title="Al guardar, la cotización se ligará a este deal del CRM"
-                className="text-xs bg-sky-900/30 text-sky-300 border border-sky-700/50 px-2 py-1 rounded"
+                className="text-xs bg-info/10 text-info border border-info/30 px-2 py-1 rounded"
               >
                 Vinculado a deal #{dealIdParam}
               </span>
             )}
             {editingFolio && (
-              <span className="text-xs bg-amber-900/30 text-amber-300 border border-amber-700/50 px-2 py-1 rounded flex items-center gap-1">
+              <span className="text-xs bg-warning/10 text-warning border border-warning/30 px-2 py-1 rounded flex items-center gap-1">
                 <Pencil className="h-3 w-3" />
                 <span>Editando</span>
                 <strong className="font-mono">{editingFolio}</strong>
@@ -295,7 +295,7 @@ export function CotizadorPage() {
               onClick={() =>
                 window.dispatchEvent(new CustomEvent('cot:open-borradores'))
               }
-              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition hidden md:flex items-center gap-1"
+              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition hidden md:flex items-center gap-1"
             >
               <ClipboardList className="h-3 w-3" /> Borradores
             </button>
@@ -305,23 +305,23 @@ export function CotizadorPage() {
                 window.dispatchEvent(new CustomEvent('cot:open-preview-oc'))
               }
               title="Preview de OCs que nacerán al guardar"
-              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition hidden md:flex items-center gap-1"
+              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition hidden md:flex items-center gap-1"
             >
               <Truck className="h-3 w-3" /> Preview OC
             </button>
             <button
               type="button"
               onClick={handleExport}
-              title="Exportar borrador a JSON"
-              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition hidden md:flex items-center gap-1"
+              aria-label="Exportar borrador a JSON" title="Exportar borrador a JSON"
+              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition hidden md:flex items-center gap-1"
             >
               <Download className="h-3 w-3" />
             </button>
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              title="Importar borrador desde JSON"
-              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition hidden md:flex items-center gap-1"
+              aria-label="Importar borrador desde JSON" title="Importar borrador desde JSON"
+              className="text-[11px] px-2 py-1 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition hidden md:flex items-center gap-1"
             >
               <Upload className="h-3 w-3" />
             </button>
@@ -351,7 +351,7 @@ export function CotizadorPage() {
                   }
                 }}
                 title={editingId != null ? 'Ver PDF' : 'Guarda y abre el PDF'}
-                className="text-[11px] px-2 py-1 min-h-[40px] md:min-h-0 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-accent-glow transition flex items-center gap-1"
+                className="text-[11px] px-2 py-1 min-h-[40px] md:min-h-0 rounded border border-border-strong hover:border-accent-glow text-foreground hover:text-primary transition flex items-center gap-1"
               >
                 <FileText className="h-3 w-3" /> Ver PDF
               </button>
@@ -374,7 +374,7 @@ export function CotizadorPage() {
               </div>
             )}
             {noEditable && (
-              <div className="text-xs bg-rose-900/20 border border-rose-700/50 text-rose-300 rounded p-2">
+              <div className="text-xs bg-danger/10 border border-danger/30 text-danger rounded p-2">
                 Esta orden ya no es editable (estatus <code>{editingEstatus}</code>). El botón Guardar está deshabilitado.
               </div>
             )}
@@ -457,7 +457,7 @@ export function CotizadorPage() {
                   onClick={() =>
                     window.dispatchEvent(new CustomEvent('cot:open-concepto'))
                   }
-                  className="text-[11px] text-accent-glow hover:underline flex items-center gap-1"
+                  className="text-[11px] text-primary hover:underline flex items-center gap-1"
                 >
                   <Pencil className="h-3 w-3" /> Editar concepto…
                 </button>
@@ -531,7 +531,7 @@ function AccionesOverflowMovil({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label="Más acciones"
-        className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded border border-border-strong text-foreground hover:border-accent-glow hover:text-accent-glow transition"
+        className="min-h-[40px] min-w-[40px] inline-flex items-center justify-center rounded border border-border-strong text-foreground hover:border-accent-glow hover:text-primary transition"
       >
         <MoreVertical className="h-4 w-4" />
       </button>

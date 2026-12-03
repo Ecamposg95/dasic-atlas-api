@@ -106,7 +106,7 @@ export function SatCombobox({
                 }}
                 className="w-full text-left px-2 py-1.5 hover:bg-surface-2/60 border-b border-border last:border-b-0 flex items-baseline gap-2"
               >
-                <span className="font-mono text-xs text-accent-glow">{it.codigo}</span>
+                <span className="font-mono text-xs text-primary">{it.codigo}</span>
                 <span className="text-xs text-muted-foreground truncate">{label(it)}</span>
               </button>
             ))

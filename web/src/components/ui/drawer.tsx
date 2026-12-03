@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useId, useRef } from 'react';
 import { X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFocusTrap } from '@/lib/useFocusTrap';
+import { useBackdropClose, useEscapeStack } from '@/lib/useEscapeStack';
 
 // Panel lateral (derecha) para vistas rápidas y edición de datos simples.
 // Mismo contrato que Modal: cierra con Esc + click fuera; el consumidor
@@ -19,13 +20,9 @@ export function Drawer({
   const panelRef = useRef<HTMLElement>(null);
   useFocusTrap(panelRef as React.RefObject<HTMLElement>, true);
 
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') onClose();
-    }
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [onClose]);
+  const titleId = useId();
+  useEscapeStack(onClose);
+  const fondo = useBackdropClose(onClose);
 
   const sizeCls = {
     sm: 'max-w-sm',
@@ -36,21 +33,27 @@ export function Drawer({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-background/70 backdrop-blur-sm flex justify-end"
-      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      className="fixed inset-0 z-50 bg-foreground/30 dark:bg-black/70 backdrop-blur-sm flex justify-end"
+      {...fondo}
     >
       <aside
         ref={panelRef}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={titleId}
         className={cn(
           'drawer-in h-full w-full bg-card border-l border-border text-foreground shadow-elev-3 flex flex-col',
           sizeCls,
         )}
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-border shrink-0">
-          <h3 className="text-lg font-semibold truncate">{title}</h3>
-          <button type="button" onClick={onClose} aria-label="Cerrar" className="text-muted-foreground hover:text-foreground transition-colors">
+          <h3 id={titleId} className="text-lg font-medium tracking-tight truncate">{title}</h3>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Cerrar"
+            className="-mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
             <X className="h-4 w-4" />
           </button>
         </div>

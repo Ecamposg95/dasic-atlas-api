@@ -66,7 +66,7 @@ function GrupoCard({ grupo, preselectedIds }: { grupo: GrupoDuplicado; preselect
           </thead>
           <tbody>
             {grupo.miembros.map((m) => (
-              <tr key={m.id} className={`border-t border-border ${m.id === survivor ? 'bg-emerald-50 dark:bg-emerald-900/10' : ''}`}>
+              <tr key={m.id} className={`border-t border-border ${m.id === survivor ? 'bg-success/10' : ''}`}>
                 <td className="p-2 text-center">
                   <input type="radio" name={`surv-${grupo.rfc}`} checked={m.id === survivor} onChange={() => setSurvivor(m.id)} />
                 </td>
@@ -121,7 +121,7 @@ export function UnificarEmpresasPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <GitMerge className="h-5 w-5 text-accent-glow" /> Unificar empresas duplicadas
+            <GitMerge className="h-5 w-5 text-primary" /> Unificar empresas duplicadas
           </span>
         }
         description={

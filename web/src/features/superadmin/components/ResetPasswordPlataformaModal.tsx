@@ -70,7 +70,7 @@ export function ResetPasswordPlataformaModal({ usuario, onSave, onClose, busy }:
         </FormField>
 
         {err && (
-          <div className="font-mono text-[11px] bg-rose-900/30 border border-rose-700/50 rounded p-2 text-rose-300">
+          <div className="font-mono text-[11px] bg-danger/10 border border-danger/30 rounded p-2 text-danger">
             {err}
           </div>
         )}

@@ -53,17 +53,17 @@ export function Sidebar({
           }`}
           title={`${branding.organizationName} · ${branding.productName}`}
         >
-          <div className="h-9 w-9 shrink-0 rounded-lg bg-gradient-to-br from-accent-glow to-accent-deep flex items-center justify-center shadow-glow-accent">
-            <span className="text-sm font-black text-slate-950 leading-none">
+          <div className="h-9 w-9 shrink-0 rounded-[11px] bg-gradient-to-br from-accent-glow to-accent-deep flex items-center justify-center shadow-glow-accent">
+            <span className="text-sm font-semibold text-atlas-black leading-none">
               {branding.organizationName.charAt(0)}
             </span>
           </div>
           <div className={`min-w-0 leading-tight ${collapsed ? 'md:hidden' : ''}`}>
-            <div className="text-[15px] font-bold tracking-tight text-sidebar-strong truncate">
+            <div className="text-[15px] font-medium tracking-tight text-sidebar-strong truncate">
               {branding.organizationName}
             </div>
             <div className="text-[9.5px] uppercase tracking-[0.22em] text-sidebar-dim truncate">
-              {branding.productName} <span className="text-accent-glow">·</span> {branding.tagline}
+              {branding.productName} <span className="text-sidebar-active">·</span> {branding.tagline}
             </div>
           </div>
         </div>
@@ -72,7 +72,7 @@ export function Sidebar({
           {secciones.map((section) => (
             <div key={section.title}>
               <div
-                className={`px-2.5 mb-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-sidebar-dim ${
+                className={`px-3 mb-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-sidebar-dim ${
                   collapsed ? 'md:hidden' : ''
                 }`}
               >
@@ -88,24 +88,17 @@ export function Sidebar({
                     onClick={onClose}
                     title={collapsed ? label : undefined}
                     className={({ isActive }) =>
-                      `group relative flex items-center gap-2.5 px-2.5 py-2 rounded-md text-[13px] transition-colors duration-150 ${
+                      `group relative flex items-center gap-2.5 px-3 py-2 rounded-full text-[13px] transition-colors duration-150 ${
                         collapsed ? 'md:justify-center md:px-0' : ''
                       } ${
                         isActive
-                          ? 'bg-sidebar-activebg text-sidebar-active font-semibold'
+                          ? 'bg-sidebar-activebg text-sidebar-strong font-medium'
                           : 'text-sidebar-text hover:bg-sidebar-hover hover:text-sidebar-strong'
                       }`
                     }
                   >
                     {({ isActive }) => (
                       <>
-                        {/* Rail de acento del ítem activo */}
-                        <span
-                          className={`absolute left-0 top-1/2 -translate-y-1/2 h-5 w-[3px] rounded-r-full bg-sidebar-active transition-opacity ${
-                            isActive ? 'opacity-100' : 'opacity-0'
-                          } ${collapsed ? 'md:hidden' : ''}`}
-                          aria-hidden="true"
-                        />
                         <Icon
                           className={`h-4 w-4 shrink-0 transition-colors ${
                             isActive ? 'text-sidebar-active' : 'text-sidebar-dim group-hover:text-sidebar-strong'

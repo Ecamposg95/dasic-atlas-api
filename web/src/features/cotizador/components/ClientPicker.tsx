@@ -76,7 +76,7 @@ export function ClientPicker() {
   }
   if (error) {
     return (
-      <div className="text-xs text-rose-400 px-3 py-2 border border-rose-800 rounded-md bg-card">
+      <div className="text-xs text-danger px-3 py-2 border border-danger/30 rounded-md bg-card">
         Error al cargar clientes
       </div>
     );
@@ -150,7 +150,7 @@ export function ClientPicker() {
                       setQ('');
                       setOpen(false);
                     }}
-                    className="w-full text-left px-3 py-2 text-xs text-rose-400 hover:bg-rose-900/20 border-t border-border-strong"
+                    className="w-full text-left px-3 py-2 text-xs text-danger hover:bg-danger/10 border-t border-border-strong"
                   >
                     Quitar selección
                   </button>

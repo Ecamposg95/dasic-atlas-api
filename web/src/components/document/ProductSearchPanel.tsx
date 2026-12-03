@@ -115,9 +115,9 @@ export function ProductSearchPanel({
   }
 
   function stockChip(stock: number) {
-    if (stock > 0) return <span className="text-[10px] bg-emerald-900/30 text-emerald-300 px-1.5 py-0.5 rounded">{stock} en stock</span>;
-    if (stock === 0) return <span className="text-[10px] bg-amber-900/30 text-amber-300 px-1.5 py-0.5 rounded">Sin stock</span>;
-    return <span className="text-[10px] bg-rose-900/30 text-rose-300 px-1.5 py-0.5 rounded">Stock negativo</span>;
+    if (stock > 0) return <span className="text-[10px] bg-success/10 text-success px-1.5 py-0.5 rounded">{stock} en stock</span>;
+    if (stock === 0) return <span className="text-[10px] bg-warning/10 text-warning px-1.5 py-0.5 rounded">Sin stock</span>;
+    return <span className="text-[10px] bg-danger/10 text-danger px-1.5 py-0.5 rounded">Stock negativo</span>;
   }
 
   return (
@@ -153,7 +153,7 @@ export function ProductSearchPanel({
             aria-expanded={open}
           />
           {cantidadParseada != null && q.trim() && (
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] bg-violet-100 text-violet-700 dark:bg-violet-900/30 dark:text-violet-300 px-1.5 py-0.5 rounded font-bold pointer-events-none flex items-center gap-1">
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 text-[10px] bg-apoyo/15 text-apoyo px-1.5 py-0.5 rounded font-bold pointer-events-none flex items-center gap-1">
               <Sparkles className="h-2.5 w-2.5" /> ×{cantidadParseada}
             </div>
           )}
@@ -162,7 +162,7 @@ export function ProductSearchPanel({
           type="button"
           onClick={() => onOpenAddFantasma({ initialDescripcion: '' })}
           title="Agregar producto que no está en el catálogo"
-          className="shrink-0 h-8 px-2.5 inline-flex items-center gap-1 text-[11px] font-medium rounded border border-amber-700/50 bg-amber-900/20 text-amber-300 hover:bg-amber-900/40 hover:border-amber-500 transition"
+          className="shrink-0 h-8 px-2.5 inline-flex items-center gap-1 text-[11px] font-medium rounded border border-warning/30 bg-warning/10 text-warning hover:bg-warning/15 hover:border-warning transition"
         >
           <Ghost className="h-3 w-3" />
           <span className="hidden sm:inline">Fantasma</span>
@@ -176,7 +176,7 @@ export function ProductSearchPanel({
               {(servicios.length > 0 || isLoading) && (
                 <div className="sticky top-0 z-10 bg-surface-2/95 backdrop-blur border-b border-border px-2 py-1 text-[10px] uppercase tracking-[0.15em] text-muted-foreground flex items-center justify-between">
                   <span>{isLoading ? 'Buscando…' : `${servicios.length} servicio(s)`}</span>
-                  {cantidadParseada != null && <span className="text-violet-400">Cantidad detectada: {cantidadParseada}</span>}
+                  {cantidadParseada != null && <span className="text-apoyo">Cantidad detectada: {cantidadParseada}</span>}
                 </div>
               )}
               {!isLoading && servicios.length === 0 && (
@@ -186,11 +186,11 @@ export function ProductSearchPanel({
               )}
               {servicios.map((s) => (
                 <button key={s.id} type="button" role="option" aria-selected={false} onClick={() => onSelectServicio(s)}
-                  className="w-full text-left px-2 py-1.5 hover:bg-emerald-950/30 transition border-b border-border last:border-b-0 flex items-center gap-2">
-                  <Wrench className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                  className="w-full text-left px-2 py-1.5 hover:bg-success/10 transition border-b border-border last:border-b-0 flex items-center gap-2">
+                  <Wrench className="h-3.5 w-3.5 text-success shrink-0" />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-mono text-[11px] font-bold text-emerald-300">{s.codigo}</span>
+                      <span className="font-mono text-[11px] font-bold text-success">{s.codigo}</span>
                       {s.categoria_servicio && (
                         <span className="text-[10px] text-muted-foreground">· {s.categoria_servicio}</span>
                       )}
@@ -222,7 +222,7 @@ export function ProductSearchPanel({
                           : `${items.length} producto(s)${fantasmas.length > 0 ? ` · ${fantasmas.length} fantasma(s) previo(s)` : ''}`}
                       </span>
                       {cantidadParseada != null && (
-                        <span className="text-violet-400">Cantidad detectada: {cantidadParseada}</span>
+                        <span className="text-apoyo">Cantidad detectada: {cantidadParseada}</span>
                       )}
                     </div>
                   )}
@@ -239,7 +239,7 @@ export function ProductSearchPanel({
                             setOpen(false);
                             setQ('');
                           }}
-                          className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded border border-amber-700/50 bg-amber-900/20 text-amber-300 hover:bg-amber-900/40 hover:border-amber-500 transition"
+                          className="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-1.5 rounded border border-warning/30 bg-warning/10 text-warning hover:bg-warning/15 hover:border-warning transition"
                         >
                           <Ghost className="h-3 w-3" />
                           Agregar como fantasma "{q.trim().length > 30 ? q.trim().slice(0, 30) + '…' : q.trim()}"
@@ -259,7 +259,7 @@ export function ProductSearchPanel({
                       <Package className="h-3.5 w-3.5 text-muted-foreground shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="font-mono text-[11px] font-bold text-accent-glow">
+                          <span className="font-mono text-[11px] font-bold text-primary">
                             {p.sku_comercial || p.sku}
                           </span>
                           {p.marca && <span className="text-[10px] text-muted-foreground">· {p.marca}</span>}
@@ -273,7 +273,7 @@ export function ProductSearchPanel({
                     </button>
                   ))}
                   {fantasmas.length > 0 && items.length > 0 && (
-                    <div className="sticky z-[5] bg-amber-950/30 border-y border-amber-700/30 px-2 py-1 text-[10px] uppercase tracking-[0.15em] text-amber-300/80 flex items-center gap-1">
+                    <div className="sticky z-[5] bg-warning/10 border-y border-warning/30 px-2 py-1 text-[10px] uppercase tracking-[0.15em] text-warning flex items-center gap-1">
                       <Ghost className="h-2.5 w-2.5" /> Fantasmas previos
                     </div>
                   )}
@@ -284,16 +284,16 @@ export function ProductSearchPanel({
                       role="option"
                       aria-selected={false}
                       onClick={() => onSelectFantasma(f)}
-                      className="w-full text-left px-2 py-1.5 hover:bg-amber-950/30 transition border-b border-border last:border-b-0 flex items-center gap-2"
+                      className="w-full text-left px-2 py-1.5 hover:bg-warning/10 transition border-b border-border last:border-b-0 flex items-center gap-2"
                     >
-                      <Ghost className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                      <Ghost className="h-3.5 w-3.5 text-warning shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded border border-amber-700/50">
+                          <span className="text-[10px] font-bold uppercase tracking-wider bg-warning/20 text-warning px-1.5 py-0.5 rounded border border-warning/30">
                             Fantasma
                           </span>
                           {f.sku_libre && (
-                            <span className="font-mono text-[11px] font-bold text-amber-300">
+                            <span className="font-mono text-[11px] font-bold text-warning">
                               {f.sku_libre}
                             </span>
                           )}
@@ -304,7 +304,7 @@ export function ProductSearchPanel({
                           )}
                           {f.veces_solicitado > 1 && (
                             <span
-                              className="text-[10px] bg-amber-900/30 text-amber-300 px-1.5 py-0.5 rounded"
+                              className="text-[10px] bg-warning/10 text-warning px-1.5 py-0.5 rounded"
                               title={`Solicitado ${f.veces_solicitado} veces previamente`}
                             >
                               ×{f.veces_solicitado}

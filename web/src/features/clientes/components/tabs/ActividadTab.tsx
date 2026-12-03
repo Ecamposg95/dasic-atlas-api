@@ -1,8 +1,8 @@
 import { useEmpresaActividad } from '../../hooks/useEmpresa360';
 
 const dot: Record<string, string> = {
-  venta: 'bg-emerald-500', cotizacion: 'bg-sky-500', remision: 'bg-violet-500',
-  pago: 'bg-emerald-500', cargo: 'bg-amber-500',
+  venta: 'bg-success-solid', cotizacion: 'bg-info-solid', remision: 'bg-apoyo-solid',
+  pago: 'bg-success-solid', cargo: 'bg-warning-solid',
 };
 
 export function ActividadTab({ clienteId }: { clienteId: number }) {

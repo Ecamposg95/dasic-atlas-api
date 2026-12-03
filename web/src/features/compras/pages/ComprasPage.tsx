@@ -113,7 +113,7 @@ export function ComprasPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <ShoppingCart className="h-5 w-5 text-accent-glow" /> Compras
+            <ShoppingCart className="h-5 w-5 text-primary" /> Compras
           </span>
         }
         actions={
@@ -193,7 +193,7 @@ export function ComprasPage() {
           )}
           {filtradas.map((o) => (
             <DataTableRow key={o.id}>
-              <td className="px-3 py-2 font-mono text-xs text-accent-deep dark:text-accent-glow">
+              <td className="px-3 py-2 font-mono text-xs text-primary">
                 {o.folio ?? `#${o.id}`}
               </td>
               <td className="px-3 py-2 text-sm">{o.proveedor}</td>
@@ -208,7 +208,7 @@ export function ComprasPage() {
                   <button
                     type="button"
                     onClick={() => navigate(`/spa/cotizador?edit=${o.cotizacion_id}`)}
-                    className="text-accent-deep hover:underline dark:text-accent-glow"
+                    className="text-primary hover:underline"
                   >
                     #{o.cotizacion_id}
                   </button>
@@ -220,8 +220,8 @@ export function ComprasPage() {
                 {/* Ver detalle */}
                 <button
                   onClick={() => setModalDetalle(o.id)}
-                  title="Ver detalle"
-                  className="text-accent-deep hover:text-accent-deep/80 dark:text-accent-glow dark:hover:text-accent-glow/80 px-1"
+                  aria-label="Ver detalle" title="Ver detalle"
+                  className="text-primary hover:text-primary/80 px-1"
                 >
                   <Eye className="h-4 w-4 inline" />
                 </button>
@@ -241,8 +241,8 @@ export function ComprasPage() {
                 {puedeRecibir(o.estatus) && (
                   <button
                     onClick={() => setModalRecepcion(o)}
-                    title="Registrar recepción"
-                    className="text-emerald-600 hover:text-emerald-700 dark:text-emerald-400 dark:hover:text-emerald-300 px-1"
+                    aria-label="Registrar recepción" title="Registrar recepción"
+                    className="text-success hover:text-success px-1"
                   >
                     <Package className="h-4 w-4 inline" />
                   </button>
@@ -252,8 +252,8 @@ export function ComprasPage() {
                 {tieneSaldoPendiente(o.estatus) && (
                   <button
                     onClick={() => setModalPago(o)}
-                    title="Registrar pago"
-                    className="text-amber-600 hover:text-amber-700 dark:text-amber-400 dark:hover:text-amber-300 px-1"
+                    aria-label="Registrar pago" title="Registrar pago"
+                    className="text-warning hover:text-warning px-1"
                   >
                     <DollarSign className="h-4 w-4 inline" />
                   </button>

@@ -21,7 +21,7 @@ export function Tabs<T extends string>({
           className={cn(
             'px-4 py-2 text-sm font-medium border-b-2 -mb-px transition',
             value === t.key
-              ? 'border-accent-glow text-foreground'
+              ? 'border-primary text-foreground'
               : 'border-transparent text-muted-foreground hover:text-foreground',
           )}
         >

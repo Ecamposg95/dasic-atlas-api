@@ -8,7 +8,7 @@ export function NotFound() {
       <div className="h-14 w-14 rounded-2xl bg-surface-2 border border-border flex items-center justify-center mb-5">
         <Compass className="h-7 w-7 text-muted-foreground" />
       </div>
-      <h1 className="text-xl font-bold text-foreground">Página no encontrada</h1>
+      <h1 className="text-xl font-medium text-foreground">Página no encontrada</h1>
       <p className="mt-2 text-sm text-muted-foreground max-w-sm">
         La ruta <code className="font-mono text-foreground/80">{pathname}</code> no existe o fue movida.
       </p>

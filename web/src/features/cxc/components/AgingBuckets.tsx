@@ -10,27 +10,27 @@ const BUCKET_META: Record<
 > = {
   '0-30': {
     label: '0 – 30 días',
-    accentClass: 'bg-emerald-500',
-    textClass: 'text-emerald-600 dark:text-emerald-400',
-    borderClass: 'border-l-emerald-500',
+    accentClass: 'bg-success-solid',
+    textClass: 'text-success',
+    borderClass: 'border-l-success',
   },
   '31-60': {
     label: '31 – 60 días',
-    accentClass: 'bg-amber-500',
-    textClass: 'text-amber-600 dark:text-amber-400',
-    borderClass: 'border-l-amber-500',
+    accentClass: 'bg-warning-solid',
+    textClass: 'text-warning',
+    borderClass: 'border-l-warning',
   },
   '61-90': {
     label: '61 – 90 días',
-    accentClass: 'bg-orange-500',
-    textClass: 'text-orange-600 dark:text-orange-400',
-    borderClass: 'border-l-orange-500',
+    accentClass: 'bg-warning-solid',
+    textClass: 'text-warning',
+    borderClass: 'border-l-warning',
   },
   '90+': {
     label: '90+ días',
-    accentClass: 'bg-rose-500',
-    textClass: 'text-rose-600 dark:text-rose-400',
-    borderClass: 'border-l-rose-500',
+    accentClass: 'bg-danger-solid',
+    textClass: 'text-danger',
+    borderClass: 'border-l-danger',
   },
 };
 
@@ -46,7 +46,7 @@ interface Props {
 function BucketSkeleton() {
   return (
     <Card>
-      <CardContent className="pt-5">
+      <CardContent className="p-4">
         <div className="space-y-2">
           <Skeleton className="h-3 w-20" />
           <Skeleton className="h-7 w-32" />
@@ -60,7 +60,7 @@ function BucketSkeleton() {
 export function AgingBuckets({ buckets, loading }: Props) {
   if (loading) {
     return (
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
         {Array.from({ length: 4 }).map((_, i) => (
           <BucketSkeleton key={i} />
         ))}
@@ -69,7 +69,7 @@ export function AgingBuckets({ buckets, loading }: Props) {
   }
 
   return (
-    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <div className="grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-2 2xl:grid-cols-4">
       {buckets.map((bucket) => {
         const meta = BUCKET_META[bucket.rango] ?? {
           label: bucket.rango,
@@ -78,15 +78,15 @@ export function AgingBuckets({ buckets, loading }: Props) {
           borderClass: 'border-l-muted-foreground',
         };
         return (
-          <Card
-            key={bucket.rango}
-            className={`border-l-4 ${meta.borderClass}`}
-          >
-            <CardContent className="pt-5">
-              <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">
+          // El tono va en un punto junto a la etiqueta (no en un filo lateral, que
+          // se deforma con el radio de la card) y la cifra ya no se sale del ancho.
+          <Card key={bucket.rango}>
+            <CardContent className="p-4">
+              <p className="flex items-center gap-1.5 text-[10.5px] text-muted-foreground uppercase tracking-[0.12em] mb-1.5">
+                <span className={`h-2 w-2 shrink-0 rounded-full ${meta.accentClass}`} aria-hidden="true" />
                 {meta.label}
               </p>
-              <p className={`text-xl font-bold tabular-nums ${meta.textClass}`}>
+              <p className={`text-lg leading-tight font-light tracking-tight tabular-nums break-words ${meta.textClass}`}>
                 ${fmtMXN(bucket.monto)}
               </p>
               <p className="text-xs text-muted-foreground mt-1">

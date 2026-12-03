@@ -92,7 +92,7 @@ function RecepcionModal({ reporteId, folio, onClose }: RecepcionModalProps) {
       <div className="space-y-3">
         <div>
           <label className="block text-xs text-muted-foreground mb-1">
-            Recibido por <span className="text-rose-600 dark:text-rose-400">*</span>
+            Recibido por <span className="text-danger">*</span>
           </label>
           <Input
             value={nombre}
@@ -128,12 +128,12 @@ function ReporteRow({ item, onRecepcion }: RowProps) {
 
   return (
     <DataTableRow>
-      <td className="px-4 py-3 font-mono text-xs text-accent-glow">{item.folio ?? '—'}</td>
+      <td className="px-4 py-3 font-mono text-xs text-primary">{item.folio ?? '—'}</td>
       <td className="px-4 py-3">
         {item.orden_venta_folio ? (
           <a
             href={`/spa/cotizador?edit=${item.orden_venta_id}`}
-            className="text-accent-glow hover:underline text-xs font-mono"
+            className="text-primary hover:underline text-xs font-mono"
           >
             {item.orden_venta_folio}
           </a>
@@ -173,7 +173,7 @@ function ReporteRow({ item, onRecepcion }: RowProps) {
               variant="outline"
               title="Registrar recepción"
               onClick={() => onRecepcion(item.id, item.folio!)}
-              className="text-emerald-600 border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 dark:text-emerald-400 dark:border-emerald-900 dark:hover:bg-emerald-950 dark:hover:text-emerald-300"
+              className="text-success border-success/30 hover:bg-success/10 hover:text-success"
             >
               <CheckSquare className="h-3.5 w-3.5 mr-1" />
               Recibir
@@ -216,7 +216,7 @@ export function ReportesServicioDocsPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-3">
-            <ClipboardCheck className="h-6 w-6 text-accent-glow" />
+            <ClipboardCheck className="h-6 w-6 text-primary" />
             Reportes de servicio
           </span>
         }

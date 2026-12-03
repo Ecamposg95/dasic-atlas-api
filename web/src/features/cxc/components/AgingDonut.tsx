@@ -5,16 +5,17 @@ import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Clock } from 'lucide-react';
+import { CHART, chartTooltipItemStyle, chartTooltipStyle } from '@/lib/chart-theme';
 import type { AgingBucket } from '../types';
 
 const BUCKET_CONFIG: Record<
   string,
   { label: string; color: string; dotClass: string }
 > = {
-  '0-30': { label: '0 – 30 días', color: '#10b981', dotClass: 'bg-emerald-500' },
-  '31-60': { label: '31 – 60 días', color: '#f59e0b', dotClass: 'bg-amber-500' },
-  '61-90': { label: '61 – 90 días', color: '#f97316', dotClass: 'bg-orange-500' },
-  '90+': { label: '90+ días', color: '#f43f5e', dotClass: 'bg-rose-500' },
+  '0-30': { label: '0 – 30 días', color: CHART.success, dotClass: 'bg-success-solid' },
+  '31-60': { label: '31 – 60 días', color: CHART.warning, dotClass: 'bg-warning-solid' },
+  '61-90': { label: '61 – 90 días', color: 'color-mix(in srgb, var(--chart-warning) 55%, var(--chart-danger))', dotClass: 'bg-warning-solid' },
+  '90+': { label: '90+ días', color: CHART.danger, dotClass: 'bg-danger-solid' },
 };
 
 function fmtMXN(n: number): string {
@@ -31,7 +32,7 @@ interface Props {
 
 export function AgingDonut({ buckets, loading }: Props) {
   const data = buckets.map((b) => {
-    const cfg = BUCKET_CONFIG[b.rango] ?? { label: b.rango, color: '#94a3b8', dotClass: 'bg-muted-foreground' };
+    const cfg = BUCKET_CONFIG[b.rango] ?? { label: b.rango, color: CHART.neutral, dotClass: 'bg-muted-foreground' };
     return { ...cfg, rango: b.rango, value: b.monto, count: b.count };
   });
 
@@ -42,7 +43,7 @@ export function AgingDonut({ buckets, loading }: Props) {
     <Card>
       <CardHeader className="pb-2 pt-4 px-4">
         <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
-          <Clock className="h-4 w-4 text-accent-glow" /> Antigüedad de saldo
+          <Clock className="h-4 w-4 text-primary" /> Antigüedad de saldo
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-4">
@@ -53,7 +54,7 @@ export function AgingDonut({ buckets, loading }: Props) {
             Sin saldos pendientes
           </div>
         ) : (
-          <div className="flex items-center gap-4 flex-col sm:flex-row">
+          <div className="flex items-center gap-4 flex-col xl:flex-row">
             {/* Donut */}
             <div className="relative h-[180px] w-[180px] shrink-0">
               <ResponsiveContainer width="100%" height="100%">
@@ -76,28 +77,29 @@ export function AgingDonut({ buckets, loading }: Props) {
                       fmtMXN(Number(val)),
                       (p?.payload as { label?: string })?.label ?? '',
                     ]}
-                    contentStyle={{ fontSize: 12, borderRadius: 8 }}
+                    contentStyle={chartTooltipStyle}
+                    itemStyle={chartTooltipItemStyle}
                   />
                 </PieChart>
               </ResponsiveContainer>
               {/* Centro */}
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                 <span className="text-[10px] uppercase text-muted-foreground">Cargos</span>
-                <span className="text-sm font-bold">{totalCount}</span>
+                <span className="text-2xl font-light tracking-tight">{totalCount}</span>
               </div>
             </div>
 
             {/* Leyenda */}
-            <ul className="flex-1 space-y-1.5 w-full">
+            <ul className="flex-1 min-w-0 space-y-1.5 w-full">
               {data.map((d) => (
                 <li key={d.rango} className="flex items-center gap-2 text-xs">
                   <span
                     className="h-2.5 w-2.5 rounded-sm shrink-0"
                     style={{ backgroundColor: d.color }}
                   />
-                  <span className="text-muted-foreground flex-1">{d.label}</span>
+                  <span className="text-muted-foreground flex-1 min-w-0 truncate">{d.label}</span>
                   <span className="text-muted-foreground">{d.count} cargos</span>
-                  <span className="font-mono text-foreground w-32 text-right">
+                  <span className="font-mono text-foreground text-right whitespace-nowrap">
                     {fmtMXN(d.value)}
                   </span>
                 </li>

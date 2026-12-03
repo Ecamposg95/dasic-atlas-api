@@ -85,13 +85,13 @@ export function Cart() {
   return (
     <div className="space-y-2">
       {lineasNoSoportadas.length > 0 && (
-        <div className="bg-amber-900/20 border border-amber-700/50 text-amber-200 rounded-xl p-2 text-xs flex items-start gap-2">
-          <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0 text-amber-400" />
+        <div className="bg-warning/10 border border-warning/30 text-warning rounded-xl p-2 text-xs flex items-start gap-2">
+          <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0 text-warning" />
           <div>
             <div className="font-semibold mb-1">
               Cotización con {lineasNoSoportadas.length} línea(s) no soportadas en este editor
             </div>
-            <p className="text-[11px] text-amber-300">
+            <p className="text-[11px] text-warning">
               Líneas con formato legacy que no se pueden hidratar al cart se
               ocultan aquí para evitar borrarlas al guardar. Si necesitas
               editarlas, abre la cotización en el cotizador clásico:{' '}
@@ -103,7 +103,7 @@ export function Cart() {
               </a>
               . El botón Guardar está deshabilitado mientras esto sea visible.
             </p>
-            <ul className="text-[11px] mt-1 list-disc list-inside text-amber-300/80">
+            <ul className="text-[11px] mt-1 list-disc list-inside text-warning">
               {lineasNoSoportadas.slice(0, 5).map((l) => (
                 <li key={l.detalle_id}>
                   {l.descripcion} (x{l.cantidad})

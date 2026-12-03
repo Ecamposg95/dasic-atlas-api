@@ -29,7 +29,7 @@ export function EmpresaDetalleDrawer({ empresa, onEditarDatos, onClose }: {
           <button
             type="button"
             onClick={() => navigate(`/spa/empresas/${empresa.id}`)}
-            className="text-sm font-normal text-accent-glow hover:underline shrink-0"
+            className="text-sm font-normal text-primary hover:underline shrink-0"
           >
             Ver ficha completa →
           </button>

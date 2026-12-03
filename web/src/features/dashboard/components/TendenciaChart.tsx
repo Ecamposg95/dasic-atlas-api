@@ -11,6 +11,7 @@ import {
 } from 'recharts';
 import { TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { CHART, chartTooltipItemStyle, chartTooltipStyle } from '@/lib/chart-theme';
 import type { TendenciaPunto } from '../types';
 
 function fmtCompact(n: number) {
@@ -24,7 +25,7 @@ export function TendenciaChart({ series, loading }: { series: TendenciaPunto[]; 
     <Card>
       <CardHeader className="pb-2 pt-4 px-4">
         <CardTitle className="text-sm font-semibold flex items-center gap-1.5">
-          <TrendingUp className="h-4 w-4 text-emerald-400" /> Tendencia — ventas vs cotizaciones
+          <TrendingUp className="h-4 w-4 text-primary" /> Tendencia — ventas vs cotizaciones
         </CardTitle>
       </CardHeader>
       <CardContent className="px-2 pb-4">
@@ -40,11 +41,11 @@ export function TendenciaChart({ series, loading }: { series: TendenciaPunto[]; 
               <ComposedChart data={series} margin={{ top: 8, right: 12, bottom: 0, left: 4 }}>
                 <defs>
                   <linearGradient id="g-ventas" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity={0.35} />
-                    <stop offset="100%" stopColor="#10b981" stopOpacity={0} />
+                    <stop offset="0%" stopColor={CHART.main} stopOpacity={0.3} />
+                    <stop offset="100%" stopColor={CHART.main} stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="currentColor" strokeOpacity={0.1} />
+                <CartesianGrid stroke={CHART.grid} vertical={false} />
                 <XAxis
                   dataKey="label"
                   tick={{ fontSize: 11, fill: 'currentColor', opacity: 0.6 }}
@@ -63,13 +64,14 @@ export function TendenciaChart({ series, loading }: { series: TendenciaPunto[]; 
                     `MXN $${Number(val).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`,
                     name === 'ventas_mxn' ? 'Ventas' : 'Cotizaciones',
                   ]}
-                  contentStyle={{ fontSize: 12, borderRadius: 8 }}
+                  contentStyle={chartTooltipStyle}
+                  itemStyle={chartTooltipItemStyle}
                 />
                 <Legend formatter={(v) => (v === 'ventas_mxn' ? 'Ventas' : 'Cotizaciones')} wrapperStyle={{ fontSize: 11 }} />
                 <Area
                   type="monotone"
                   dataKey="ventas_mxn"
-                  stroke="#10b981"
+                  stroke={CHART.main}
                   strokeWidth={2}
                   fill="url(#g-ventas)"
                   isAnimationActive={false}
@@ -77,8 +79,9 @@ export function TendenciaChart({ series, loading }: { series: TendenciaPunto[]; 
                 <Line
                   type="monotone"
                   dataKey="cotizaciones_mxn"
-                  stroke="#8b5cf6"
-                  strokeWidth={2}
+                  stroke={CHART.apoyo}
+                  strokeWidth={1.5}
+                  strokeDasharray="4 4"
                   dot={false}
                   isAnimationActive={false}
                 />

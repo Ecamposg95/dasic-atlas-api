@@ -237,15 +237,15 @@ export function MantenimientoPage() {
         </Section>
 
         {/* ── ZONA ROJA ─────────────────────────────────────────────────────── */}
-        <section className="rounded-xl border-2 border-rose-500/50 bg-rose-950/20 overflow-hidden">
+        <section className="rounded-xl border-2 border-danger/30 bg-danger/10 overflow-hidden">
           {/* Header */}
-          <div className="flex items-center gap-2 px-4 pt-4 pb-3 border-b border-rose-500/30 bg-rose-500/10">
-            <AlertTriangle className="h-5 w-5 text-rose-400 shrink-0" />
+          <div className="flex items-center gap-2 px-4 pt-4 pb-3 border-b border-danger/30 bg-danger/10">
+            <AlertTriangle className="h-5 w-5 text-danger shrink-0" />
             <div>
-              <p className="font-mono text-xs font-bold text-rose-400 uppercase tracking-widest">
+              <p className="font-mono text-xs font-bold text-danger uppercase tracking-widest">
                 Zona roja · Acción destructiva irreversible
               </p>
-              <p className="font-mono text-[10px] text-rose-400/70 mt-0.5">
+              <p className="font-mono text-[10px] text-danger mt-0.5">
                 Esta operación no se puede deshacer. El sistema quedará inoperante.
               </p>
             </div>
@@ -253,24 +253,24 @@ export function MantenimientoPage() {
 
           <div className="p-4 space-y-4">
             <div>
-              <p className="font-mono text-sm font-semibold text-rose-300 mb-1">
+              <p className="font-mono text-sm font-semibold text-danger mb-1">
                 Borrar TODAS las tablas de la base de datos
               </p>
-              <p className="font-mono text-[11px] text-rose-300/70">
+              <p className="font-mono text-[11px] text-danger">
                 Ejecuta DROP TABLE en cascada sobre todas las tablas del schema actual. Requiere un
                 redeploy con Alembic para recuperar el servicio.
               </p>
             </div>
 
             <div className="space-y-2">
-              <label className="block font-mono text-[11px] text-rose-300/80">
-                Para confirmar, escribe exactamente: <code className="text-rose-300 font-bold">BORRAR TODO</code>
+              <label className="block font-mono text-[11px] text-danger">
+                Para confirmar, escribe exactamente: <code className="text-danger font-bold">BORRAR TODO</code>
               </label>
               <Input
                 value={confirmText}
                 onChange={(e) => setConfirmText(e.target.value)}
                 placeholder="BORRAR TODO"
-                className="font-mono text-sm border-rose-500/40 bg-rose-950/30 text-rose-200 placeholder:text-rose-700 max-w-xs focus-visible:ring-rose-500"
+                className="font-mono text-sm border-danger/30 bg-danger/10 text-danger placeholder:text-danger max-w-xs focus-visible:ring-danger"
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -281,7 +281,7 @@ export function MantenimientoPage() {
               size="sm"
               disabled={!canDrop || dropAll.isPending}
               onClick={() => void handleDropAll()}
-              className="bg-rose-600 hover:bg-rose-700 disabled:opacity-30"
+              className="bg-danger-solid hover:bg-danger-solid/90 disabled:opacity-30"
             >
               <AlertTriangle className="h-4 w-4 mr-2" />
               {dropAll.isPending ? 'Borrando…' : 'Borrar todas las tablas'}

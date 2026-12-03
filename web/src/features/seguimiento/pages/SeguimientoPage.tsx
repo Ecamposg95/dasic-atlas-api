@@ -115,7 +115,7 @@ function RowActions({ item, onRecotizar, onConvertir, onCancelar, onEditar, onRe
       <Button
         variant="ghost"
         size="icon"
-        title="Ver PDF"
+        aria-label="Ver PDF" title="Ver PDF"
         className="h-7 w-7 text-muted-foreground hover:text-foreground"
         onClick={() => window.open(`/api/ventas/${item.id}/pdf`, '_blank', 'noreferrer')}
       >
@@ -127,7 +127,7 @@ function RowActions({ item, onRecotizar, onConvertir, onCancelar, onEditar, onRe
         <Button
           variant="ghost"
           size="icon"
-          title="Editar cotización"
+          aria-label="Editar cotización" title="Editar cotización"
           className="h-7 w-7 text-muted-foreground hover:text-foreground"
           onClick={() => onEditar(item.id)}
         >
@@ -140,8 +140,8 @@ function RowActions({ item, onRecotizar, onConvertir, onCancelar, onEditar, onRe
         <Button
           variant="ghost"
           size="icon"
-          title="Recotizar (nueva versión)"
-          className="h-7 w-7 text-muted-foreground hover:text-accent-deep dark:hover:text-accent-glow/80"
+          aria-label="Recotizar (nueva versión)" title="Recotizar (nueva versión)"
+          className="h-7 w-7 text-muted-foreground hover:text-primary"
           disabled={isBusy}
           onClick={() => onRecotizar(item.id)}
         >
@@ -158,8 +158,8 @@ function RowActions({ item, onRecotizar, onConvertir, onCancelar, onEditar, onRe
         <Button
           variant="ghost"
           size="icon"
-          title="Convertir a venta"
-          className="h-7 w-7 text-muted-foreground hover:text-emerald-600 dark:hover:text-emerald-300"
+          aria-label="Convertir a venta" title="Convertir a venta"
+          className="h-7 w-7 text-muted-foreground hover:text-success"
           disabled={isBusy}
           onClick={() => onConvertir(item)}
         >
@@ -172,8 +172,8 @@ function RowActions({ item, onRecotizar, onConvertir, onCancelar, onEditar, onRe
         <Button
           variant="ghost"
           size="icon"
-          title="Cancelar cotización"
-          className="h-7 w-7 text-muted-foreground hover:text-rose-600 dark:hover:text-rose-400"
+          aria-label="Cancelar cotización" title="Cancelar cotización"
+          className="h-7 w-7 text-muted-foreground hover:text-danger"
           disabled={isBusy}
           onClick={() => onCancelar(item)}
         >
@@ -186,7 +186,7 @@ function RowActions({ item, onRecotizar, onConvertir, onCancelar, onEditar, onRe
         <Button
           variant="ghost"
           size="icon"
-          title="Ver entregas/remisiones"
+          aria-label="Ver entregas/remisiones" title="Ver entregas/remisiones"
           className="h-7 w-7 text-muted-foreground hover:text-foreground"
           onClick={() => onVerEntregas(item.id)}
         >
@@ -199,8 +199,8 @@ function RowActions({ item, onRecotizar, onConvertir, onCancelar, onEditar, onRe
         <Button
           variant="ghost"
           size="icon"
-          title="Recordar seguimiento"
-          className="h-7 w-7 text-muted-foreground hover:text-accent-deep dark:hover:text-accent-glow/80"
+          aria-label="Recordar seguimiento" title="Recordar seguimiento"
+          className="h-7 w-7 text-muted-foreground hover:text-primary"
           onClick={() => onRecordar(item)}
         >
           <BellPlus className="h-3.5 w-3.5" />
@@ -373,14 +373,14 @@ export function SeguimientoPage() {
         <PageHeader
           title={
             <span className="flex items-center gap-3">
-              <ListChecks className="h-6 w-6 text-accent-glow" /> Seguimiento de cotizaciones
+              <ListChecks className="h-6 w-6 text-primary" /> Seguimiento de cotizaciones
             </span>
           }
         />
 
         {/* Error banner */}
         {showError && (
-          <div className="text-sm bg-rose-100/60 border border-rose-300 text-rose-700 dark:bg-rose-900/20 dark:border-rose-700/50 dark:text-rose-300 rounded-lg p-3">
+          <div className="text-sm bg-danger/10 border border-danger/30 text-danger rounded-lg p-3">
             {apiError?.detail ?? 'Error al cargar el historial.'}
           </div>
         )}

@@ -132,7 +132,7 @@ function StageRow({
             type="button"
             onClick={() => onDelete(stage)}
             aria-label={`Eliminar etapa ${stage.nombre}`}
-            className="p-1.5 shrink-0 text-muted-foreground hover:text-rose-500 transition-colors"
+            className="p-1.5 shrink-0 text-muted-foreground hover:text-danger transition-colors"
           >
             <Trash2 className="h-4 w-4" />
           </button>

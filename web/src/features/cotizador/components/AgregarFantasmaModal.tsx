@@ -179,12 +179,12 @@ export function AgregarFantasmaModal() {
       // El click fuera NO cierra: evita perder datos capturados por accidente.
       // El cierre solo ocurre vía Esc / X / Cancelar (con guarda) o Guardar.
     >
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="fantasma-title" className="bg-card border border-amber-700/50 rounded-xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col">
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="fantasma-title" className="bg-card border border-warning/30 rounded-xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col">
         {/* US-004: header y footer fijos (shrink-0), cuerpo scrolleable. El
             modal nunca excede 90vh y los botones quedan siempre visibles. */}
         <div className="flex items-center justify-between px-5 pt-5 pb-3 shrink-0 border-b border-border">
           <h3 id="fantasma-title" className="text-lg font-semibold flex items-center gap-2">
-            <Ghost className="h-4 w-4 text-amber-400" />
+            <Ghost className="h-4 w-4 text-warning" />
             {reusingFantasma ? 'Reusar fantasma previo' : 'Agregar producto fantasma'}
           </h3>
           <button type="button" onClick={requestClose} aria-label="Cerrar" className="text-muted-foreground hover:text-foreground">
@@ -194,7 +194,7 @@ export function AgregarFantasmaModal() {
 
         <div className="flex-1 overflow-y-auto px-5 py-4">
         {reusingFantasma ? (
-          <div className="text-[11px] text-emerald-300/90 mb-4 bg-emerald-900/15 border border-emerald-700/40 rounded p-2 flex items-start gap-2">
+          <div className="text-[11px] text-success mb-4 bg-success/10 border border-success/30 rounded p-2 flex items-start gap-2">
             <Recycle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
             <div className="flex-1 min-w-0">
               <div className="font-semibold">
@@ -212,14 +212,14 @@ export function AgregarFantasmaModal() {
             <button
               type="button"
               onClick={() => setReusingFantasma(null)}
-              className="text-emerald-300/70 hover:text-emerald-200 text-[11px] underline"
+              className="text-success hover:text-success text-[11px] underline"
               title="Descartar reuse y crear uno nuevo con esta descripción"
             >
               cancelar
             </button>
           </div>
         ) : (
-          <p className="text-[11px] text-amber-300/80 mb-4 bg-amber-900/10 border border-amber-700/30 rounded p-2">
+          <p className="text-[11px] text-warning mb-4 bg-warning/10 border border-warning/30 rounded p-2">
             Producto que no está en el catálogo (todavía). Al guardar la cotización,
             se apila en el pool de fantasmas y queda disponible para generar OC al
             proveedor que asignes aquí. Si ya existe un fantasma similar, aparecerá
@@ -244,7 +244,7 @@ export function AgregarFantasmaModal() {
 
           <div>
             <label className="block text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
-              Descripción <span className="text-rose-400">*</span>
+              Descripción <span className="text-danger">*</span>
             </label>
             <textarea
               value={descripcion}
@@ -255,8 +255,8 @@ export function AgregarFantasmaModal() {
               className="w-full text-sm rounded border border-border-strong bg-card px-3 py-2 focus:border-accent-glow outline-none resize-none"
             />
             {sugerenciasMostradas.length > 0 && (
-              <div className="mt-2 border border-amber-700/40 bg-amber-950/30 rounded-md overflow-hidden">
-                <div className="px-2 py-1 text-[11px] uppercase tracking-[0.15em] text-amber-300/80 bg-amber-900/30 border-b border-amber-700/30 flex items-center gap-1">
+              <div className="mt-2 border border-warning/30 bg-warning/10 rounded-md overflow-hidden">
+                <div className="px-2 py-1 text-[11px] uppercase tracking-[0.15em] text-warning bg-warning/10 border-b border-warning/30 flex items-center gap-1">
                   <Ghost className="h-2.5 w-2.5" />
                   {lookup.isFetching ? 'Buscando…' : `${sugerenciasMostradas.length} fantasma(s) previo(s) similares — click para reusar`}
                 </div>
@@ -266,19 +266,19 @@ export function AgregarFantasmaModal() {
                       key={f.id}
                       type="button"
                       onClick={() => onPickSugerencia(f)}
-                      className="w-full text-left px-2 py-1.5 hover:bg-amber-900/40 transition border-b border-amber-700/20 last:border-b-0 flex items-center gap-2"
+                      className="w-full text-left px-2 py-1.5 hover:bg-warning/15 transition border-b border-warning/20 last:border-b-0 flex items-center gap-2"
                     >
-                      <Recycle className="h-3 w-3 text-amber-400 shrink-0" />
+                      <Recycle className="h-3 w-3 text-warning shrink-0" />
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
                           {f.sku_libre && (
-                            <span className="font-mono text-[11px] font-bold text-amber-300">{f.sku_libre}</span>
+                            <span className="font-mono text-[11px] font-bold text-warning">{f.sku_libre}</span>
                           )}
                           {f.proveedor_sugerido_nombre && (
                             <span className="text-[11px] text-muted-foreground">· {f.proveedor_sugerido_nombre}</span>
                           )}
                           {f.veces_solicitado > 1 && (
-                            <span className="text-[11px] bg-amber-900/50 text-amber-200 px-1.5 py-0.5 rounded">
+                            <span className="text-[11px] bg-warning/15 text-warning px-1.5 py-0.5 rounded">
                               ×{f.veces_solicitado}
                             </span>
                           )}
@@ -298,7 +298,7 @@ export function AgregarFantasmaModal() {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             <div>
               <label className="block text-[11px] uppercase tracking-wider text-muted-foreground mb-1 flex items-center gap-1">
-                <DollarSign className="h-2.5 w-2.5" /> Costo unit. <span className="text-rose-400">*</span>
+                <DollarSign className="h-2.5 w-2.5" /> Costo unit. <span className="text-danger">*</span>
               </label>
               <Input
                 type="number"
@@ -335,7 +335,7 @@ export function AgregarFantasmaModal() {
             </div>
             <div>
               <label className="block text-[11px] uppercase tracking-wider text-muted-foreground mb-1">
-                Cantidad <span className="text-rose-400">*</span>
+                Cantidad <span className="text-danger">*</span>
               </label>
               <Input
                 type="number"
@@ -381,7 +381,7 @@ export function AgregarFantasmaModal() {
         </div>
 
         {err && (
-          <div className="mt-3 text-xs bg-rose-900/30 border border-rose-700/50 rounded px-3 py-2 text-rose-300">
+          <div className="mt-3 text-xs bg-danger/10 border border-danger/30 rounded px-3 py-2 text-danger">
             {err}
           </div>
         )}
@@ -389,7 +389,7 @@ export function AgregarFantasmaModal() {
 
         <div className="flex justify-end gap-2 px-5 py-4 shrink-0 border-t border-border">
           <Button variant="ghost" size="sm" onClick={requestClose}>Cancelar</Button>
-          <Button size="sm" onClick={onSave} className="bg-amber-600 hover:bg-amber-700 text-white">
+          <Button size="sm" onClick={onSave} className="bg-warning-solid hover:bg-warning-solid/90 text-white">
             {reusingFantasma ? (
               <>
                 <Recycle className="h-3 w-3 mr-1" /> Reusar fantasma
