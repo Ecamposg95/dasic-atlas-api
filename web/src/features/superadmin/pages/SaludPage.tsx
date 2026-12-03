@@ -2,15 +2,9 @@ import { AlertTriangle, CheckCircle2, XCircle, RefreshCw } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { PlatformShell } from '../components/PlatformShell';
 import { useHealth, formatUptime, type RuntimeConfigItem } from '../hooks/useHealth';
+import { formatFechaHora } from '@/lib/fechas';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
-
-function fmtDate(iso: string | null | undefined): string {
-  if (!iso) return '—';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'medium' });
-}
 
 // ─── Sub-panels ──────────────────────────────────────────────────────────────
 
@@ -96,7 +90,7 @@ export function SaludPage() {
               <Row label="git_sha" value={data.app.git_sha ? data.app.git_sha.slice(0, 12) : '—'} />
               <Row label="python" value={data.app.python} />
               <Row label="env" value={data.app.env} />
-              <Row label="started_at" value={fmtDate(data.app.started_at)} />
+              <Row label="started_at" value={formatFechaHora(data.app.started_at, { dateStyle: 'short', timeStyle: 'medium' })} />
               <Row label="uptime" value={formatUptime(data.app.uptime_seconds)} />
             </Panel>
 
@@ -151,7 +145,7 @@ export function SaludPage() {
                   <Row label="USD/MXN" value={`$${data.fx.usd_mxn.toFixed(4)}`} />
                   <Row label="fuente" value={data.fx.fuente} />
                   <Row label="fecha" value={data.fx.fecha} />
-                  <Row label="obtenido_en" value={fmtDate(data.fx.obtenido_en)} />
+                  <Row label="obtenido_en" value={formatFechaHora(data.fx.obtenido_en, { dateStyle: 'short', timeStyle: 'medium' })} />
                   <div className="px-3 py-1.5 flex items-center gap-2">
                     <span className="font-mono text-[11px] text-muted-foreground">age</span>
                     <span

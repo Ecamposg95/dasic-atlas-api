@@ -52,10 +52,7 @@ import { RemisionClientPicker } from '../components/RemisionClientPicker';
 import { OrdenPicker } from '../components/OrdenPicker';
 import { DrawerBorradoresRemision } from '../components/DrawerBorradoresRemision';
 import type { EmitirErrorDetail, RemisionDetalleInput, RemisionEmitirError } from '../types';
-
-function fmtMoney(n: number, moneda: string) {
-  return `${moneda} $${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 function buildDetallesFromLineas(lineas: RemisionLinea[]): RemisionDetalleInput[] {
   return lineas
@@ -644,7 +641,7 @@ export function RemisionEditorPage() {
         }
         stats={
           s.mostrarPrecios
-            ? [{ label: 'Subtotal', value: fmtMoney(subtotal, s.moneda), emphasis: 'big' }]
+            ? [{ label: 'Subtotal', value: fmtMoneda(subtotal, s.moneda), emphasis: 'big' }]
             : [{ label: 'Líneas', value: String(incluidas.length), emphasis: 'big' }]
         }
         actions={

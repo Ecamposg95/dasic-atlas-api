@@ -24,6 +24,7 @@ import { AjusteStockModal } from '../components/AjusteStockModal';
 import { KardexModal } from '../components/KardexModal';
 import { ProductoFormModal } from '../components/ProductoFormModal';
 import type { Producto } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 // Banner de feedback de import. Mismo contrato que la versión Jinja:
 // text (resumen), type ('success'|'error'), hint (subtítulo), errores[] (lista
@@ -46,11 +47,6 @@ function useDebounced<T>(value: T, delay = 300): T {
     return () => clearTimeout(t);
   }, [value, delay]);
   return debounced;
-}
-
-function fmtMoney(n: number | undefined | null, moneda?: string) {
-  if (n == null) return '—';
-  return `${moneda ?? ''} $${Number(n).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
 }
 
 function stockBadge(p: Producto) {
@@ -341,45 +337,54 @@ export function InventarioPage() {
       <DataTable maxBodyHeight="calc(100vh - 22rem)">
         <DataTableHead sticky>
           <tr>
-            <th className="px-3 py-2 text-left">SKU</th>
-            <th className="px-3 py-2 text-left">SKU comercial</th>
-            <th className="px-3 py-2 text-left">Nombre</th>
+            {/* SKU y SKU comercial viven bajo el nombre: como columnas propias
+                la tabla medía 1186px y se desbordaba incluso a 1440. */}
+            <th className="px-3 py-2 text-left">Producto</th>
             <th className="px-3 py-2 text-left">Marca</th>
-            <th className="px-3 py-2 text-left">Categoría</th>
-            <th className="px-3 py-2 text-left">SAT</th>
+            <th className="hidden xl:table-cell px-3 py-2 text-left">Categoría</th>
+            <th className="hidden xl:table-cell px-3 py-2 text-left">SAT</th>
             <th className="px-3 py-2 text-right">Stock</th>
             {puedeVerCosto && <th className="px-3 py-2 text-right">Costo</th>}
-            <th className="px-3 py-2 text-right">Precio público</th>
+            <th className="px-3 py-2 text-right whitespace-nowrap">Precio público</th>
             <th className="px-3 py-2 text-right">Acciones</th>
           </tr>
         </DataTableHead>
         <DataTableBody>
           {isLoading && (
-            <DataTableEmpty colSpan={puedeVerCosto ? 10 : 9}>
+            <DataTableEmpty colSpan={puedeVerCosto ? 8 : 7}>
               Cargando inventario…
             </DataTableEmpty>
           )}
           {!isLoading && isError && (
-            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={puedeVerCosto ? 10 : 9} />
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={puedeVerCosto ? 8 : 7} />
           )}
           {!isLoading && !isError && filtrados.length === 0 && (
-            <DataTableEmpty colSpan={puedeVerCosto ? 10 : 9}>
+            <DataTableEmpty colSpan={puedeVerCosto ? 8 : 7}>
               <Package className="h-8 w-8 mx-auto text-muted-foreground/70 mb-2" />
               Sin productos que coincidan con los filtros
             </DataTableEmpty>
           )}
           {filtrados.map((p) => (
             <DataTableRow key={p.id}>
-              <td className="px-3 py-2 font-mono text-xs text-muted-foreground">{p.sku ?? '—'}</td>
-              <td className="px-3 py-2 font-mono text-xs text-muted-foreground">{p.sku_comercial ?? '—'}</td>
-              <td className="px-3 py-2 max-w-xs">
+              {/* `w-full max-w-0` deja que esta celda absorba el ancho sobrante
+                  y que `truncate` recorte en vez de empujar la tabla. */}
+              <td className="px-3 py-2 w-full max-w-0">
                 <div className="truncate text-foreground font-medium" title={p.nombre}>
                   {p.nombre}
                 </div>
+                <div
+                  className="truncate font-mono text-[11px] text-muted-foreground"
+                  title={[p.sku, p.sku_comercial].filter(Boolean).join(' · ')}
+                >
+                  {p.sku ?? '—'}
+                  {p.sku_comercial && p.sku_comercial !== p.sku && (
+                    <span className="text-muted-foreground/70"> · {p.sku_comercial}</span>
+                  )}
+                </div>
               </td>
-              <td className="px-3 py-2 text-xs text-foreground">{p.marca ?? '—'}</td>
-              <td className="px-3 py-2 text-xs text-foreground">{p.categoria ?? '—'}</td>
-              <td className="px-3 py-2 text-xs font-mono">
+              <td className="px-3 py-2 text-xs text-foreground whitespace-nowrap">{p.marca ?? '—'}</td>
+              <td className="hidden xl:table-cell px-3 py-2 text-xs text-foreground">{p.categoria ?? '—'}</td>
+              <td className="hidden xl:table-cell px-3 py-2 text-xs font-mono">
                 {p.clave_prod_serv ? (
                   <span className="text-foreground">
                     {p.clave_prod_serv}
@@ -393,12 +398,12 @@ export function InventarioPage() {
               </td>
               <td className="px-3 py-2 text-right">{stockBadge(p)}</td>
               {puedeVerCosto && (
-                <td className="px-3 py-2 text-right font-mono text-xs text-foreground">
-                  {fmtMoney(p.costo_compra, p.moneda_compra)}
+                <td className="px-3 py-2 text-right font-mono text-xs text-foreground whitespace-nowrap">
+                  {fmtMoneda(p.costo_compra, p.moneda_compra)}
                 </td>
               )}
-              <td className="px-3 py-2 text-right font-mono text-xs text-foreground">
-                {fmtMoney(p.precio_publico)}
+              <td className="px-3 py-2 text-right font-mono text-xs text-foreground whitespace-nowrap">
+                {fmtMoneda(p.precio_publico)}
               </td>
               <td className="px-3 py-2 text-right whitespace-nowrap">
                 <button

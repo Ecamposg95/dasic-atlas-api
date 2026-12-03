@@ -8,15 +8,8 @@ import type { ApiError } from '@/lib/api';
 import { useAvanceEntrega } from '@/features/remisiones/hooks/useRemisiones';
 import { avancePartidaLabel, avancePartidaTone, remisionEstadoLabel, remisionEstadoTone } from '@/features/remisiones/lib/estado';
 import { useCotizador } from '../store';
-
-function fmtQty(n: number) {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
-}
-
-function fmtFecha(iso: string | null) {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
-}
+import { fmtCantidad } from '@/lib/formato';
+import { formatFechaInstante } from '@/lib/fechas';
 
 // Sección "Avance de entrega" del detalle de venta (Task 11) — consume
 // `GET /api/ventas/{id}/avance-entrega` (`useAvanceEntrega`, ya existía
@@ -79,9 +72,9 @@ export function AvanceEntregaCard({ ordenId }: { ordenId: number }) {
                           `Partida #${p.detalle_orden_id}`
                         )}
                       </td>
-                      <td className="text-right py-1.5 px-2 font-mono tabular-nums">{fmtQty(p.cotizado)}</td>
-                      <td className="text-right py-1.5 px-2 font-mono tabular-nums">{fmtQty(p.entregado)}</td>
-                      <td className="text-right py-1.5 px-2 font-mono tabular-nums">{fmtQty(p.pendiente)}</td>
+                      <td className="text-right py-1.5 px-2 font-mono tabular-nums">{fmtCantidad(p.cotizado)}</td>
+                      <td className="text-right py-1.5 px-2 font-mono tabular-nums">{fmtCantidad(p.entregado)}</td>
+                      <td className="text-right py-1.5 px-2 font-mono tabular-nums">{fmtCantidad(p.pendiente)}</td>
                       <td className="py-1.5 pl-2">
                         <StatusBadge tone={avancePartidaTone(p.estado)} label={avancePartidaLabel(p.estado)} />
                       </td>
@@ -118,7 +111,7 @@ export function AvanceEntregaCard({ ordenId }: { ordenId: number }) {
                     <Link to={`/spa/remisiones/historial?ver=${r.id}`} className="font-mono text-primary hover:underline">
                       {r.folio ?? `#${r.id} (borrador)`}
                     </Link>
-                    <span className="text-muted-foreground flex-1">{fmtFecha(r.fecha)}</span>
+                    <span className="text-muted-foreground flex-1">{formatFechaInstante(r.fecha)}</span>
                     <StatusBadge tone={remisionEstadoTone(r.estado)} label={remisionEstadoLabel(r.estado)} />
                   </li>
                 ))}

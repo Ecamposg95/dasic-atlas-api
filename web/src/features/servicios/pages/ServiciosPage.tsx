@@ -23,13 +23,9 @@ import { useServicios, SERVICIOS_PAGE_SIZE } from '../hooks/useServicios';
 import { useCategoriasServicio } from '../hooks/useCategoriasServicio';
 import { ServicioFormModal } from '../components/ServicioFormModal';
 import type { Servicio, ServicioCreate, ServicioUpdate } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 type ApiErr = { status?: number; detail?: string };
-
-function fmtCosto(moneda: string, valor: number | string) {
-  const n = Number(valor) || 0;
-  return `${moneda} $${n.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
 
 export function ServiciosPage() {
   const qc = useQueryClient();
@@ -236,7 +232,7 @@ export function ServiciosPage() {
                 )}
               </td>
               <td className="px-3 py-2 text-right whitespace-nowrap">
-                <Badge variant="amber">{fmtCosto(s.moneda, s.costo)}</Badge>
+                <Badge variant="amber">{fmtMoneda(s.costo, s.moneda)}</Badge>
               </td>
               <td className="px-3 py-2">
                 {s.activo ? (

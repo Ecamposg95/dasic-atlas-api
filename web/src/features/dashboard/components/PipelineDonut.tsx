@@ -3,6 +3,7 @@ import { GitBranch } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CHART, chartTooltipItemStyle, chartTooltipStyle } from '@/lib/chart-theme';
 import type { PipelineResponse } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 const STAGES: { key: keyof PipelineResponse; label: string; color: string }[] = [
   { key: 'nueva', label: 'Nuevas', color: CHART.apoyo },
@@ -11,10 +12,6 @@ const STAGES: { key: keyof PipelineResponse; label: string; color: string }[] = 
   { key: 'vencida', label: 'Vencidas', color: CHART.danger },
   { key: 'convertida', label: 'Convertidas', color: CHART.main },
 ];
-
-function fmtMoney(n: number) {
-  return `MXN $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
 
 export function PipelineDonut({ pipeline, loading }: { pipeline?: PipelineResponse; loading: boolean }) {
   const data = pipeline
@@ -54,7 +51,7 @@ export function PipelineDonut({ pipeline, loading }: { pipeline?: PipelineRespon
                     ))}
                   </Pie>
                   <Tooltip
-                    formatter={(val, _n, p) => [fmtMoney(Number(val)), (p?.payload as { label?: string })?.label ?? '']}
+                    formatter={(val, _n, p) => [fmtMoneda(Number(val), 'MXN'), (p?.payload as { label?: string })?.label ?? '']}
                     contentStyle={chartTooltipStyle}
                     itemStyle={chartTooltipItemStyle}
                   />
@@ -71,7 +68,7 @@ export function PipelineDonut({ pipeline, loading }: { pipeline?: PipelineRespon
                   <span className="h-2.5 w-2.5 rounded-sm shrink-0" style={{ backgroundColor: d.color }} />
                   <span className="text-muted-foreground flex-1 min-w-0 truncate">{d.label}</span>
                   <span className="text-muted-foreground tabular-nums">{d.count}</span>
-                  <span className="font-mono text-foreground text-right whitespace-nowrap">{fmtMoney(d.value)}</span>
+                  <span className="font-mono text-foreground text-right whitespace-nowrap">{fmtMoneda(d.value, 'MXN')}</span>
                 </li>
               ))}
             </ul>

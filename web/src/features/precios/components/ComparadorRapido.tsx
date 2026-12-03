@@ -3,14 +3,7 @@ import { Trophy, Search } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useCompararPorTexto } from '../hooks/usePrecios';
-import type { Moneda } from '../types';
-
-function fmtPrecio(precio: number, _moneda: Moneda): string {
-  return `$${precio.toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 /**
  * Comparador rápido: input de búsqueda libre por SKU o descripción.
@@ -104,7 +97,7 @@ export function ComparadorRapido() {
                                 : 'text-foreground'
                             }`}
                           >
-                            {fmtPrecio(it.precio, it.moneda)}
+                            {fmtMoneda(it.precio)}
                           </td>
                           <td className="p-2 text-center text-xs font-mono text-muted-foreground">
                             {it.moneda}

@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { FormField } from '@/components/ui/form-field';
 import type { Cliente, ClienteCreate, MonedaCredito } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 type Props = {
   mode: 'create' | 'edit';
@@ -12,11 +13,6 @@ type Props = {
   onClose: () => void;
   busy: boolean;
 };
-
-function fmtMoney(moneda: MonedaCredito, value: number | string) {
-  const n = Number(value) || 0;
-  return `${moneda} $${n.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
 
 export function ClienteFormModal({ mode, cliente, onSave, onClose, busy }: Props) {
   const [nombre, setNombre] = useState(cliente?.nombre_empresa ?? '');
@@ -71,7 +67,7 @@ export function ClienteFormModal({ mode, cliente, onSave, onClose, busy }: Props
     onSave(payload);
   }
 
-  const limiteDisplay = fmtMoney(moneda, limiteCredito);
+  const limiteDisplay = fmtMoneda(limiteCredito, moneda);
 
   return (
     <Modal

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { confirm } from '@/lib/confirm';
-import { fechaLocalISO } from '@/lib/fechas';
+import { fechaLocalISO, formatFechaHora } from '@/lib/fechas';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   ChevronLeft, ChevronRight, Eye, Pen, ArrowUp, X, Ghost, FileSpreadsheet, Brush, Truck,
@@ -24,6 +24,7 @@ import { PromoverModal } from '../components/PromoverModal';
 import type {
   EstadoFantasma, Fantasma, FantasmaDetalle, FantasmaUpdatePayload, Moneda,
 } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 const PAGE_SIZE = 50;
 
@@ -44,19 +45,6 @@ const ESTADOS: { key: EstadoFantasma; label: string; variant: 'amber' | 'sky' | 
   { key: 'PROMOVIDO', label: 'Promovidos', variant: 'violet' },
   { key: 'DESCARTADO', label: 'Descartados', variant: 'slate' },
 ];
-
-function fmtMoney(n: number, m: string) {
-  return `${m} $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
-
-function fmtDate(iso: string | null) {
-  if (!iso) return '—';
-  try {
-    return new Date(iso).toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
-  } catch {
-    return iso;
-  }
-}
 
 export function FantasmasPage() {
   const [filtroQ, setFiltroQ] = useState('');
@@ -392,9 +380,9 @@ export function FantasmasPage() {
                   {f.veces_solicitado}
                 </span>
               </td>
-              <td className="px-3 py-2 text-right font-mono text-xs">{fmtMoney(f.costo_referencia, f.moneda)}</td>
+              <td className="px-3 py-2 text-right font-mono text-xs">{fmtMoneda(f.costo_referencia, f.moneda)}</td>
               <td className="px-3 py-2 text-center">{badgeEstado(f.estado)}</td>
-              <td className="px-3 py-2 text-xs text-muted-foreground">{fmtDate(f.ultimo_visto_en)}</td>
+              <td className="px-3 py-2 text-xs text-muted-foreground">{formatFechaHora(f.ultimo_visto_en)}</td>
               <td className="px-3 py-2 text-right whitespace-nowrap">
                 <button onClick={() => setModalDetalle(f.id)} aria-label="Ver detalle" title="Ver detalle"
                         className="text-primary hover:text-primary/80 px-1">
@@ -501,10 +489,10 @@ function DetalleModal({ id, onClose }: { id: number; onClose: () => void }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             <div><span className="text-muted-foreground">SKU:</span> {d.sku_libre || '—'}</div>
             <div><span className="text-muted-foreground">Estado:</span> {d.estado}</div>
-            <div><span className="text-muted-foreground">Costo ref:</span> {fmtMoney(d.costo_referencia, d.moneda)}</div>
+            <div><span className="text-muted-foreground">Costo ref:</span> {fmtMoneda(d.costo_referencia, d.moneda)}</div>
             <div><span className="text-muted-foreground">Veces:</span> {d.veces_solicitado}</div>
-            <div><span className="text-muted-foreground">Creado:</span> {fmtDate(d.creado_en)}</div>
-            <div><span className="text-muted-foreground">Actividad:</span> {fmtDate(d.ultimo_visto_en)}</div>
+            <div><span className="text-muted-foreground">Creado:</span> {formatFechaHora(d.creado_en)}</div>
+            <div><span className="text-muted-foreground">Actividad:</span> {formatFechaHora(d.ultimo_visto_en)}</div>
           </div>
           <hr className="border-border" />
           <div>

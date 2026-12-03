@@ -4,10 +4,7 @@ import { Drawer } from '@/components/ui/drawer';
 import { useCotizador } from '../store';
 import { useProveedores } from '../hooks/useProveedores';
 import { agruparOCs, type GrupoOC, type SubtotalPorMoneda } from '../lib/previewOC';
-
-function fmtMoney(n: number, m: string) {
-  return `${m} $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 function SubtotalesLine({ subtotales }: { subtotales: SubtotalPorMoneda[] }) {
   if (subtotales.length === 0) return <span className="text-muted-foreground">—</span>;
@@ -16,7 +13,7 @@ function SubtotalesLine({ subtotales }: { subtotales: SubtotalPorMoneda[] }) {
       {subtotales.map((s, i) => (
         <span key={s.moneda}>
           {i > 0 && <span className="text-muted-foreground"> · </span>}
-          {fmtMoney(s.monto, s.moneda)}
+          {fmtMoneda(s.monto, s.moneda)}
         </span>
       ))}
     </span>
@@ -129,7 +126,7 @@ export function PreviewOCDrawer() {
                             {it.nom}
                           </span>
                           <span className="font-mono text-muted-foreground shrink-0">
-                            {fmtMoney(it.cost, it.moneda)}
+                            {fmtMoneda(it.cost, it.moneda)}
                           </span>
                         </li>
                       ))}

@@ -25,27 +25,12 @@ import { ComparadorRapido } from '../components/ComparadorRapido';
 import { CollapsibleCard } from '@/components/ui/CollapsibleCard';
 import { QueryError } from '@/components/ui/query-error';
 import type { PrecioProveedorCreate } from '../types';
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaDoc } from '@/lib/fechas';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function fmtPrecio(precio: number, moneda: string): string {
-  return `${moneda} $${precio.toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
-function fmtFecha(iso: string | null): string {
-  if (!iso) return '—';
-  return new Date(iso + 'T00:00:00Z').toLocaleDateString('es-MX', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
 
 // ---------------------------------------------------------------------------
 // Panel comparativa (barras Tailwind)
@@ -93,7 +78,7 @@ function ComparativaPanel({ productoId }: { productoId: number }) {
                     : 'text-foreground'
                 }`}
               >
-                {fmtPrecio(item.precio, item.moneda)}
+                {fmtMoneda(item.precio, item.moneda)}
               </span>
             </div>
             <div className="w-full bg-surface-2 rounded-full h-2">
@@ -275,7 +260,7 @@ export function PreciosPage() {
                   return (
                     <DataTableRow key={item.id}>
                       <td className="px-4 py-3 text-muted-foreground text-xs">
-                        {fmtFecha(item.fecha_vigencia_desde ?? item.creado_en)}
+                        {formatFechaDoc(item.fecha_vigencia_desde ?? item.creado_en)}
                       </td>
                       <td className="px-4 py-3 text-foreground text-sm">
                         <div className="font-medium">{label}</div>
@@ -289,7 +274,7 @@ export function PreciosPage() {
                         {item.proveedor_nombre ?? `Prov. ${item.proveedor_id}`}
                       </td>
                       <td className="px-4 py-3 text-right tabular-nums font-medium text-foreground">
-                        {fmtPrecio(item.precio, item.moneda)}
+                        {fmtMoneda(item.precio, item.moneda)}
                         {item.moneda === 'USD' && (
                           <Badge variant="cyan" className="ml-2 text-xs">USD</Badge>
                         )}

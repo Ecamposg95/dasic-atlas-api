@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { useMetricasPipeline } from '../hooks/useMetricasPipeline';
 import type { MetricaMonto } from '../types';
+import { fmtMonedaCompacta, fmtPorcentaje } from '@/lib/formato';
 
 // Franja compacta de métricas del pipeline (una línea en desktop):
 // abiertos, ganados y perdidos del período, tasa de conversión + selector 30/90/365 días.
@@ -14,15 +15,6 @@ function montoDe(m: MetricaMonto | null | undefined): number {
   const raw = m.monto ?? m.monto_mxn ?? 0;
   const n = Number(raw);
   return Number.isNaN(n) ? 0 : n;
-}
-
-function formatMonto(n: number): string {
-  return new Intl.NumberFormat('es-MX', {
-    style: 'currency',
-    currency: 'MXN',
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  }).format(n);
 }
 
 function MetricChip({
@@ -45,7 +37,7 @@ function MetricChip({
         {value}
       </span>
       {monto != null && monto > 0 && (
-        <span className="text-[11px] text-muted-foreground tabular-nums">{formatMonto(monto)}</span>
+        <span className="text-[11px] text-muted-foreground tabular-nums">{fmtMonedaCompacta(monto)}</span>
       )}
     </div>
   );
@@ -84,7 +76,7 @@ export function PipelineMetricasBar({ pipelineId }: { pipelineId: number | null 
           />
           <MetricChip
             label="Conversión"
-            value={tasa != null && !Number.isNaN(tasa) ? `${tasa.toLocaleString('es-MX', { maximumFractionDigits: 1 })}%` : '—'}
+            value={tasa != null && !Number.isNaN(tasa) ? fmtPorcentaje(tasa) : '—'}
             toneClass="text-primary"
           />
         </>

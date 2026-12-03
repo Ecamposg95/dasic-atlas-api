@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Sparkline } from './Sparkline';
+import { fmtPorcentaje } from '@/lib/formato';
 
 export function KpiCard({
   label,
@@ -41,7 +42,7 @@ export function KpiCard({
             >
               {delta > 0 ? <ArrowUpRight className="h-3 w-3" /> : delta < 0 ? <ArrowDownRight className="h-3 w-3" /> : null}
               {delta > 0 ? '+' : ''}
-              {delta.toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
+              {fmtPorcentaje(delta)}
             </span>
           )}
         </div>

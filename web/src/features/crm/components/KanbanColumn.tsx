@@ -5,19 +5,10 @@ import { stageBadgeProps } from '../stageColors';
 import type { Stage, Deal } from '../types';
 import type { Cliente } from '@/features/clientes/types';
 import type { Usuario } from '@/features/usuarios/types';
+import { fmtMoneda } from '@/lib/formato';
 
 function sumMontos(deals: Deal[]): number {
   return deals.reduce((acc, d) => acc + (d.monto ?? 0), 0);
-}
-
-function formatSum(n: number): string {
-  if (n === 0) return '';
-  return new Intl.NumberFormat('es-MX', {
-    style: 'currency',
-    currency: 'MXN',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(n);
 }
 
 type Props = {
@@ -73,7 +64,7 @@ export function KanbanColumn({ stage, deals, clientesMap, usuariosMap, onEdit, o
         </div>
         {total > 0 && (
           <span className="text-[10px] text-muted-foreground tabular-nums shrink-0">
-            {formatSum(total)}
+            {total === 0 ? '' : fmtMoneda(total, null, 0)}
           </span>
         )}
       </div>

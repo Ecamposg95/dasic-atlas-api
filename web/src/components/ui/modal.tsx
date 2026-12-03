@@ -11,7 +11,7 @@ import { useBackdropClose, useEscapeStack } from '@/lib/useEscapeStack';
 export function Modal({
   title, onClose, children, size = 'md',
 }: {
-  title: string;
+  title: React.ReactNode;
   onClose: () => void;
   children: React.ReactNode;
   size?: 'sm' | 'md' | 'lg' | 'xl';
@@ -33,6 +33,9 @@ export function Modal({
 
   return (
     <div
+      // `data-overlay` avisa a `useAtajos` (cotizador) que hay una capa abierta
+      // y que los atajos de teclado de la página deben callar.
+      data-overlay
       className="fixed inset-0 z-50 bg-foreground/30 dark:bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       {...fondo}
     >

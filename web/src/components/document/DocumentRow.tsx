@@ -8,14 +8,7 @@ import { StockBadge } from '@/features/cotizador/components/StockBadge';
 import { EntregaChip } from '@/features/cotizador/components/EntregaChip';
 import { MargenChip } from '@/features/cotizador/components/MargenChip';
 import type { DocRowVM, DocRowCaps, DocRowCallbacks } from './types';
-
-function fmt(n: number) {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function fmtQty(n: number) {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
-}
+import { fmtCantidad, fmtMoneda, fmtNumero } from '@/lib/formato';
 
 /**
  * Tope efectivo del input de cantidad. Con `vm.entregas` presente (línea de
@@ -32,11 +25,11 @@ function qtyLimitOf(vm: DocRowVM, caps: DocRowCaps): number | null {
 function EntregasMeta({ e }: { e: NonNullable<DocRowVM['entregas']> }) {
   return (
     <div className="text-[10px] text-muted-foreground/70 leading-tight whitespace-nowrap">
-      <span title="Cotizado">C&nbsp;{fmtQty(e.cotizado)}</span>
+      <span title="Cotizado">C&nbsp;{fmtCantidad(e.cotizado)}</span>
       {' · '}
-      <span className="text-success" title="Entregado">E&nbsp;{fmtQty(e.entregado)}</span>
+      <span className="text-success" title="Entregado">E&nbsp;{fmtCantidad(e.entregado)}</span>
       {' · '}
-      <span className="text-warning" title="Pendiente">P&nbsp;{fmtQty(e.pendiente)}</span>
+      <span className="text-warning" title="Pendiente">P&nbsp;{fmtCantidad(e.pendiente)}</span>
     </div>
   );
 }
@@ -224,13 +217,13 @@ export function DocumentRow({
       {caps.showCosto && (
         <td className="p-2.5 align-top text-right font-mono w-28">
           <div className="text-[10px] text-muted-foreground leading-tight">
-            <span className="text-muted-foreground">Orig</span> {vm.productCurrency} ${fmt(vm.costOrigen)}
+            <span className="text-muted-foreground">Orig</span> {vm.productCurrency} ${fmtNumero(vm.costOrigen)}
           </div>
           <div
             className="text-[13px] text-muted-foreground leading-tight"
             title="Costo unitario del material convertido al TC de venta (USD→MN: DOF + tolerancia; MN→USD: ÷ DOF − tolerancia). Sin utilidad ni descuento: el IMPORTE es este costo × (1 + utilidad) × cantidad × (1 − descuento). El costo OC real al proveedor (DOF puro) está en el detalle."
           >
-            ${fmt(vm.costoOc)}
+            ${fmtNumero(vm.costoOc)}
             <span className="ml-1 text-[9px] uppercase tracking-wider text-muted-foreground">
               {vm.monedaDocumento}
             </span>
@@ -331,10 +324,10 @@ export function DocumentRow({
                 onChange={(e) => cb.onPrecio?.(vm.uid, Math.max(0, parseFloat(e.target.value) || 0))}
                 className="h-7 text-right text-xs px-1"
               />
-              <div className="text-[11px] text-muted-foreground mt-0.5">${fmt(vm.importe)}</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">${fmtNumero(vm.importe)}</div>
             </>
           ) : (
-            <span className="font-bold text-[13px]">${fmt(vm.importe)}</span>
+            <span className="font-bold text-[13px]">${fmtNumero(vm.importe)}</span>
           )}
         </td>
       )}
@@ -526,7 +519,7 @@ export function DocumentRowCard({
         )}
         {caps.showImporte && !caps.editablePrecio && (
           <span className="font-mono font-bold ml-auto">
-            ${vm.importe.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            {fmtMoneda(vm.importe)}
           </span>
         )}
       </div>
@@ -535,11 +528,11 @@ export function DocumentRowCard({
         <div className="text-[11px] text-muted-foreground">
           Costo:{' '}
           <span className="font-mono">
-            ${vm.costoOc.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            {fmtMoneda(vm.costoOc)}
           </span>
           <span className="ml-1">{vm.monedaDocumento}</span>
           <span className="ml-2">
-            Orig {vm.productCurrency} ${vm.costOrigen.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+            Orig {fmtMoneda(vm.costOrigen, vm.productCurrency)}
           </span>
         </div>
       )}

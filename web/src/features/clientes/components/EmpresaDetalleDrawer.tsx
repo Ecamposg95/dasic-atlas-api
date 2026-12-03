@@ -5,10 +5,7 @@ import { Drawer } from '@/components/ui/drawer';
 import type { Cliente } from '../types';
 import { ContactosTab } from './tabs/ContactosTab';
 import { EstadoCuentaTab } from './tabs/EstadoCuentaTab';
-
-function fmtMoney(n: number | string, m = 'MXN') {
-  return `${m} $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 export function EmpresaDetalleDrawer({ empresa, onEditarDatos, onClose }: {
   empresa: Cliente;
@@ -44,8 +41,8 @@ export function EmpresaDetalleDrawer({ empresa, onEditarDatos, onClose }: {
             <Button size="sm" variant="outline" onClick={onEditarDatos}><Pencil className="h-3.5 w-3.5 mr-1" /> Editar</Button>
           </div>
           <div className="grid grid-cols-2 gap-3 text-sm">
-            <div><span className="text-muted-foreground">Crédito:</span> {fmtMoney(empresa.limite_credito, empresa.moneda_credito)}</div>
-            <div><span className="text-muted-foreground">Saldo:</span> {fmtMoney(empresa.saldo_actual, empresa.moneda_credito)}</div>
+            <div><span className="text-muted-foreground">Crédito:</span> {fmtMoneda(empresa.limite_credito, empresa.moneda_credito || 'MXN')}</div>
+            <div><span className="text-muted-foreground">Saldo:</span> {fmtMoneda(empresa.saldo_actual, empresa.moneda_credito || 'MXN')}</div>
             <div><span className="text-muted-foreground">Días crédito:</span> {empresa.dias_credito}</div>
             <div><span className="text-muted-foreground">Día corte:</span> {empresa.dia_corte ?? '—'}</div>
           </div>

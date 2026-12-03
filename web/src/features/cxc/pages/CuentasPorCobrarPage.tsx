@@ -27,20 +27,11 @@ import { AgingDonut } from '../components/AgingDonut';
 import { AgingBuckets } from '../components/AgingBuckets';
 import { TopDeudoresTable } from '../components/TopDeudoresTable';
 import type { MarcarVencidosResponse, VencimientoItem } from '../types';
+import { fmtNumero } from '@/lib/formato';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function fmtMXN(n: number): string {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
-
-function fmtFecha(iso: string | null): string {
-  // Fecha de documento: se delega en el helper para no volver a inventar
-  // un apaño por pantalla (había tres distintos conviviendo).
-  return formatFechaDoc(iso);
-}
 
 function diasRestantes(fechaVenc: string | null): number | null {
   if (!fechaVenc) return null;
@@ -120,9 +111,9 @@ function VencimientoRow({ item }: { item: VencimientoItem }) {
       </td>
       <td className="px-4 py-3 text-foreground text-sm">{item.cliente ?? '—'}</td>
       <td className="px-4 py-3 text-right tabular-nums text-foreground font-medium">
-        ${fmtMXN(item.saldo_pendiente)}
+        ${fmtNumero(item.saldo_pendiente)}
       </td>
-      <td className="px-4 py-3 text-muted-foreground text-xs">{fmtFecha(item.fecha_vencimiento)}</td>
+      <td className="px-4 py-3 text-muted-foreground text-xs">{formatFechaDoc(item.fecha_vencimiento)}</td>
       <td className="px-4 py-3">{diasBadge}</td>
     </DataTableRow>
   );
@@ -247,7 +238,7 @@ export function CuentasPorCobrarPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <KpiCard
             label="Total por cobrar"
-            value={`$${fmtMXN(resumen?.total_pendiente ?? 0)}`}
+            value={`$${fmtNumero(resumen?.total_pendiente ?? 0)}`}
             sub="MXN"
             Icon={Wallet}
             color="text-primary"
@@ -255,7 +246,7 @@ export function CuentasPorCobrarPage() {
           />
           <KpiCard
             label="Vencido"
-            value={`$${fmtMXN(resumen?.total_vencido ?? 0)}`}
+            value={`$${fmtNumero(resumen?.total_vencido ?? 0)}`}
             sub="MXN"
             Icon={AlertTriangle}
             color="text-danger"
@@ -263,7 +254,7 @@ export function CuentasPorCobrarPage() {
           />
           <KpiCard
             label="Por vencer (7d)"
-            value={`$${fmtMXN(resumen?.por_vencer_7d ?? 0)}`}
+            value={`$${fmtNumero(resumen?.por_vencer_7d ?? 0)}`}
             sub="MXN"
             Icon={Clock}
             color="text-warning"

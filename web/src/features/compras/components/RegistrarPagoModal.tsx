@@ -13,6 +13,7 @@ import { api } from '@/lib/api';
 import { toast } from '@/lib/toast';
 import { useOrdenCompraDetalle } from '../hooks/useOrdenCompraDetalle';
 import type { OrdenCompraListItem, PagoResponse } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 type Props = {
   orden: OrdenCompraListItem;
@@ -53,7 +54,7 @@ export function RegistrarPagoModal({ orden, onClose }: Props) {
       toast({
         kind: 'success',
         title: 'Pago registrado',
-        description: `Nuevo saldo proveedor: $${Number(data.nuevo_saldo).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`,
+        description: `Nuevo saldo proveedor: ${fmtMoneda(data.nuevo_saldo)}`,
       });
       onClose();
     },

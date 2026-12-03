@@ -7,6 +7,7 @@ import { api } from '@/lib/api';
 import { toast } from '@/lib/toast';
 import { useProveedores } from '../hooks/useProveedores';
 import type { Proveedor, ProveedorCreatePayload } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 type Props = {
   onClose: () => void;
@@ -81,7 +82,7 @@ export function ProveedoresModal({ onClose }: Props) {
                   <td className="py-1.5 px-2 text-muted-foreground">{p.contacto_nombre ?? '—'}</td>
                   <td className="py-1.5 px-2 text-muted-foreground">{p.telefono ?? '—'}</td>
                   <td className="py-1.5 pl-2 text-right font-mono text-foreground">
-                    ${Number(p.saldo_actual || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}
+                    {fmtMoneda(p.saldo_actual || 0)}
                   </td>
                 </tr>
               ))}

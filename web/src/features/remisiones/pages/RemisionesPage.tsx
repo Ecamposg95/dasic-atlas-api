@@ -59,12 +59,6 @@ const ESTADOS_FILTRO: { value: EstadoFiltro; label: string }[] = [
 // Helpers
 // ---------------------------------------------------------------------------
 
-function fmtFecha(iso: string | null): string {
-  // Fecha de documento: se delega en el helper para no volver a inventar
-  // un apaño por pantalla (había tres distintos conviviendo).
-  return formatFechaDoc(iso);
-}
-
 // ---------------------------------------------------------------------------
 // Modal: Registrar Recepción
 // ---------------------------------------------------------------------------
@@ -227,7 +221,7 @@ function DetalleModal({ remisionId, onClose, onEditar, onRecepcion, onCancelar }
             </div>
             <div>
               <span className="text-muted-foreground text-xs">Fecha remisión</span>
-              <div>{fmtFecha(data.fecha_remision)}</div>
+              <div>{formatFechaDoc(data.fecha_remision)}</div>
             </div>
             <div>
               <span className="text-muted-foreground text-xs">Transportista</span>
@@ -241,7 +235,7 @@ function DetalleModal({ remisionId, onClose, onEditar, onRecepcion, onCancelar }
                 </div>
                 <div>
                   <span className="text-muted-foreground text-xs">Fecha recepción</span>
-                  <div>{fmtFecha(data.recibido_at)}</div>
+                  <div>{formatFechaDoc(data.recibido_at)}</div>
                 </div>
               </>
             )}
@@ -387,7 +381,7 @@ function RemisionRow({ item, onVerDetalle, onRecepcion, onEditar }: RowProps) {
       <td className="px-4 py-3 text-foreground text-sm">
         {item.cliente_nombre ?? <span className="text-muted-foreground/70 italic">—</span>}
       </td>
-      <td className="px-4 py-3 text-muted-foreground text-xs">{fmtFecha(item.fecha_remision)}</td>
+      <td className="px-4 py-3 text-muted-foreground text-xs">{formatFechaDoc(item.fecha_remision)}</td>
       <td className="px-4 py-3">
         <StatusBadge tone={remisionEstadoTone(item.estado)} label={remisionEstadoLabel(item.estado)} />
       </td>

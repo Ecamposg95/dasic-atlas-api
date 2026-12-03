@@ -3,18 +3,8 @@ import { ClipboardList, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/drawer';
 import { useBorradores } from '../hooks/useBorradores';
-
-function fmtMoney(n: number, m: string) {
-  return `${m} $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
-function fmtDate(s: string | null) {
-  if (!s) return '—';
-  try {
-    return new Date(s).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' });
-  } catch {
-    return s;
-  }
-}
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaInstante } from '@/lib/fechas';
 
 export function DrawerBorradores() {
   const [open, setOpen] = useState(false);
@@ -94,7 +84,7 @@ export function DrawerBorradores() {
               <div className="flex items-center justify-between mb-1">
                 <span className="font-mono text-xs font-bold text-primary">{b.folio}</span>
                 <span className="text-[10px] text-muted-foreground">
-                  {fmtDate(b.actualizado_en)}
+                  {formatFechaInstante(b.actualizado_en, { day: '2-digit', month: 'short' })}
                 </span>
               </div>
               <div className="text-sm text-foreground truncate">
@@ -102,7 +92,7 @@ export function DrawerBorradores() {
               </div>
               <div className="flex items-center justify-between mt-1">
                 <span className="font-mono text-xs font-bold text-primary">
-                  {fmtMoney(b.total, b.moneda)}
+                  {fmtMoneda(b.total, b.moneda)}
                 </span>
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] text-muted-foreground">

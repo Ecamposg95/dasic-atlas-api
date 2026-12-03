@@ -41,19 +41,9 @@ import type {
   RecotizarResult,
   ConvertirResult,
 } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 // ─── helpers ──────────────────────────────────────────────────────────────────
-
-function formatTotal(item: HistorialItem): string {
-  const num = typeof item.total === 'string' ? parseFloat(item.total) : item.total;
-  return `${item.moneda} $${num.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
-
-function formatDate(iso: string): string {
-  // Fecha de documento: se delega en el helper para no volver a inventar
-  // un apaño por pantalla (había tres distintos conviviendo).
-  return formatFechaDoc(iso);
-}
 
 function estatusBadge(estatus: string): { label: string; tone: StatusTone } {
   switch (estatus.toUpperCase()) {
@@ -478,7 +468,7 @@ export function SeguimientoPage() {
 
                       {/* Fecha */}
                       <td className="px-4 py-3 text-xs text-muted-foreground whitespace-nowrap">
-                        {formatDate(item.fecha)}
+                        {formatFechaDoc(item.fecha)}
                       </td>
 
                       {/* Vencimiento */}
@@ -501,7 +491,7 @@ export function SeguimientoPage() {
 
                       {/* Total */}
                       <td className="px-4 py-3 text-right text-sm font-mono text-foreground whitespace-nowrap">
-                        {formatTotal(item)}
+                        {fmtMoneda(item.total, item.moneda)}
                       </td>
 
                       {/* Estatus */}

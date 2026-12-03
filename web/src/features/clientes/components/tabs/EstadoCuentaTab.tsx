@@ -11,10 +11,7 @@ import {
   useRegistrarPago,
   useOrdenesEmpresa,
 } from '../../hooks/useEmpresaDetalle';
-
-function fmtMoney(n: number | string, m: string = 'MXN') {
-  return `${m} $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 export function EstadoCuentaTab({
   clienteId,
@@ -37,7 +34,7 @@ export function EstadoCuentaTab({
       { monto: m, descripcion: 'Abono a cuenta' },
       {
         onSuccess: (r) => {
-          toast({ kind: 'success', title: 'Pago registrado', description: `Nuevo saldo: ${fmtMoney(r.nuevo_saldo, monedaCredito)}` });
+          toast({ kind: 'success', title: 'Pago registrado', description: `Nuevo saldo: ${fmtMoneda(r.nuevo_saldo, monedaCredito)}` });
           setMontoPago('');
         },
         onError: (e) => toast({ kind: 'error', title: 'No se pudo registrar', description: e.detail }),
@@ -82,7 +79,7 @@ export function EstadoCuentaTab({
                       <Badge variant="slate">{o.estatus}</Badge>
                     </td>
                     <td className="p-2 text-right whitespace-nowrap">
-                      {`${o.moneda || 'MXN'} $${Number(o.total || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`}
+                      {fmtMoneda(o.total || 0, o.moneda || 'MXN')}
                     </td>
                   </tr>
                 ))}
@@ -119,7 +116,7 @@ export function EstadoCuentaTab({
                 <tr key={c.id} className="border-t border-border">
                   <td className="p-2 font-mono">{c.folio ?? '—'}</td>
                   <td className="p-2">{c.fecha_vencimiento ? c.fecha_vencimiento.slice(0, 10) : '—'}</td>
-                  <td className="p-2 text-right">{fmtMoney(c.saldo_pendiente, monedaCredito)}</td>
+                  <td className="p-2 text-right">{fmtMoneda(c.saldo_pendiente, monedaCredito)}</td>
                   <td className="p-2 text-center">{c.estatus_pago}{c.dias_atraso > 0 ? ` (${c.dias_atraso}d)` : ''}</td>
                 </tr>
               ))}
@@ -170,7 +167,7 @@ export function EstadoCuentaTab({
                       </Badge>
                     </td>
                     <td className="p-2 text-right whitespace-nowrap">
-                      {fmtMoney(t.monto, monedaCredito)}
+                      {fmtMoneda(t.monto, monedaCredito)}
                     </td>
                   </tr>
                 ))}

@@ -24,6 +24,8 @@ import { useCrearActividad, useDealDetalle, usePatchDealDetalle } from '../hooks
 import { ACCENT_BADGE_CLASS } from '../stageColors';
 import { DealFormModal } from '../components/DealFormModal';
 import type { Actividad, ActividadTipo, Deal } from '../types';
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaInstante } from '@/lib/fechas';
 
 const ACTIVIDAD_ICONS: Record<ActividadTipo, LucideIcon> = {
   nota: StickyNote,
@@ -41,18 +43,6 @@ const TIPOS_ACTIVIDAD: Array<{ value: Exclude<ActividadTipo, 'sistema'>; label: 
   { value: 'reunion', label: 'Reunión' },
   { value: 'visita', label: 'Visita' },
 ];
-
-function formatMonto(monto: number | string | null, moneda: string): string {
-  if (monto == null || monto === '') return '—';
-  const n = Number(monto);
-  if (Number.isNaN(n)) return '—';
-  return `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${moneda || 'MXN'}`;
-}
-
-function formatFecha(fecha: string | null): string {
-  if (!fecha) return '—';
-  return new Date(fecha).toLocaleDateString('es-MX');
-}
 
 export function DealDetallePage() {
   const { id } = useParams<{ id: string }>();
@@ -266,7 +256,7 @@ export function DealDetallePage() {
                 <div>
                   <dt className="text-xs text-muted-foreground mb-0.5">Monto</dt>
                   <dd className="text-foreground font-semibold tabular-nums">
-                    {formatMonto(detalle.monto, detalle.moneda)}
+                    {fmtMoneda(detalle.monto, detalle.moneda)}
                   </dd>
                 </div>
                 <div>
@@ -275,7 +265,7 @@ export function DealDetallePage() {
                 </div>
                 <div>
                   <dt className="text-xs text-muted-foreground mb-0.5">Creado</dt>
-                  <dd className="text-foreground">{formatFecha(detalle.creado_en)}</dd>
+                  <dd className="text-foreground">{formatFechaInstante(detalle.creado_en)}</dd>
                 </div>
               </dl>
 
@@ -343,7 +333,7 @@ export function DealDetallePage() {
                       {detalle.orden_estatus && <StatusBadge status={detalle.orden_estatus} />}
                     </div>
                     <p className="mt-1 text-sm text-muted-foreground tabular-nums">
-                      {formatMonto(detalle.orden_total, detalle.moneda)}
+                      {fmtMoneda(detalle.orden_total, detalle.moneda)}
                     </p>
                   </div>
                   <Link
@@ -438,7 +428,7 @@ export function DealDetallePage() {
                     icon={ACTIVIDAD_ICONS[a.tipo] ?? StickyNote}
                     tone={a.tipo === 'sistema' ? 'accent' : 'default'}
                     title={a.descripcion}
-                    meta={[formatFecha(a.creado_en), a.usuario_nombre].filter(Boolean).join(' · ')}
+                    meta={[formatFechaInstante(a.creado_en), a.usuario_nombre].filter(Boolean).join(' · ')}
                   />
                 ))}
               </Timeline>

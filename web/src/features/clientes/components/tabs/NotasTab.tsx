@@ -3,6 +3,7 @@ import { useNotasEmpresa, useCrearNota, useBorrarNota } from '../../hooks/useEmp
 import { Button } from '@/components/ui/button';
 import { toast } from '@/lib/toast';
 import { confirm } from '@/lib/confirm';
+import { formatFechaHora } from '@/lib/fechas';
 
 export function NotasTab({ clienteId }: { clienteId: number }) {
   const { data, isLoading } = useNotasEmpresa(clienteId);
@@ -41,7 +42,7 @@ export function NotasTab({ clienteId }: { clienteId: number }) {
               <div className="text-sm text-foreground whitespace-pre-wrap">{n.texto}</div>
               <div className="flex items-center justify-between mt-1">
                 <span className="text-xs text-muted-foreground">
-                  {n.autor_nombre ?? 'Alguien'} · {n.creado_en ? new Date(n.creado_en).toLocaleString('es-MX') : ''}
+                  {n.autor_nombre ?? 'Alguien'} · {n.creado_en ? formatFechaHora(n.creado_en) : ''}
                 </span>
                 <button
                   type="button"

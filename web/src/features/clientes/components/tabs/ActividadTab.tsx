@@ -1,4 +1,6 @@
 import { useEmpresaActividad } from '../../hooks/useEmpresa360';
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaInstante } from '@/lib/fechas';
 
 const dot: Record<string, string> = {
   venta: 'bg-success-solid', cotizacion: 'bg-info-solid', remision: 'bg-apoyo-solid',
@@ -17,8 +19,8 @@ export function ActividadTab({ clienteId }: { clienteId: number }) {
           <div className="flex-1">
             <div className="text-sm text-foreground">{e.descripcion}</div>
             <div className="text-xs text-muted-foreground">
-              {e.fecha ? new Date(e.fecha).toLocaleDateString('es-MX') : '—'}
-              {e.monto != null && ` · $${e.monto.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`}
+              {formatFechaInstante(e.fecha)}
+              {e.monto != null && ` · ${fmtMoneda(e.monto)}`}
             </div>
           </div>
         </li>

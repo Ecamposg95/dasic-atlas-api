@@ -6,15 +6,7 @@ import { resolveDirectionalTcs } from '../lib/calc';
 import { useFX, useFXRefresh } from '../hooks/useFX';
 import { toast } from '@/lib/toast';
 import type { ApiError } from '@/lib/api';
-
-function fmt4(n: number) {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-}
-
-function fmtDelta(n: number) {
-  const abs = Math.abs(n);
-  return abs.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
+import { fmtNumero } from '@/lib/formato';
 
 export function TCMiniTable() {
   const tc = useCotizador((s) => s.tc);
@@ -122,7 +114,7 @@ export function TCMiniTable() {
         <div className={`rounded border px-1.5 py-1 ${idleColClass}`}>
           <div className="text-[9px] uppercase tracking-wider text-muted-foreground">DOF · Banxico</div>
           <div className="font-mono text-[11px] tabular-nums">
-            {tcInvalido ? '—' : `$${fmt4(tc)}`}
+            {tcInvalido ? '—' : `$${fmtNumero(tc, 4)}`}
           </div>
         </div>
         {/* TC VENTA = DOF + tolerancia — usado en ambas direcciones */}
@@ -133,12 +125,12 @@ export function TCMiniTable() {
           <div className="text-[9px] uppercase tracking-wider text-muted-foreground">TC venta · × MXN ÷ USD</div>
           <div className="flex items-center gap-1">
             <span className="font-mono text-[11px] tabular-nums">
-              {tcInvalido ? '—' : `$${fmt4(tcs.tc_usd_a_mn)}`}
+              {tcInvalido ? '—' : `$${fmtNumero(tcs.tc_usd_a_mn, 4)}`}
             </span>
             {!tcInvalido && (
               <span className={deltaBadge}>
                 <ArrowUp className="h-2 w-2" />
-                {fmtDelta(deltaVenta)}
+                {fmtNumero(Math.abs(deltaVenta))}
               </span>
             )}
           </div>

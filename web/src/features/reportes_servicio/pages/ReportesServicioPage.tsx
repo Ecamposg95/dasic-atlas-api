@@ -14,17 +14,12 @@ import { useTopServicios } from '../hooks/useTopServicios';
 import { useFantasmasPorProveedor } from '../hooks/useFantasmasPorProveedor';
 import { useVencimientosProximos } from '../hooks/useVencimientosProximos';
 import { useOrdenesPendientesEntrega } from '../hooks/useOrdenesPendientesEntrega';
+import { fmtNumero } from '@/lib/formato';
+import { QueryError } from '@/components/ui/query-error';
 
 // ────────────────────────────────────────────
 // Helpers
 // ────────────────────────────────────────────
-
-function fmt(n: number): string {
-  return n.toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
 
 function SkeletonRow({ cols }: { cols: number }) {
   return (
@@ -58,7 +53,15 @@ function Section({
 // ────────────────────────────────────────────
 
 function ConversionSection({ dias }: { dias: number }) {
-  const { data, isLoading } = useConversionCotizaciones(dias);
+  const { data, isLoading, error, refetch } = useConversionCotizaciones(dias);
+
+  if (error) {
+    return (
+      <Section title="Conversión de cotizaciones">
+        <QueryError error={error} onRetry={() => void refetch()} />
+      </Section>
+    );
+  }
 
   if (isLoading) {
     return (
@@ -124,13 +127,13 @@ function ConversionSection({ dias }: { dias: number }) {
         <span>
           Monto convertido:{' '}
           <span className="text-foreground font-semibold">
-            ${fmt(data.monto_convertido_mxn)} MXN
+            ${fmtNumero(data.monto_convertido_mxn)} MXN
           </span>
         </span>
         <span>
           Pipeline activo:{' '}
           <span className="text-foreground font-semibold">
-            ${fmt(data.monto_pipeline_activo_mxn)} MXN
+            ${fmtNumero(data.monto_pipeline_activo_mxn)} MXN
           </span>
         </span>
       </div>
@@ -143,7 +146,7 @@ function ConversionSection({ dias }: { dias: number }) {
 // ────────────────────────────────────────────
 
 function TopServiciosSection({ dias }: { dias: number }) {
-  const { data, isLoading } = useTopServicios(dias);
+  const { data, isLoading, error, refetch } = useTopServicios(dias);
   const items = data?.items ?? [];
   const maxMonto = Math.max(...items.map((i) => i.monto_mxn), 1);
 
@@ -152,7 +155,7 @@ function TopServiciosSection({ dias }: { dias: number }) {
       {data && (
         <p className="text-xs text-muted-foreground">
           Total: {data.total_lineas_servicio} líneas ·{' '}
-          ${fmt(data.monto_total_servicios_mxn)} MXN
+          ${fmtNumero(data.monto_total_servicios_mxn)} MXN
         </p>
       )}
       <DataTable maxBodyHeight="20rem">
@@ -163,11 +166,13 @@ function TopServiciosSection({ dias }: { dias: number }) {
             <th className="px-4 py-3 text-right">Líneas</th>
             <th className="px-4 py-3 text-right">Cantidad</th>
             <th className="px-4 py-3 text-right">Monto (MXN)</th>
-            <th className="px-4 py-3 w-32"></th>
+            <th className="hidden 2xl:table-cell px-4 py-3 w-32"></th>
           </tr>
         </DataTableHead>
         <DataTableBody>
-          {isLoading ? (
+          {error ? (
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={6} />
+          ) : isLoading ? (
             Array.from({ length: 5 }).map((_, i) => (
               <SkeletonRow key={i} cols={6} />
             ))
@@ -187,9 +192,9 @@ function TopServiciosSection({ dias }: { dias: number }) {
                   {row.cantidad_total}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
-                  ${fmt(row.monto_mxn)}
+                  ${fmtNumero(row.monto_mxn)}
                 </td>
-                <td className="px-4 py-3">
+                <td className="hidden 2xl:table-cell px-4 py-3">
                   <div className="h-2 bg-surface-2 rounded overflow-hidden">
                     <div
                       className="h-full bg-accent-glow rounded"
@@ -213,7 +218,7 @@ function TopServiciosSection({ dias }: { dias: number }) {
 // ────────────────────────────────────────────
 
 function FantasmasSection() {
-  const { data, isLoading } = useFantasmasPorProveedor();
+  const { data, isLoading, error, refetch } = useFantasmasPorProveedor();
   const grupos = data?.grupos ?? [];
 
   return (
@@ -224,7 +229,9 @@ function FantasmasSection() {
           : 'Fantasmas por proveedor'
       }
     >
-      {isLoading ? (
+      {error ? (
+        <QueryError error={error} onRetry={() => void refetch()} />
+      ) : isLoading ? (
         <DataTable>
           <DataTableHead>
             <tr>
@@ -278,7 +285,7 @@ function FantasmasSection() {
                       </td>
                       <td className="px-4 py-3 text-right tabular-nums text-foreground">
                         {item.moneda === 'USD' ? 'USD ' : '$'}
-                        {fmt(item.costo_referencia)}
+                        {fmtNumero(item.costo_referencia)}
                       </td>
                     </DataTableRow>
                   ))}
@@ -297,7 +304,7 @@ function FantasmasSection() {
 // ────────────────────────────────────────────
 
 function VencimientosSection({ dias }: { dias: number }) {
-  const { data, isLoading } = useVencimientosProximos(dias);
+  const { data, isLoading, error, refetch } = useVencimientosProximos(dias);
   const items = data?.items ?? [];
 
   function diasBadge(d: number) {
@@ -311,7 +318,7 @@ function VencimientosSection({ dias }: { dias: number }) {
       {data && (
         <p className="text-xs text-muted-foreground">
           {data.total_cotizaciones} cotizaciones · $
-          {fmt(data.monto_total_mxn)} MXN en riesgo
+          {fmtNumero(data.monto_total_mxn)} MXN en riesgo
         </p>
       )}
       <DataTable maxBodyHeight="20rem">
@@ -325,7 +332,9 @@ function VencimientosSection({ dias }: { dias: number }) {
           </tr>
         </DataTableHead>
         <DataTableBody>
-          {isLoading ? (
+          {error ? (
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={5} />
+          ) : isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <SkeletonRow key={i} cols={5} />
             ))
@@ -346,7 +355,7 @@ function VencimientosSection({ dias }: { dias: number }) {
                   {row.vendedor_nombre ?? '—'}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
-                  ${fmt(row.total_mxn)}
+                  ${fmtNumero(row.total_mxn)}
                 </td>
                 <td className="px-4 py-3 text-center">
                   {diasBadge(row.dias_restantes)}
@@ -365,14 +374,14 @@ function VencimientosSection({ dias }: { dias: number }) {
 // ────────────────────────────────────────────
 
 function OrdenesPendientesSection() {
-  const { data, isLoading } = useOrdenesPendientesEntrega();
+  const { data, isLoading, error, refetch } = useOrdenesPendientesEntrega();
   const items = data?.items ?? [];
 
   return (
     <Section title="Órdenes pendientes de entrega">
       {data && (
         <p className="text-xs text-muted-foreground">
-          {data.total} órdenes · ${fmt(data.monto_total_mxn)} MXN
+          {data.total} órdenes · ${fmtNumero(data.monto_total_mxn)} MXN
         </p>
       )}
       <DataTable maxBodyHeight="20rem">
@@ -386,7 +395,9 @@ function OrdenesPendientesSection() {
           </tr>
         </DataTableHead>
         <DataTableBody>
-          {isLoading ? (
+          {error ? (
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={5} />
+          ) : isLoading ? (
             Array.from({ length: 5 }).map((_, i) => (
               <SkeletonRow key={i} cols={5} />
             ))
@@ -407,7 +418,7 @@ function OrdenesPendientesSection() {
                   <Badge variant="cyan">{row.estatus}</Badge>
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
-                  ${fmt(row.total_mxn)}
+                  ${fmtNumero(row.total_mxn)}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
                   {row.dias_desde_venta != null ? `${row.dias_desde_venta}d` : '—'}

@@ -24,7 +24,9 @@ import { useDuplicados } from '../hooks/useDuplicados';
 import { ClienteFormModal } from '../components/ClienteFormModal';
 import { EmpresaDetalleDrawer } from '../components/EmpresaDetalleDrawer';
 import { BulkActionBar } from '../components/BulkActionBar';
-import type { Cliente, ClienteCreate, ClienteUpdate, MonedaCredito } from '../types';
+import type { Cliente, ClienteCreate, ClienteUpdate } from '../types';
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaDoc } from '@/lib/fechas';
 
 const PAGE_SIZE = 50;
 
@@ -36,22 +38,6 @@ function useDebounced<T>(value: T, delay = 300): T {
     return () => clearTimeout(t);
   }, [value, delay]);
   return debounced;
-}
-
-function fmtMoney(moneda: MonedaCredito, value: number | string) {
-  const n = Number(value) || 0;
-  const amount = `$${n.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-  // El prefijo MXN es ruido en el directorio; solo se muestra el código si NO es MXN.
-  return moneda && moneda !== 'MXN' ? `${moneda} ${amount}` : amount;
-}
-
-function fmtDate(val: string | null | undefined) {
-  if (!val) return '—';
-  try {
-    return new Date(val).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: 'numeric' });
-  } catch {
-    return val;
-  }
 }
 
 type SortDir = 'asc' | 'desc';
@@ -336,14 +322,14 @@ export function ClientesPage() {
                 <td className="p-2 text-center"><Badge variant="slate">{c.n_contactos ?? 0}</Badge></td>
                 <td className="px-3 py-2">{estatusBadge(c.estatus)}</td>
                 <td className="px-3 py-2 text-xs text-muted-foreground whitespace-nowrap">
-                  {fmtDate(c.ultima_compra)}
+                  {formatFechaDoc(c.ultima_compra)}
                 </td>
                 <td className="px-3 py-2 text-right whitespace-nowrap">
                   {saldo > 0 ? (
-                    <Badge variant="rose">{fmtMoney(c.moneda_credito, c.saldo_actual)}</Badge>
+                    <Badge variant="rose">{fmtMoneda(c.saldo_actual, c.moneda_credito === 'MXN' ? null : c.moneda_credito)}</Badge>
                   ) : (
                     <span className="text-xs text-muted-foreground">
-                      {fmtMoney(c.moneda_credito, c.saldo_actual)}
+                      {fmtMoneda(c.saldo_actual, c.moneda_credito === 'MXN' ? null : c.moneda_credito)}
                     </span>
                   )}
                 </td>

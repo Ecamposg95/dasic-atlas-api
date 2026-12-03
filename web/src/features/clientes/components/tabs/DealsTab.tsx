@@ -1,4 +1,5 @@
 import { useEmpresaDeals } from '../../hooks/useEmpresa360';
+import { fmtMoneda } from '@/lib/formato';
 
 export function DealsTab({ clienteId }: { clienteId: number }) {
   const { data, isLoading } = useEmpresaDeals(clienteId);
@@ -13,7 +14,7 @@ export function DealsTab({ clienteId }: { clienteId: number }) {
             <div className="text-xs text-muted-foreground">{d.stage ?? '—'} · {d.owner ?? ''}</div>
           </div>
           <div className="text-sm font-semibold text-foreground">
-            {d.monto != null ? `$${d.monto.toLocaleString('es-MX')} ${d.moneda ?? ''}` : '—'}
+            {fmtMoneda(d.monto, d.moneda)}
           </div>
         </li>
       ))}

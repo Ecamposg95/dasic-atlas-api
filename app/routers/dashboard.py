@@ -425,34 +425,53 @@ def alertas(
                 "cantidad_cotizada": int(r.cantidad_cotizada),
             })
 
+    # Clientes con saldo que llevan más de 60 días sin abonar.
+    #
+    # Quien NUNCA ha abonado no tiene "último pago" del cual contar. Antes se le
+    # asignaban 999 días fijos, así que una venta a crédito de ayer aparecía como
+    # urgente ("sin pago hace 999 días"). Ahora su antigüedad se mide desde el
+    # cargo abierto más antiguo: lo que importa es desde cuándo debe.
     saldos_vencidos: list[dict] = []
     clientes_con_saldo = (
         db.query(models.Cliente)
         .filter(models.Cliente.saldo_actual > 0)
         .all()
     )
-    for c in clientes_con_saldo:
-        ultimo_abono = (
-            db.query(models.TransaccionCliente)
-            .filter(
-                models.TransaccionCliente.cliente_id == c.id,
-                models.TransaccionCliente.tipo == models.TipoMovimiento.ABONO,
-            )
-            .order_by(models.TransaccionCliente.fecha.desc())
-            .first()
+    ids_con_saldo = [c.id for c in clientes_con_saldo]
+    ultimo_abono_por_cliente: dict = {}
+    cargo_abierto_por_cliente: dict = {}
+    primer_cargo_por_cliente: dict = {}
+    if ids_con_saldo:
+        TC = models.TransaccionCliente
+        ultimo_abono_por_cliente = dict(
+            db.query(TC.cliente_id, func.max(TC.fecha))
+            .filter(TC.cliente_id.in_(ids_con_saldo), TC.tipo == models.TipoMovimiento.ABONO)
+            .group_by(TC.cliente_id)
+            .all()
         )
-        ultima_fecha = _naive(ultimo_abono.fecha) if ultimo_abono else None
-        if ultima_fecha:
-            dias = (now - ultima_fecha).days
-        else:
-            dias = 999
-        if dias > 60:
+        cargos = db.query(TC.cliente_id, func.min(TC.fecha)).filter(
+            TC.cliente_id.in_(ids_con_saldo), TC.tipo == models.TipoMovimiento.CARGO
+        )
+        cargo_abierto_por_cliente = dict(
+            cargos.filter(TC.estatus_pago != "pagado").group_by(TC.cliente_id).all()
+        )
+        primer_cargo_por_cliente = dict(cargos.group_by(TC.cliente_id).all())
+
+    for c in clientes_con_saldo:
+        ultimo_abono = ultimo_abono_por_cliente.get(c.id)
+        sin_pagos = ultimo_abono is None
+        desde = ultimo_abono or cargo_abierto_por_cliente.get(c.id) or primer_cargo_por_cliente.get(c.id)
+        # Saldo sin ningún movimiento (dato heredado): no hay fecha de la cual
+        # contar. Se sigue avisando —es dinero por cobrar— pero sin inventar días.
+        dias = (now - _naive(desde)).days if desde else None
+        if dias is None or dias > 60:
             saldos_vencidos.append({
                 "id": c.id,
                 "empresa": c.nombre_empresa,
                 "contacto": c.contacto_nombre,
                 "saldo": float(c.saldo_actual),
                 "dias_sin_pago": dias,
+                "sin_pagos": sin_pagos,
             })
     saldos_vencidos.sort(key=lambda x: x["saldo"], reverse=True)
 

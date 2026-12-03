@@ -174,3 +174,84 @@ def test_el_vendedor_solo_ve_sus_cotizaciones_en_el_pipeline(db, client_as):
     vistos = {i["id"] for columna in p.values() for i in columna["items"]}
 
     assert vistos == {propia}
+
+
+# ── Saldos vencidos: quien nunca ha abonado no lleva "999 días" ─────────────
+
+def _cargo(db, cliente, monto, *, hace_dias, estatus="pendiente"):
+    from datetime import datetime, timezone
+
+    db.add(models.TransaccionCliente(
+        cliente_id=cliente.id,
+        tipo=models.TipoMovimiento.CARGO,
+        monto=monto,
+        fecha=datetime.now(timezone.utc) - timedelta(days=hace_dias),
+        estatus_pago=estatus,
+    ))
+    cliente.saldo_actual = (cliente.saldo_actual or 0) + monto
+    db.commit()
+
+
+def _abono(db, cliente, monto, *, hace_dias):
+    from datetime import datetime, timezone
+
+    db.add(models.TransaccionCliente(
+        cliente_id=cliente.id,
+        tipo=models.TipoMovimiento.ABONO,
+        monto=monto,
+        fecha=datetime.now(timezone.utc) - timedelta(days=hace_dias),
+    ))
+    cliente.saldo_actual = (cliente.saldo_actual or 0) - monto
+    db.commit()
+
+
+def _saldos_vencidos(c):
+    r = c.get("/api/dashboard/alertas")
+    assert r.status_code == 200, r.text
+    return {x["empresa"]: x for x in r.json()["saldos_vencidos"]}
+
+
+def test_venta_reciente_sin_abonos_no_es_saldo_vencido(db, client_as):
+    """Antes, sin abonos = 999 días fijos: una venta a crédito de ayer salía
+    como urgente en el dashboard."""
+    c = client_as("administrador")
+    _cargo(db, _cliente(db, "Compró ayer"), 1000, hace_dias=1)
+
+    assert "Compró ayer" not in _saldos_vencidos(c)
+
+
+def test_sin_abonos_cuenta_desde_el_cargo_abierto_mas_antiguo(db, client_as):
+    c = client_as("administrador")
+    cli = _cliente(db, "Debe hace mucho")
+    _cargo(db, cli, 500, hace_dias=200, estatus="pagado")  # ya saldado: no cuenta
+    _cargo(db, cli, 1000, hace_dias=100)
+    _cargo(db, cli, 300, hace_dias=5)
+
+    fila = _saldos_vencidos(c)["Debe hace mucho"]
+    assert fila["dias_sin_pago"] == 100
+    assert fila["sin_pagos"] is True
+
+
+def test_con_abonos_cuenta_desde_el_ultimo_abono(db, client_as):
+    c = client_as("administrador")
+    reciente = _cliente(db, "Abonó hace poco")
+    _cargo(db, reciente, 1000, hace_dias=120)
+    _abono(db, reciente, 100, hace_dias=10)
+    viejo = _cliente(db, "Abonó hace mucho")
+    _cargo(db, viejo, 1000, hace_dias=120)
+    _abono(db, viejo, 100, hace_dias=70)
+
+    filas = _saldos_vencidos(c)
+    assert "Abonó hace poco" not in filas
+    assert filas["Abonó hace mucho"]["dias_sin_pago"] == 70
+    assert filas["Abonó hace mucho"]["sin_pagos"] is False
+
+
+def test_saldo_sin_movimientos_se_avisa_sin_inventar_dias(db, client_as):
+    c = client_as("administrador")
+    cli = _cliente(db, "Saldo heredado")
+    cli.saldo_actual = 750
+    db.commit()
+
+    fila = _saldos_vencidos(c)["Saldo heredado"]
+    assert fila["dias_sin_pago"] is None
