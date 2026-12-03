@@ -7,15 +7,9 @@ import { toast } from '@/lib/toast';
 import { QueryError } from '@/components/ui/query-error';
 import { PlatformShell } from '../components/PlatformShell';
 import { useAcceso, useSetAcceso, type AccesoCambio, type AccesoEstado } from '../hooks/useAcceso';
+import { formatFechaHora } from '@/lib/fechas';
 
 const MENSAJE_MAX = 500;
-
-function fechaLegible(iso: string | null): string | null {
-  if (!iso) return null;
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return null;
-  return d.toLocaleString('es-MX', { dateStyle: 'medium', timeStyle: 'short' });
-}
 
 function Panel({ estado }: { estado: AccesoEstado }) {
   const set = useSetAcceso();
@@ -29,7 +23,7 @@ function Panel({ estado }: { estado: AccesoEstado }) {
 
   const guardado = estado.mensaje_personalizado ? estado.mensaje : '';
   const mensajeCambio = mensaje.trim() !== guardado;
-  const cuando = fechaLegible(estado.actualizado_en);
+  const cuando = estado.actualizado_en ? formatFechaHora(estado.actualizado_en) : null;
 
   function enviar(cambio: AccesoCambio, exito: string) {
     set.mutate(cambio, {

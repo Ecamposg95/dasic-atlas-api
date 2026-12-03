@@ -7,10 +7,7 @@ import {
 } from '@/components/ui/data-table';
 import { useUnidades } from '@/features/catalogos/hooks/useUnidades';
 import { useRemision } from '../store';
-
-function fmtQty(n: number) {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 0, maximumFractionDigits: 3 });
-}
+import { fmtCantidad } from '@/lib/formato';
 
 /** Tabla de selección de partidas — solo líneas de orden (`detalle_orden_id
  * != null`). Vive ANTES del carrito compartido (DocumentCartTable): trae
@@ -79,9 +76,9 @@ export function PartidasSeleccionTable() {
                   <div className="font-mono text-xs text-primary">{l.sku}</div>
                   <div className="text-sm">{l.descripcion}</div>
                 </td>
-                <td className="p-2 align-top text-right font-mono text-xs">{fmtQty(l.cotizado ?? 0)}</td>
-                <td className="p-2 align-top text-right font-mono text-xs">{fmtQty(l.entregado ?? 0)}</td>
-                <td className="p-2 align-top text-right font-mono text-xs">{fmtQty(l.pendiente ?? 0)}</td>
+                <td className="p-2 align-top text-right font-mono text-xs">{fmtCantidad(l.cotizado ?? 0)}</td>
+                <td className="p-2 align-top text-right font-mono text-xs">{fmtCantidad(l.entregado ?? 0)}</td>
+                <td className="p-2 align-top text-right font-mono text-xs">{fmtCantidad(l.pendiente ?? 0)}</td>
                 <td className="p-2 align-top text-center">
                   <Input
                     type="number"

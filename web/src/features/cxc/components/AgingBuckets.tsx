@@ -3,6 +3,7 @@
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { AgingBucket } from '../types';
+import { fmtNumero } from '@/lib/formato';
 
 const BUCKET_META: Record<
   string,
@@ -33,10 +34,6 @@ const BUCKET_META: Record<
     borderClass: 'border-l-danger',
   },
 };
-
-function fmtMXN(n: number): string {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
 
 interface Props {
   buckets: AgingBucket[];
@@ -87,7 +84,7 @@ export function AgingBuckets({ buckets, loading }: Props) {
                 {meta.label}
               </p>
               <p className={`text-lg leading-tight font-light tracking-tight tabular-nums break-words ${meta.textClass}`}>
-                ${fmtMXN(bucket.monto)}
+                ${fmtNumero(bucket.monto)}
               </p>
               <p className="text-xs text-muted-foreground mt-1">
                 {bucket.count} cargo{bucket.count !== 1 ? 's' : ''}

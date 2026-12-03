@@ -26,10 +26,7 @@ import { AgregarLineaFantasmaModal } from '../components/AgregarLineaFantasmaMod
 import { RemisionClientPicker } from '../components/RemisionClientPicker';
 import { PartidasSeleccionTable } from '../components/PartidasSeleccionTable';
 import type { EmitirErrorDetail, RemisionDetalleInput, RemisionEmitirError } from '../types';
-
-function fmtMoney(n: number, moneda: string) {
-  return `${moneda} $${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 function buildDetallesFromLineas(lineas: RemisionLinea[]): RemisionDetalleInput[] {
   return lineas
@@ -433,7 +430,7 @@ export function CrearRemisionPage() {
         }
         stats={
           s.mostrarPrecios
-            ? [{ label: 'Subtotal', value: fmtMoney(subtotal, s.moneda), emphasis: 'big' }]
+            ? [{ label: 'Subtotal', value: fmtMoneda(subtotal, s.moneda), emphasis: 'big' }]
             : [{ label: 'Líneas', value: String(incluidas.length), emphasis: 'big' }]
         }
         actions={

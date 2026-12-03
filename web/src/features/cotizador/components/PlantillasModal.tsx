@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { confirm } from '@/lib/confirm';
-import { X, Folder, Save, Trash2 } from 'lucide-react';
+import { Folder, Save, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Modal } from '@/components/ui/modal';
 import { Input } from '@/components/ui/input';
-import { useFocusTrap } from '@/lib/useFocusTrap';
 import { toast } from '@/lib/toast';
 import { api, type ApiError } from '@/lib/api';
 import { usePlantillas, useCrearPlantilla, useBorrarPlantilla } from '../hooks/usePlantillas';
@@ -27,21 +27,12 @@ export function PlantillasModal() {
   const { data: plantillas, isLoading } = usePlantillas();
   const crear = useCrearPlantilla();
   const borrar = useBorrarPlantilla();
-  const panelRef = useRef<HTMLDivElement>(null);
-  useFocusTrap(panelRef, open);
 
   useEffect(() => {
     function onOpen() { setOpen(true); setModo('cargar'); }
     window.addEventListener('cot:open-plantillas', onOpen);
     return () => window.removeEventListener('cot:open-plantillas', onOpen);
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
-    document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
-  }, [open]);
 
   async function onGuardar() {
     if (!nombre.trim()) {
@@ -138,84 +129,77 @@ export function PlantillasModal() {
 
   if (!open) return null;
   return (
-    <div data-overlay className="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="plantillas-title" className="bg-card border border-border rounded-xl shadow-2xl max-w-xl w-full p-5 max-h-[90vh] overflow-y-auto">
-        <div className="flex items-center justify-between mb-3">
-          <h3 id="plantillas-title" className="text-lg font-semibold flex items-center gap-2">
-            <Folder className="h-4 w-4 text-primary" /> Plantillas
-          </h3>
-          <button type="button" onClick={() => setOpen(false)} aria-label="Cerrar" className="text-muted-foreground hover:text-foreground">
-            <X className="h-4 w-4" />
-          </button>
-        </div>
+    <Modal
+      title={<span className="flex items-center gap-2"><Folder className="h-4 w-4 text-primary" /> Plantillas</span>}
+      onClose={() => setOpen(false)}
+      size="md"
+    >
 
-        <div className="flex gap-1 border-b border-border mb-3">
-          <button
-            type="button"
-            onClick={() => setModo('cargar')}
-            className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'cargar' ? 'text-primary border-accent-glow' : 'text-muted-foreground border-transparent'}`}
-          >
-            Cargar
-          </button>
-          <button
-            type="button"
-            onClick={() => setModo('guardar')}
-            className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'guardar' ? 'text-primary border-accent-glow' : 'text-muted-foreground border-transparent'}`}
-          >
-            Guardar carrito actual
-          </button>
-        </div>
-
-        {modo === 'cargar' && (
-          <div className="space-y-2 max-h-80 overflow-y-auto">
-            {isLoading && <div className="text-xs text-muted-foreground text-center p-4">Cargando…</div>}
-            {!isLoading && (plantillas?.length ?? 0) === 0 && (
-              <div className="text-xs text-muted-foreground text-center p-4">Aún no tienes plantillas</div>
-            )}
-            {(plantillas ?? []).map((p) => (
-              <div key={p.id} className="flex items-center gap-2 p-2 rounded hover:bg-surface-2/60 border border-border">
-                <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium truncate">{p.nombre}</div>
-                  <div className="text-[11px] text-muted-foreground">
-                    {p.n_lineas} línea(s) · {p.es_global ? 'Global' : 'Personal'}
-                    {p.descripcion ? ` · ${p.descripcion}` : ''}
-                  </div>
-                </div>
-                <Button size="sm" variant="ghost" onClick={() => onCargar(p)}>Cargar</Button>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  disabled={borrar.isPending}
-                  onClick={() => onBorrar(p)}
-                  aria-label={p.es_propia ? 'Borrar plantilla' : 'Solo el dueño o un admin puede borrar'} title={p.es_propia ? 'Borrar plantilla' : 'Solo el dueño o un admin puede borrar'}
-                >
-                  <Trash2 className="h-3 w-3 text-danger" />
-                </Button>
-              </div>
-            ))}
-          </div>
-        )}
-
-        {modo === 'guardar' && (
-          <div className="space-y-3">
-            <div>
-              <label className="block text-xs text-muted-foreground mb-1">Nombre</label>
-              <Input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej. Kit arranque industrial" />
-            </div>
-            <div className="text-xs text-muted-foreground">
-              Se guardará el carrito actual: <strong>{cart.length}</strong> línea(s).
-            </div>
-            <Button
-              onClick={onGuardar}
-              disabled={crear.isPending || !nombre.trim() || cart.length === 0}
-              className="w-full"
-            >
-              <Save className="h-3.5 w-3.5 mr-2" /> {crear.isPending ? 'Guardando…' : 'Guardar plantilla'}
-            </Button>
-          </div>
-        )}
+      <div className="flex gap-1 border-b border-border mb-3">
+        <button
+          type="button"
+          onClick={() => setModo('cargar')}
+          className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'cargar' ? 'text-primary border-accent-glow' : 'text-muted-foreground border-transparent'}`}
+        >
+          Cargar
+        </button>
+        <button
+          type="button"
+          onClick={() => setModo('guardar')}
+          className={`px-3 py-1.5 text-sm border-b-2 ${modo === 'guardar' ? 'text-primary border-accent-glow' : 'text-muted-foreground border-transparent'}`}
+        >
+          Guardar carrito actual
+        </button>
       </div>
-    </div>
+
+      {modo === 'cargar' && (
+        <div className="space-y-2 max-h-80 overflow-y-auto">
+          {isLoading && <div className="text-xs text-muted-foreground text-center p-4">Cargando…</div>}
+          {!isLoading && (plantillas?.length ?? 0) === 0 && (
+            <div className="text-xs text-muted-foreground text-center p-4">Aún no tienes plantillas</div>
+          )}
+          {(plantillas ?? []).map((p) => (
+            <div key={p.id} className="flex items-center gap-2 p-2 rounded hover:bg-surface-2/60 border border-border">
+              <div className="flex-1 min-w-0">
+                <div className="text-sm font-medium truncate">{p.nombre}</div>
+                <div className="text-[11px] text-muted-foreground">
+                  {p.n_lineas} línea(s) · {p.es_global ? 'Global' : 'Personal'}
+                  {p.descripcion ? ` · ${p.descripcion}` : ''}
+                </div>
+              </div>
+              <Button size="sm" variant="ghost" onClick={() => onCargar(p)}>Cargar</Button>
+              <Button
+                size="sm"
+                variant="ghost"
+                disabled={borrar.isPending}
+                onClick={() => onBorrar(p)}
+                aria-label={p.es_propia ? 'Borrar plantilla' : 'Solo el dueño o un admin puede borrar'} title={p.es_propia ? 'Borrar plantilla' : 'Solo el dueño o un admin puede borrar'}
+              >
+                <Trash2 className="h-3 w-3 text-danger" />
+              </Button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {modo === 'guardar' && (
+        <div className="space-y-3">
+          <div>
+            <label className="block text-xs text-muted-foreground mb-1">Nombre</label>
+            <Input value={nombre} onChange={(e) => setNombre(e.target.value)} placeholder="Ej. Kit arranque industrial" />
+          </div>
+          <div className="text-xs text-muted-foreground">
+            Se guardará el carrito actual: <strong>{cart.length}</strong> línea(s).
+          </div>
+          <Button
+            onClick={onGuardar}
+            disabled={crear.isPending || !nombre.trim() || cart.length === 0}
+            className="w-full"
+          >
+            <Save className="h-3.5 w-3.5 mr-2" /> {crear.isPending ? 'Guardando…' : 'Guardar plantilla'}
+          </Button>
+        </div>
+      )}
+    </Modal>
   );
 }

@@ -28,18 +28,9 @@ import {
   useEliminarRecordatorio,
 } from '../hooks/useRecordatorioMutations';
 import type { Recordatorio, RecordatorioVista, TipoAccion } from '../types';
+import { formatFechaHora } from '@/lib/fechas';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
-
-function formatDatetime(iso: string) {
-  return new Date(iso).toLocaleString('es-MX', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
 
 function DiasBadge({ dias }: { dias: number }) {
   if (dias < 0)
@@ -255,7 +246,7 @@ export function RecordatoriosPage() {
                         <td className="px-4 py-3 whitespace-nowrap">
                           <div className="flex flex-col gap-1">
                             <span className="text-xs text-muted-foreground">
-                              {formatDatetime(rec.fecha_proximo_contacto)}
+                              {formatFechaHora(rec.fecha_proximo_contacto)}
                             </span>
                             <DiasBadge dias={rec.dias} />
                           </div>

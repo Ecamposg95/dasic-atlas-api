@@ -17,23 +17,9 @@ import { TendenciaChart } from '../components/TendenciaChart';
 import { PipelineDonut } from '../components/PipelineDonut';
 import { ActivityHeatmap } from '../components/ActivityHeatmap';
 import { useResumenRecordatorios, useRecordatorios } from '@/features/recordatorios/hooks/useRecordatorios';
+import { fmtEntero, fmtMoneda, fmtPorcentaje } from '@/lib/formato';
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
-
-function fmtMoney(n: number, moneda = 'MXN') {
-  return `${moneda} $${Number(n || 0).toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
-function fmtInt(n: number) {
-  return Number(n || 0).toLocaleString('es-MX');
-}
-
-function fmtPct(n: number) {
-  return `${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`;
-}
 
 function useSafeQuery<T>(
   queryResult: { data: T | undefined; isLoading: boolean; error: unknown },
@@ -119,15 +105,17 @@ export function DashboardPage() {
     });
 
     (alertas.saldos_vencidos ?? []).forEach((c) => {
-      const severity: Severity = c.dias_sin_pago > 90 ? 'urgente' : 'warning';
+      const saldo = fmtMoneda(c.saldo, 'MXN');
+      const severity: Severity = (c.dias_sin_pago ?? 0) > 90 ? 'urgente' : 'warning';
       alertItems.push({
         key: `saldo-${c.id}`,
         severity,
-        // El backend manda 999 cuando el cliente nunca ha abonado: no son días reales.
         text:
-          c.dias_sin_pago >= 999
-            ? `${c.empresa}: saldo ${fmtMoney(c.saldo)} sin pagos registrados`
-            : `${c.empresa}: saldo ${fmtMoney(c.saldo)} sin pago hace ${c.dias_sin_pago} días`,
+          c.dias_sin_pago == null
+            ? `${c.empresa}: saldo ${saldo} sin movimientos registrados`
+            : c.sin_pagos
+              ? `${c.empresa}: saldo ${saldo}, debe desde hace ${c.dias_sin_pago} días y no ha abonado`
+              : `${c.empresa}: saldo ${saldo} sin pago hace ${c.dias_sin_pago} días`,
         link: `/spa/cuentas-por-cobrar`,
       });
     });
@@ -136,7 +124,7 @@ export function DashboardPage() {
       alertItems.push({
         key: `oc-${oc.id}`,
         severity: 'info',
-        text: `OC borrador ${oc.folio}${oc.proveedor ? ` (${oc.proveedor})` : ''} — ${fmtMoney(oc.total, oc.moneda)}`,
+        text: `OC borrador ${oc.folio}${oc.proveedor ? ` (${oc.proveedor})` : ''} — ${fmtMoneda(oc.total, oc.moneda)}`,
         link: `/spa/compras`,
       });
     });
@@ -176,8 +164,8 @@ export function DashboardPage() {
         <div className="grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-3">
           <KpiCard
             label="Ventas del mes"
-            value={fmtMoney(hero?.ventas.monto_mxn ?? 0)}
-            sub={hero ? `${fmtInt(hero.ventas.count)} órdenes` : undefined}
+            value={fmtMoneda(hero?.ventas.monto_mxn ?? 0, 'MXN')}
+            sub={hero ? `${fmtEntero(hero.ventas.count)} órdenes` : undefined}
             delta={hero?.ventas.delta_pct ?? null}
             spark={hero?.ventas.sparkline_30d?.map((p) => p.v)}
             tone="emerald"
@@ -186,15 +174,15 @@ export function DashboardPage() {
           />
           <KpiCard
             label="Pipeline abierto"
-            value={fmtMoney(hero?.pipeline.monto_mxn ?? 0)}
-            sub={hero ? `${fmtInt(hero.pipeline.count)} cotizaciones · ticket prom. ${fmtMoney(hero.pipeline.ticket_promedio_mxn)}` : undefined}
+            value={fmtMoneda(hero?.pipeline.monto_mxn ?? 0, 'MXN')}
+            sub={hero ? `${fmtEntero(hero.pipeline.count)} cotizaciones · ticket prom. ${fmtMoneda(hero.pipeline.ticket_promedio_mxn, 'MXN')}` : undefined}
             loading={heroQ.isLoading}
             to="/spa/seguimiento"
           />
           <KpiCard
             label="Conversión 30d"
-            value={fmtPct(hero?.conversion.tasa_pct ?? 0)}
-            sub={hero ? `Meta: ${fmtPct(hero.conversion.target_pct)}` : undefined}
+            value={fmtPorcentaje(hero?.conversion.tasa_pct ?? 0)}
+            sub={hero ? `Meta: ${fmtPorcentaje(hero.conversion.target_pct)}` : undefined}
             spark={hero?.conversion.sparkline_4w}
             tone="cyan"
             loading={heroQ.isLoading}
@@ -202,8 +190,8 @@ export function DashboardPage() {
           />
           <KpiCard
             label="Margen prom."
-            value={fmtPct(hero?.margen.pct ?? 0)}
-            sub={hero ? `${fmtInt(hero.margen.muestra_lineas)} líneas` : undefined}
+            value={fmtPorcentaje(hero?.margen.pct ?? 0)}
+            sub={hero ? `${fmtEntero(hero.margen.muestra_lineas)} líneas` : undefined}
             loading={heroQ.isLoading}
           />
         </div>
@@ -374,7 +362,7 @@ export function DashboardPage() {
                           {p.sku}{p.marca ? ` · ${p.marca}` : ''}
                         </p>
                         <p className="text-xs text-muted-foreground">
-                          {fmtInt(p.cantidad_total)} uds en {p.apariciones} cot.
+                          {fmtEntero(p.cantidad_total)} uds en {p.apariciones} cot.
                         </p>
                       </div>
                     </li>
@@ -405,10 +393,10 @@ export function DashboardPage() {
                       <div className="flex-1 min-w-0">
                         <p className="font-medium text-foreground truncate">{c.empresa}</p>
                         <p className="text-xs text-muted-foreground">
-                          {fmtMoney(c.monto_mxn)} · {fmtInt(c.orden_count)} orden(es)
+                          {fmtMoneda(c.monto_mxn, 'MXN')} · {fmtEntero(c.orden_count)} orden(es)
                         </p>
                         {c.saldo > 0 && (
-                          <p className="text-xs text-warning">Saldo: {fmtMoney(c.saldo)}</p>
+                          <p className="text-xs text-warning">Saldo: {fmtMoneda(c.saldo, 'MXN')}</p>
                         )}
                       </div>
                     </li>
@@ -440,7 +428,7 @@ export function DashboardPage() {
                         <div className="flex-1 min-w-0">
                           <p className="font-medium text-foreground">{v.nombre}</p>
                           <p className="text-xs text-muted-foreground">
-                            {fmtMoney(v.monto_mxn)} · {fmtInt(v.orden_count)} venta(s)
+                            {fmtMoneda(v.monto_mxn, 'MXN')} · {fmtEntero(v.orden_count)} venta(s)
                           </p>
                         </div>
                       </li>

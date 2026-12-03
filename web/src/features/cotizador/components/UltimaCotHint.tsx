@@ -1,18 +1,12 @@
 import { Clock4 } from 'lucide-react';
 import { useUltimaCot } from '../hooks/useUltimaCot';
+import { fmtMoneda } from '@/lib/formato';
 
 // Phase 5 (Task 5.3): hint inline bajo el ClientPicker que muestra la última
 // cotización del cliente seleccionado. No renderiza nada si:
 //  - no hay cliente
 //  - la query aún no resolvió
 //  - el backend devolvió `null` (cliente sin historial)
-
-function fmtMoney(n: number | null | undefined, m: string | null | undefined) {
-  if (n == null) return '—';
-  return `${m ?? 'MXN'} $${Number(n).toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-  })}`;
-}
 
 export function UltimaCotHint({ clienteId }: { clienteId: number | null }) {
   const { data } = useUltimaCot(clienteId);
@@ -27,7 +21,7 @@ export function UltimaCotHint({ clienteId }: { clienteId: number | null }) {
       >
         {data.folio}
       </a>
-      <span>· {fmtMoney(data.total, data.moneda)}</span>
+      <span>· {fmtMoneda(data.total, data.moneda ?? 'MXN')}</span>
       {data.dias_atras != null && (
         <span>
           · hace {data.dias_atras} día{data.dias_atras === 1 ? '' : 's'}

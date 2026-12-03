@@ -5,7 +5,7 @@ import { useTcHoy } from '../hooks/useTcHoy';
 import { useHistorialFx } from '../hooks/useHistorialFx';
 import { api } from '@/lib/api';
 import { toast } from '@/lib/toast';
-import { fechaLocalISO } from '@/lib/fechas';
+import { fechaLocalISO, formatFechaDoc } from '@/lib/fechas';
 import { useIsAdmin } from '@/lib/permissions';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,19 +23,12 @@ import {
   DataTableEmpty,
 } from '@/components/ui/data-table';
 import type { TipoCambio, FxOverridePayload } from '../types';
+import { fmtNumero } from '@/lib/formato';
+import { QueryError } from '@/components/ui/query-error';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function fmtFecha(iso: string): string {
-  return new Date(iso + 'T00:00:00Z').toLocaleDateString('es-MX', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-}
 
 function today(): string {
   // Fecha local, no UTC: el TC "de hoy" que se consulta y se guarda tiene que
@@ -163,8 +156,8 @@ export function FxPage() {
   const [showOverride, setShowOverride] = useState(false);
 
   const qc = useQueryClient();
-  const { data: tcHoy, isLoading: loadingHoy } = useTcHoy();
-  const { data: historico, isLoading: loadingHist } = useHistorialFx(30);
+  const { data: tcHoy, isLoading: loadingHoy, error: errorHoy, refetch: recargarHoy } = useTcHoy();
+  const { data: historico, isLoading: loadingHist, error: errorHist, refetch: recargarHist } = useHistorialFx(30);
 
   const refreshMutation = useMutation({
     mutationFn: () => api.post<TipoCambio>('/api/fx/refresh'),
@@ -206,14 +199,18 @@ export function FxPage() {
               <p className="text-xs text-muted-foreground uppercase tracking-wide mb-1">TC Hoy</p>
               {loadingHoy ? (
                 <Skeleton className="h-9 w-48" />
+              ) : errorHoy ? (
+                <div role="alert" className="flex flex-wrap items-center gap-3">
+                  <p className="text-sm text-danger">No se pudo consultar el tipo de cambio de hoy.</p>
+                  <Button type="button" variant="outline" size="sm" onClick={() => void recargarHoy()}>
+                    Reintentar
+                  </Button>
+                </div>
               ) : (
                 <>
                   <p className="text-3xl font-light tracking-tight tabular-nums text-primary">
                     {tcHoy
-                      ? Number(tcHoy.usd_mxn).toLocaleString('es-MX', {
-                          minimumFractionDigits: 4,
-                          maximumFractionDigits: 4,
-                        })
+                      ? fmtNumero(tcHoy.usd_mxn, 4)
                       : '—'}
                   </p>
                   <div className="flex items-center gap-2 mt-2 flex-wrap">
@@ -222,7 +219,7 @@ export function FxPage() {
                         <Badge variant={tcHoy.fuente === 'MANUAL' ? 'amber' : 'default'}>
                           {tcHoy.fuente}
                         </Badge>
-                        <span className="text-muted-foreground text-xs">{fmtFecha(tcHoy.fecha)}</span>
+                        <span className="text-muted-foreground text-xs">{formatFechaDoc(tcHoy.fecha)}</span>
                       </>
                     )}
                   </div>
@@ -265,7 +262,9 @@ export function FxPage() {
             </tr>
           </DataTableHead>
           <DataTableBody>
-            {loadingHist ? (
+            {errorHist ? (
+              <QueryError error={errorHist} onRetry={() => void recargarHist()} asRow colSpan={4} />
+            ) : loadingHist ? (
               <SkeletonRows rows={5} cols={4} />
             ) : items.length === 0 ? (
               <DataTableEmpty colSpan={4}>
@@ -274,12 +273,9 @@ export function FxPage() {
             ) : (
               items.map((row) => (
                 <DataTableRow key={row.fecha}>
-                  <td className="px-4 py-3 text-muted-foreground text-sm">{fmtFecha(row.fecha)}</td>
+                  <td className="px-4 py-3 text-muted-foreground text-sm">{formatFechaDoc(row.fecha)}</td>
                   <td className="px-4 py-3 text-right tabular-nums text-foreground font-medium">
-                    {Number(row.usd_mxn).toLocaleString('es-MX', {
-                      minimumFractionDigits: 4,
-                      maximumFractionDigits: 4,
-                    })}
+                    {fmtNumero(row.usd_mxn, 4)}
                   </td>
                   <td className="px-4 py-3">
                     <Badge variant={row.fuente === 'MANUAL' ? 'amber' : 'default'}>

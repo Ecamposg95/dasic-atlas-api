@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom';
 import { BarChart3 } from 'lucide-react';
 import { useIsAdminOrGerente } from '@/lib/permissions';
 import { Button } from '@/components/ui/button';
+import { QueryError } from '@/components/ui/query-error';
 import { PageHeader } from '@/components/ui/page-header';
 import {
   DataTable,
@@ -16,17 +17,11 @@ import { useTopProductos } from '../hooks/useTopProductos';
 import { useTopClientes } from '../hooks/useTopClientes';
 import { useRankingVendedores } from '../hooks/useRankingVendedores';
 import type { ApiError } from '@/lib/api';
+import { fmtNumero } from '@/lib/formato';
 
 // ────────────────────────────────────────────
 // Helpers
 // ────────────────────────────────────────────
-
-function fmt(n: number): string {
-  return n.toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-}
 
 function SkeletonRow({ cols }: { cols: number }) {
   return (
@@ -72,7 +67,7 @@ function VentasMesSection({
 }) {
   // Map the days range selector to months for the ventas-mes endpoint
   const meses = dias === 7 ? 1 : dias === 30 ? 3 : 6;
-  const { data, isLoading } = useVentasMes(meses);
+  const { data, isLoading, error, refetch } = useVentasMes(meses);
   const series = data?.series ?? [];
 
   return (
@@ -104,7 +99,9 @@ function VentasMesSection({
           </tr>
         </DataTableHead>
         <DataTableBody>
-          {isLoading ? (
+          {error ? (
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={5} />
+          ) : isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <SkeletonRow key={i} cols={5} />
             ))
@@ -120,13 +117,13 @@ function VentasMesSection({
                   {row.cotizaciones_count}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-foreground">
-                  ${fmt(row.cotizaciones_mxn)}
+                  ${fmtNumero(row.cotizaciones_mxn)}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-foreground">
                   {row.ventas_count}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-primary font-semibold">
-                  ${fmt(row.ventas_mxn)}
+                  ${fmtNumero(row.ventas_mxn)}
                 </td>
               </DataTableRow>
             ))
@@ -142,7 +139,7 @@ function VentasMesSection({
 // ────────────────────────────────────────────
 
 function TopProductosSection({ dias }: { dias: number }) {
-  const { data, isLoading } = useTopProductos(dias);
+  const { data, isLoading, error, refetch } = useTopProductos(dias);
   const items = data ?? [];
   const maxMonto = Math.max(...items.map((i) => i.monto_mxn), 1);
 
@@ -156,11 +153,13 @@ function TopProductosSection({ dias }: { dias: number }) {
             <th className="px-4 py-3 text-right">Cantidad</th>
             <th className="px-4 py-3 text-right">Órdenes</th>
             <th className="px-4 py-3 text-right">Monto (MXN)</th>
-            <th className="px-4 py-3 w-32"></th>
+            <th className="hidden 2xl:table-cell px-4 py-3 w-32"></th>
           </tr>
         </DataTableHead>
         <DataTableBody>
-          {isLoading ? (
+          {error ? (
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={6} />
+          ) : isLoading ? (
             Array.from({ length: 5 }).map((_, i) => (
               <SkeletonRow key={i} cols={6} />
             ))
@@ -173,10 +172,12 @@ function TopProductosSection({ dias }: { dias: number }) {
               <DataTableRow key={row.producto_id}>
                 <td className="px-4 py-3 text-muted-foreground text-xs">{idx + 1}</td>
                 <td className="px-4 py-3">
-                  <span className="font-mono text-xs text-primary">
+                  {/* En bloque: pegado al nombre formaba una sola palabra
+                      irrompible y ensanchaba la tabla más que su card. */}
+                  <span className="block font-mono text-xs text-primary break-all">
                     {row.sku}
                   </span>
-                  <span className="ml-2 text-foreground">{row.nombre}</span>
+                  <span className="text-foreground">{row.nombre}</span>
                   {row.marca && (
                     <span className="ml-1 text-muted-foreground text-xs">
                       · {row.marca}
@@ -190,9 +191,9 @@ function TopProductosSection({ dias }: { dias: number }) {
                   {row.apariciones}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
-                  ${fmt(row.monto_mxn)}
+                  ${fmtNumero(row.monto_mxn)}
                 </td>
-                <td className="px-4 py-3">
+                <td className="hidden 2xl:table-cell px-4 py-3">
                   <div className="h-2 bg-surface-2 rounded overflow-hidden">
                     <div
                       className="h-full bg-accent-glow rounded"
@@ -216,7 +217,7 @@ function TopProductosSection({ dias }: { dias: number }) {
 // ────────────────────────────────────────────
 
 function TopClientesSection({ dias }: { dias: number }) {
-  const { data, isLoading } = useTopClientes(dias);
+  const { data, isLoading, error, refetch } = useTopClientes(dias);
   const items = data ?? [];
   const maxMonto = Math.max(...items.map((i) => i.monto_mxn), 1);
 
@@ -230,11 +231,13 @@ function TopClientesSection({ dias }: { dias: number }) {
             <th className="px-4 py-3 text-right">Órdenes</th>
             <th className="px-4 py-3 text-right">Monto (MXN)</th>
             <th className="px-4 py-3 text-right">Saldo actual</th>
-            <th className="px-4 py-3 w-32"></th>
+            <th className="hidden 2xl:table-cell px-4 py-3 w-32"></th>
           </tr>
         </DataTableHead>
         <DataTableBody>
-          {isLoading ? (
+          {error ? (
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={6} />
+          ) : isLoading ? (
             Array.from({ length: 5 }).map((_, i) => (
               <SkeletonRow key={i} cols={6} />
             ))
@@ -251,12 +254,12 @@ function TopClientesSection({ dias }: { dias: number }) {
                   {row.orden_count}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
-                  ${fmt(row.monto_mxn)}
+                  ${fmtNumero(row.monto_mxn)}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums text-muted-foreground">
-                  ${fmt(row.saldo_actual)}
+                  ${fmtNumero(row.saldo_actual)}
                 </td>
-                <td className="px-4 py-3">
+                <td className="hidden 2xl:table-cell px-4 py-3">
                   <div className="h-2 bg-surface-2 rounded overflow-hidden">
                     <div
                       className="h-full bg-success-solid rounded"
@@ -280,7 +283,7 @@ function TopClientesSection({ dias }: { dias: number }) {
 // ────────────────────────────────────────────
 
 function RankingVendedoresSection({ dias }: { dias: number }) {
-  const { data, isLoading, error } = useRankingVendedores(dias);
+  const { data, isLoading, error, refetch } = useRankingVendedores(dias);
   const apiError = error as ApiError | null;
 
   if (apiError?.status === 403) {
@@ -309,11 +312,13 @@ function RankingVendedoresSection({ dias }: { dias: number }) {
             <th className="px-4 py-3 text-left">Vendedor</th>
             <th className="px-4 py-3 text-right">Órdenes</th>
             <th className="px-4 py-3 text-right">Monto (MXN)</th>
-            <th className="px-4 py-3 w-32"></th>
+            <th className="hidden 2xl:table-cell px-4 py-3 w-32"></th>
           </tr>
         </DataTableHead>
         <DataTableBody>
-          {isLoading ? (
+          {error ? (
+            <QueryError error={error} onRetry={() => void refetch()} asRow colSpan={5} />
+          ) : isLoading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <SkeletonRow key={i} cols={5} />
             ))
@@ -333,9 +338,9 @@ function RankingVendedoresSection({ dias }: { dias: number }) {
                   {row.orden_count}
                 </td>
                 <td className="px-4 py-3 text-right tabular-nums font-semibold text-foreground">
-                  ${fmt(row.monto_mxn)}
+                  ${fmtNumero(row.monto_mxn)}
                 </td>
-                <td className="px-4 py-3">
+                <td className="hidden 2xl:table-cell px-4 py-3">
                   <div className="h-2 bg-surface-2 rounded overflow-hidden">
                     <div
                       className="h-full bg-apoyo-solid rounded"

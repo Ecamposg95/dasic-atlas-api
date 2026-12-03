@@ -21,6 +21,7 @@ import { RegistrarPagoModal } from '../components/RegistrarPagoModal';
 import { ProveedoresModal } from '../components/ProveedoresModal';
 import { OrdenCompraFormModal } from '../components/OrdenCompraFormModal';
 import type { EstatusOC, OrdenCompraListItem } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 const ESTATUS_OPTS: { value: EstatusOC | ''; label: string }[] = [
   { value: '', label: 'Todos los estatus' },
@@ -35,19 +36,6 @@ const ESTATUS_OPTS: { value: EstatusOC | ''; label: string }[] = [
 
 function badgeEstatus(e: EstatusOC) {
   return <StatusBadge status={e} />;
-}
-
-function fmtMoney(n: number, m: string) {
-  return `${m === 'USD' ? 'US$' : '$'}${Number(n || 0).toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
-function fmtDate(iso: string) {
-  // Fecha de documento: se delega en el helper para no volver a inventar
-  // un apaño por pantalla (había tres distintos conviviendo).
-  return formatFechaDoc(iso);
 }
 
 /** OC se puede recibir si no está ya recibida, pagada o cancelada */
@@ -197,9 +185,9 @@ export function ComprasPage() {
                 {o.folio ?? `#${o.id}`}
               </td>
               <td className="px-3 py-2 text-sm">{o.proveedor}</td>
-              <td className="px-3 py-2 text-xs text-muted-foreground">{fmtDate(o.fecha)}</td>
+              <td className="px-3 py-2 text-xs text-muted-foreground">{formatFechaDoc(o.fecha)}</td>
               <td className="px-3 py-2 text-right font-mono text-sm">
-                {fmtMoney(o.total, o.moneda)}{' '}
+                {fmtMoneda(o.total, o.moneda)}{' '}
                 <span className="text-xs text-muted-foreground">{o.moneda}</span>
               </td>
               <td className="px-3 py-2 text-center">{badgeEstatus(o.estatus)}</td>

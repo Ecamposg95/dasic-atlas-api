@@ -10,10 +10,7 @@ import { useIsAdmin } from '@/lib/permissions';
 import { QueryError } from '@/components/ui/query-error';
 import { useDuplicados, useMergeEmpresas } from '../hooks/useDuplicados';
 import type { GrupoDuplicado } from '../types';
-
-function fmt(n: number) {
-  return `$${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 function GrupoCard({ grupo, preselectedIds }: { grupo: GrupoDuplicado; preselectedIds: number[] }) {
   // If any preselected id is in this group, start with the first match as survivor
@@ -72,8 +69,8 @@ function GrupoCard({ grupo, preselectedIds }: { grupo: GrupoDuplicado; preselect
                 </td>
                 <td className="p-2">{m.nombre_empresa}</td>
                 <td className="p-2 text-muted-foreground">{m.contacto_nombre || '—'}</td>
-                <td className="p-2 text-right font-mono">{fmt(m.saldo_actual)}</td>
-                <td className="p-2 text-right font-mono">{fmt(m.limite_credito)}</td>
+                <td className="p-2 text-right font-mono">{fmtMoneda(m.saldo_actual)}</td>
+                <td className="p-2 text-right font-mono">{fmtMoneda(m.limite_credito)}</td>
                 <td className="p-2 text-center">{m.n_ordenes}</td>
                 <td className="p-2 text-center">{m.n_transacciones}</td>
                 <td className="p-2 text-center">{m.n_remisiones}</td>

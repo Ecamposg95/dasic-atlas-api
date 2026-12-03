@@ -7,6 +7,7 @@ import { PlatformShell } from '../components/PlatformShell';
 import { useUsuarios } from '@/features/usuarios/hooks/useUsuarios';
 import { useAudit, type AuditFuente, type AuditFiltros } from '../hooks/useAudit';
 import { useConfigPlataforma } from '../hooks/useConfigPlataforma';
+import { formatFechaHora } from '@/lib/fechas';
 
 const PAGE_SIZE = 50;
 
@@ -16,12 +17,6 @@ const FUENTE_BADGE: Record<string, 'emerald' | 'slate' | 'sky' | 'amber'> = {
   sistema: 'sky',
   stock: 'amber',
 };
-
-function fmtFecha(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
-}
 
 export function AuditPage() {
   const [fuente, setFuente] = useState<AuditFuente | ''>('');
@@ -162,7 +157,7 @@ export function AuditPage() {
                     className="border-t border-accent-glow/10 align-top"
                   >
                     <td className="px-3 py-2 whitespace-nowrap font-mono text-[11px] text-muted-foreground">
-                      {fmtFecha(e.fecha)}
+                      {formatFechaHora(e.fecha)}
                     </td>
                     <td className="px-3 py-2 whitespace-nowrap font-mono text-[11px] text-muted-foreground">
                       {e.usuario ?? '—'}

@@ -15,10 +15,7 @@ import {
   computeTotalsPorMoneda,
   resolveDirectionalTcs,
 } from '../lib/calc';
-
-function fmtMoney(n: number, moneda: string) {
-  return `${moneda} $${n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-}
+import { fmtMoneda, fmtNumero } from '@/lib/formato';
 
 export function TotalsBar() {
   const navigate = useNavigate();
@@ -242,22 +239,22 @@ export function TotalsBar() {
   const margenStat: DocStat = {
     statKey: 'margen',
     label: <><TrendingUp className="h-3 w-3 text-success" /> Margen</>,
-    value: `${fmtMoney(margen, moneda)} (${margenPct.toFixed(1)}%)`,
+    value: `${fmtMoneda(margen, moneda)} (${margenPct.toFixed(1)}%)`,
     valueClass: `font-mono text-sm font-semibold ${margen < 0 ? 'text-danger' : margenPct < 15 ? 'text-warning' : 'text-success'}`,
   };
   const totalStat: DocStat = {
     statKey: 'total',
     label: <><Coins className="h-3 w-3 text-primary" /> Total</>,
-    value: <span aria-live="polite">{fmtMoney(total, moneda)}</span>,
+    value: <span aria-live="polite">{fmtMoneda(total, moneda)}</span>,
     emphasis: 'accent',
   };
   // Compacto: Total + Margen. Expandido: desglose completo.
   const stats: DocStat[] = resumenOpen
     ? [
-        { statKey: 'subtotal', label: <><Sigma className="h-3 w-3" /> Subtotal</>, value: fmtMoney(subtotal, moneda), emphasis: 'big' },
-        { statKey: 'costo', label: <><Wallet className="h-3 w-3" /> Costo</>, value: fmtMoney(costo, moneda) },
+        { statKey: 'subtotal', label: <><Sigma className="h-3 w-3" /> Subtotal</>, value: fmtMoneda(subtotal, moneda), emphasis: 'big' },
+        { statKey: 'costo', label: <><Wallet className="h-3 w-3" /> Costo</>, value: fmtMoneda(costo, moneda) },
         margenStat,
-        { statKey: 'iva', label: <><Percent className="h-3 w-3" /> IVA ({config.iva_pct_label})</>, value: fmtMoney(iva, moneda) },
+        { statKey: 'iva', label: <><Percent className="h-3 w-3" /> IVA ({config.iva_pct_label})</>, value: fmtMoneda(iva, moneda) },
         totalStat,
       ]
     : [totalStat, margenStat];
@@ -304,13 +301,13 @@ export function TotalsBar() {
               {breakdown.usd_count > 0 && (
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border bg-accent-glow/10 text-primary border-accent-glow/40">
                   USD {breakdown.usd_count} línea{breakdown.usd_count === 1 ? '' : 's'} · $
-                  {breakdown.usd.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {fmtNumero(breakdown.usd)}
                 </span>
               )}
               {breakdown.mxn_count > 0 && (
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded border bg-success/10 text-success border-success/30">
                   MXN {breakdown.mxn_count} línea{breakdown.mxn_count === 1 ? '' : 's'} · $
-                  {breakdown.mxn.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  {fmtNumero(breakdown.mxn)}
                 </span>
               )}
             </div>

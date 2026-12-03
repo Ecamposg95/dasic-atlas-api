@@ -13,12 +13,7 @@ import { TrendingUp } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CHART, chartTooltipItemStyle, chartTooltipStyle } from '@/lib/chart-theme';
 import type { TendenciaPunto } from '../types';
-
-function fmtCompact(n: number) {
-  if (Math.abs(n) >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
-  if (Math.abs(n) >= 1_000) return `$${(n / 1_000).toFixed(0)}k`;
-  return `$${n}`;
-}
+import { fmtMoneda, fmtMonedaCompacta } from '@/lib/formato';
 
 export function TendenciaChart({ series, loading }: { series: TendenciaPunto[]; loading: boolean }) {
   return (
@@ -53,7 +48,7 @@ export function TendenciaChart({ series, loading }: { series: TendenciaPunto[]; 
                   tickLine={false}
                 />
                 <YAxis
-                  tickFormatter={fmtCompact}
+                  tickFormatter={fmtMonedaCompacta}
                   tick={{ fontSize: 11, fill: 'currentColor', opacity: 0.6 }}
                   axisLine={false}
                   tickLine={false}
@@ -61,7 +56,7 @@ export function TendenciaChart({ series, loading }: { series: TendenciaPunto[]; 
                 />
                 <Tooltip
                   formatter={(val, name) => [
-                    `MXN $${Number(val).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`,
+                    fmtMoneda(Number(val), 'MXN'),
                     name === 'ventas_mxn' ? 'Ventas' : 'Cotizaciones',
                   ]}
                   contentStyle={chartTooltipStyle}

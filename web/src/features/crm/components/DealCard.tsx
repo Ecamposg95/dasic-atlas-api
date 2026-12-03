@@ -3,6 +3,7 @@ import { Trash2, ExternalLink } from 'lucide-react';
 import type { Deal } from '../types';
 import type { Cliente } from '@/features/clientes/types';
 import type { Usuario } from '@/features/usuarios/types';
+import { fmtMoneda } from '@/lib/formato';
 
 type Props = {
   deal: Deal;
@@ -11,16 +12,6 @@ type Props = {
   onEdit: (deal: Deal) => void;
   onDelete: (deal: Deal) => void;
 };
-
-function formatMonto(monto: number | null, moneda: string): string {
-  if (monto == null) return '—';
-  return new Intl.NumberFormat('es-MX', {
-    style: 'currency',
-    currency: moneda || 'MXN',
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(monto);
-}
 
 export function DealCard({ deal, clientesMap, usuariosMap, onEdit, onDelete }: Props) {
   const cliente = deal.cliente_id != null ? clientesMap.get(deal.cliente_id) : null;
@@ -76,7 +67,7 @@ export function DealCard({ deal, clientesMap, usuariosMap, onEdit, onDelete }: P
       {/* Monto + owner row */}
       <div className="flex items-center justify-between mt-2 gap-2">
         <span className="text-xs font-semibold text-primary tabular-nums">
-          {formatMonto(deal.monto, deal.moneda)}
+          {fmtMoneda(deal.monto, deal.moneda && deal.moneda !== 'MXN' ? deal.moneda : null, 0)}
         </span>
         {owner && (
           <span className="text-[10px] text-muted-foreground truncate max-w-[90px]">

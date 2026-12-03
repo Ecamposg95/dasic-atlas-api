@@ -3,10 +3,7 @@ import { Input } from '@/components/ui/input';
 import { useCotizador } from '../store';
 import { convertCostDOF } from '../lib/calc';
 import type { CartItem } from '../types';
-
-function fmt(n: number) {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-}
+import { fmtNumero } from '@/lib/formato';
 
 /**
  * El panel de detalle se usa en dos contextos:
@@ -56,7 +53,7 @@ export function RowExpanded({
               title={fuente}
             >
               <span>{item.productCurrency}</span>
-              <span>${fmt(Number(item.cost))}</span>
+              <span>${fmtNumero(Number(item.cost))}</span>
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">{fuente}</div>
             {item.productCurrency !== moneda && (
@@ -112,7 +109,7 @@ export function RowExpanded({
               className="h-8 px-2 rounded border border-border bg-background/50 flex items-center justify-end text-xs font-mono text-foreground"
               title="Costo a tipo de cambio DOF (sin spread) — lo que se le paga al proveedor cuando se genera la OC."
             >
-              {moneda} ${fmt(costoOc)}
+              {moneda} ${fmtNumero(costoOc)}
             </div>
             <div className="text-[10px] text-muted-foreground mt-0.5">
               Sin spread · descuento proveedor aplicado

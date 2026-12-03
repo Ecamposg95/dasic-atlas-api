@@ -64,8 +64,27 @@ export function formatFechaDoc(
  * Formatea un **instante** (cuándo ocurrió algo) en la hora local de quien mira.
  * Aquí convertir la zona es lo correcto, no un defecto.
  */
-export function formatFechaHora(iso: string | null | undefined): string {
+export function formatFechaHora(
+  iso: string | null | undefined,
+  opciones: Intl.DateTimeFormatOptions = { dateStyle: 'medium', timeStyle: 'short' },
+): string {
   if (!iso) return '—';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('es-MX');
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleString('es-MX', opciones);
+}
+
+/**
+ * Solo el **día** de un instante, en la hora local de quien mira: cuándo se
+ * creó una OC, se emitió una remisión o se actualizó un borrador. Son columnas
+ * `timestamptz` con hora real, así que aquí sí se convierte la zona — una OC
+ * capturada a las 19:00 en CDMX ya es «mañana» en UTC y `formatFechaDoc` la
+ * fecharía un día después.
+ */
+export function formatFechaInstante(
+  iso: string | null | undefined,
+  opciones: Intl.DateTimeFormatOptions = { day: '2-digit', month: 'short', year: 'numeric' },
+): string {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? '—' : d.toLocaleDateString('es-MX', opciones);
 }

@@ -8,15 +8,12 @@ import { Input } from '@/components/ui/input';
 import { toast } from '@/lib/toast';
 import { normalizeDetail } from '@/lib/api';
 import { usePagoDistribuido } from '../hooks/usePagoDistribuido';
+import { fmtNumero } from '@/lib/formato';
 
 interface Props {
   clienteId: number;
   nombreEmpresa: string;
   onClose: () => void;
-}
-
-function fmtMXN(n: number): string {
-  return n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 export function RegistrarPagoModal({ clienteId, nombreEmpresa, onClose }: Props) {
@@ -41,10 +38,10 @@ export function RegistrarPagoModal({ clienteId, nombreEmpresa, onClose }: Props)
       {
         onSuccess: (data) => {
           const lines: string[] = [
-            `Aplicado: $${fmtMXN(data.monto_aplicado)} MXN`,
+            `Aplicado: $${fmtNumero(data.monto_aplicado)} MXN`,
           ];
           if (data.monto_excedente > 0) {
-            lines.push(`Excedente (saldo a favor): $${fmtMXN(data.monto_excedente)} MXN`);
+            lines.push(`Excedente (saldo a favor): $${fmtNumero(data.monto_excedente)} MXN`);
           }
           toast({ kind: 'success', title: lines.join(' · ') });
           onClose();

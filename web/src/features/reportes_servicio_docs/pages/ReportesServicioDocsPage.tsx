@@ -22,6 +22,7 @@ import {
 } from '../hooks/useReportesServicioDocs';
 import type { ReporteServicioDocItem } from '../types';
 import { GenerarReporteServicioModal } from '../components/GenerarReporteServicioModal';
+import { formatFechaInstante } from '@/lib/fechas';
 
 const PAGE_SIZE = 50;
 
@@ -33,15 +34,6 @@ function useDebounced<T>(value: T, delay = 300): T {
     return () => clearTimeout(t);
   }, [value, delay]);
   return debounced;
-}
-
-function fmtFecha(iso: string | null): string {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('es-MX', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  });
 }
 
 function SkeletonRow() {
@@ -145,7 +137,7 @@ function ReporteRow({ item, onRecepcion }: RowProps) {
         {item.cliente_nombre ?? <span className="text-muted-foreground/70 italic">—</span>}
       </td>
       <td className="px-4 py-3 text-muted-foreground text-xs">
-        {fmtFecha(item.fecha_reporte)}
+        {formatFechaInstante(item.fecha_reporte)}
       </td>
       <td className="px-4 py-3 text-foreground text-sm">
         {item.tecnico_nombre ?? <span className="text-muted-foreground/70 italic">—</span>}

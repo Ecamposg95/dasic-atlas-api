@@ -19,6 +19,7 @@ import { useProductosSearch } from '@/features/cotizador/hooks/useProductosSearc
 import { useFantasmasSearch, type FantasmaPrevio } from '@/features/cotizador/hooks/useFantasmasSearch';
 import { CatalogoFiltros } from '@/features/cotizador/components/CatalogoFiltros';
 import type { Producto, Servicio } from '@/features/cotizador/types';
+import { fmtMoneda } from '@/lib/formato';
 
 // Re-export de conveniencia para consumidores del panel.
 export type { Producto, Servicio, FantasmaPrevio };
@@ -110,10 +111,6 @@ export function ProductSearchPanel({
     setTimeout(() => inputRef.current?.focus(), 0);
   }
 
-  function fmtCost(cost: number, moneda: string) {
-    return `${moneda} $${cost.toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-  }
-
   function stockChip(stock: number) {
     if (stock > 0) return <span className="text-[10px] bg-success/10 text-success px-1.5 py-0.5 rounded">{stock} en stock</span>;
     if (stock === 0) return <span className="text-[10px] bg-warning/10 text-warning px-1.5 py-0.5 rounded">Sin stock</span>;
@@ -198,7 +195,7 @@ export function ProductSearchPanel({
                     <div className="text-[11px] text-foreground truncate">{s.nombre}</div>
                   </div>
                   <div className="text-[11px] text-muted-foreground font-mono whitespace-nowrap">
-                    {fmtCost(Number(s.costo ?? 0), (s.moneda || 'MXN').toUpperCase())}
+                    {fmtMoneda(Number(s.costo ?? 0), (s.moneda || 'MXN').toUpperCase())}
                   </div>
                 </button>
               ))}
@@ -268,7 +265,7 @@ export function ProductSearchPanel({
                         <div className="text-[11px] text-foreground truncate">{p.nombre}</div>
                       </div>
                       <div className="text-[11px] text-muted-foreground font-mono whitespace-nowrap">
-                        {fmtCost(Number(p.costo_compra ?? 0), p.moneda_compra || 'MXN')}
+                        {fmtMoneda(Number(p.costo_compra ?? 0), p.moneda_compra || 'MXN')}
                       </div>
                     </button>
                   ))}
@@ -314,10 +311,7 @@ export function ProductSearchPanel({
                         <div className="text-[11px] text-foreground truncate">{f.descripcion}</div>
                       </div>
                       <div className="text-[11px] text-muted-foreground font-mono whitespace-nowrap">
-                        {(f.moneda || 'MXN').toUpperCase()} $
-                        {Number(f.costo_referencia).toLocaleString('es-MX', {
-                          minimumFractionDigits: 2,
-                        })}
+                        {fmtMoneda(f.costo_referencia, f.moneda || 'MXN')}
                       </div>
                     </button>
                   ))}

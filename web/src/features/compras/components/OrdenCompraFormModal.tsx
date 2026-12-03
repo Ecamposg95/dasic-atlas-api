@@ -20,6 +20,7 @@ import type { ApiError } from '@/lib/api';
 import { useProveedores } from '../hooks/useProveedores';
 import { useCrearOC, type CrearOCLineaPayload } from '../hooks/useCrearOC';
 import type { Moneda } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 type Linea = {
   sku: string;
@@ -158,12 +159,6 @@ export function OrdenCompraFormModal({ onClose }: Props) {
       },
     );
   }
-
-  const fmtMoneda = (n: number) =>
-    `${moneda === 'USD' ? 'US$' : '$'}${Number(n || 0).toLocaleString('es-MX', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })}`;
 
   return (
     <Modal title="Nueva orden de compra" onClose={onClose} size="xl">
@@ -327,7 +322,7 @@ export function OrdenCompraFormModal({ onClose }: Props) {
                 <td colSpan={2} className="px-2 py-2 text-right font-bold text-foreground">
                   Total estimado:{' '}
                   <span className="font-mono text-primary">
-                    {fmtMoneda(totalEstimado)}
+                    {fmtMoneda(totalEstimado, moneda)}
                   </span>
                 </td>
                 <td />

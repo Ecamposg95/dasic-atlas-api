@@ -27,6 +27,8 @@ import { useRecotizar } from '../hooks/useRecotizar';
 import { useSugerirOC } from '../hooks/useSugerirOC';
 import { SugerirOCModal } from './SugerirOCModal';
 import type { EstatusOrden, HistorialFiltros, OrdenHistorial, SugerirOCResponse } from '../types';
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaDoc } from '@/lib/fechas';
 
 const ESTATUS_OPCIONES: Array<{ key: EstatusOrden | ''; label: string }> = [
   { key: '', label: 'Todos' },
@@ -46,19 +48,6 @@ const ESTATUS_CLASS: Record<EstatusOrden, string> = {
 function badgeEstatus(estatus: EstatusOrden) {
   const cls = ESTATUS_CLASS[estatus] ?? 'bg-surface-2 text-muted-foreground border border-border-strong';
   return `text-[10px] font-bold uppercase px-2 py-0.5 rounded ${cls}`;
-}
-
-function fmtMoney(n: number, m: string) {
-  return `${m} $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
-
-function fmtDate(s: string | null) {
-  if (!s) return '—';
-  try {
-    return new Date(s).toLocaleDateString('es-MX', { day: '2-digit', month: 'short', year: '2-digit' });
-  } catch {
-    return s;
-  }
 }
 
 // Compara una fecha ISO contra un YYYY-MM-DD (>= desde / <= hasta).
@@ -252,8 +241,8 @@ export function HistorialTab({ clienteIdFiltro: _clienteIdFiltro }: { clienteIdF
                 <td className="p-2 font-mono text-[11px] font-bold text-primary">{o.folio}</td>
                 <td className="p-2 text-foreground max-w-xs truncate">{o.cliente ?? '—'}</td>
                 <td className="p-2"><span className={badgeEstatus(o.estatus)}>{o.estatus.toUpperCase()}</span></td>
-                <td className="p-2 text-right font-mono font-bold">{fmtMoney(o.total, o.moneda)}</td>
-                <td className="p-2 text-center text-[11px] text-muted-foreground">{fmtDate(o.fecha)}</td>
+                <td className="p-2 text-right font-mono font-bold">{fmtMoneda(o.total, o.moneda)}</td>
+                <td className="p-2 text-center text-[11px] text-muted-foreground">{formatFechaDoc(o.fecha)}</td>
                 <td className="p-2 text-center">
                   {o.version > 1 && (
                     <span className="text-[10px] bg-warning/10 text-warning px-1.5 py-0.5 rounded">v{o.version}</span>

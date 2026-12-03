@@ -3,15 +3,7 @@ import { ClipboardList, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Drawer } from '@/components/ui/drawer';
 import { useRemisiones } from '../hooks/useRemisiones';
-
-function fmtDate(s: string | null) {
-  if (!s) return '—';
-  try {
-    return new Date(s).toLocaleDateString('es-MX', { day: '2-digit', month: 'short' });
-  } catch {
-    return s;
-  }
-}
+import { formatFechaInstante } from '@/lib/fechas';
 
 // Drawer de borradores de remisión — patrón del DrawerBorradores del
 // cotizador, pero controlado por props (open/onClose/onOpen) en vez de
@@ -99,7 +91,7 @@ function DrawerBorradoresRemisionInner({
                   Borrador #{b.id}
                 </span>
                 <span className="text-[10px] text-muted-foreground">
-                  {fmtDate(b.fecha_remision)}
+                  {formatFechaInstante(b.fecha_remision, { day: '2-digit', month: 'short' })}
                 </span>
               </div>
               <div className="text-sm text-foreground truncate">

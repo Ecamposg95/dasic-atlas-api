@@ -3,22 +3,8 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { useOrdenCompraDetalle } from '../hooks/useOrdenCompraDetalle';
 import type { EstatusOC } from '../types';
-
-function fmtMoney(n: number, m: string) {
-  return `${m === 'USD' ? 'US$' : '$'}${Number(n || 0).toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
-function fmtDate(iso: string | null) {
-  if (!iso) return '—';
-  try {
-    return new Date(iso).toLocaleDateString('es-MX', { dateStyle: 'medium' });
-  } catch {
-    return iso;
-  }
-}
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaInstante } from '@/lib/fechas';
 
 function badgeEstatus(e: EstatusOC) {
   const map: Record<EstatusOC, 'default' | 'amber' | 'sky' | 'emerald' | 'rose' | 'slate'> = {
@@ -66,7 +52,7 @@ export function OrdenCompraDetalleModal({
             </div>
             <div>
               <div className="text-xs text-muted-foreground mb-0.5">Fecha</div>
-              <div>{fmtDate(oc.fecha)}</div>
+              <div>{formatFechaInstante(oc.fecha)}</div>
             </div>
             <div>
               <div className="text-xs text-muted-foreground mb-0.5">Estatus</div>
@@ -128,10 +114,10 @@ export function OrdenCompraDetalleModal({
                       <td className="text-center py-1.5 px-2">{d.cantidad}</td>
                       <td className="text-center py-1.5 px-2">{d.cantidad_recibida ?? 0}/{d.cantidad}</td>
                       <td className="text-right py-1.5 px-2 font-mono">
-                        {fmtMoney(d.costo_unitario, oc.moneda)}
+                        {fmtMoneda(d.costo_unitario, oc.moneda)}
                       </td>
                       <td className="text-right py-1.5 pl-2 font-mono font-medium">
-                        {fmtMoney(importe, oc.moneda)}
+                        {fmtMoneda(importe, oc.moneda)}
                       </td>
                     </tr>
                   );
@@ -146,7 +132,7 @@ export function OrdenCompraDetalleModal({
             <div className="text-right">
               <div className="text-xs text-muted-foreground mb-0.5">Total OC</div>
               <div className="text-lg font-medium text-primary">
-                {fmtMoney(oc.total, oc.moneda)} {oc.moneda}
+                {fmtMoneda(oc.total, oc.moneda)} {oc.moneda}
               </div>
             </div>
           </div>

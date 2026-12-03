@@ -2,10 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Drawer } from '@/components/ui/drawer';
 import { useContactoHistorial } from '../hooks/useContactosGlobal';
 import type { ContactoGlobal } from '../types';
-
-function fmtMoney(n: number, moneda: string | null) {
-  return `${moneda || 'MXN'} $${Number(n || 0).toLocaleString('es-MX', { minimumFractionDigits: 2 })}`;
-}
+import { fmtMoneda } from '@/lib/formato';
 
 export function ContactoHistorialDrawer({ contacto, onClose }: { contacto: ContactoGlobal | null; onClose: () => void }) {
   const { data, isLoading } = useContactoHistorial(contacto?.id ?? null);
@@ -36,7 +33,7 @@ export function ContactoHistorialDrawer({ contacto, onClose }: { contacto: Conta
               </div>
               <div className="text-right">
                 <Badge variant="slate">{o.estatus}</Badge>
-                <div className="text-xs font-mono mt-0.5">{fmtMoney(o.total, o.moneda)}</div>
+                <div className="text-xs font-mono mt-0.5">{fmtMoneda(o.total, o.moneda || 'MXN')}</div>
               </div>
             </li>
           ))}

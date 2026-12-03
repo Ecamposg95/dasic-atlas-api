@@ -28,23 +28,11 @@ import {
 } from '@/components/ui/data-table';
 import { GastoFormModal } from '../components/GastoFormModal';
 import type { Gasto, GastoCreate } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-function fmtMonto(monto: number, moneda: string): string {
-  return `${moneda} $${monto.toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
-
-function fmtFecha(iso: string): string {
-  // Fecha de documento: se delega en el helper para no volver a inventar
-  // un apaño por pantalla (había tres distintos conviviendo).
-  return formatFechaDoc(iso);
-}
 
 // ---------------------------------------------------------------------------
 // Fila de gasto
@@ -60,7 +48,7 @@ interface RowProps {
 function GastoRow({ item, onEdit, onDelete, isDeleting }: RowProps) {
   return (
     <DataTableRow>
-      <td className="px-4 py-3 text-muted-foreground text-xs">{fmtFecha(item.fecha)}</td>
+      <td className="px-4 py-3 text-muted-foreground text-xs">{formatFechaDoc(item.fecha)}</td>
       <td className="px-4 py-3 text-foreground text-sm">
         {item.descripcion ?? <span className="text-muted-foreground/70 italic">—</span>}
       </td>
@@ -68,7 +56,7 @@ function GastoRow({ item, onEdit, onDelete, isDeleting }: RowProps) {
         <Badge variant="default">{item.categoria}</Badge>
       </td>
       <td className="px-4 py-3 text-right tabular-nums text-foreground font-medium">
-        {fmtMonto(item.monto, item.moneda)}
+        {fmtMoneda(item.monto, item.moneda)}
       </td>
       <td className="px-4 py-3 text-muted-foreground text-xs">
         {item.usuario ?? '—'}
@@ -324,7 +312,7 @@ export function GastosPage() {
             <div className="text-right">
               <span className="text-muted-foreground text-xs block">Total filtrado MXN</span>
               <span className="font-semibold text-foreground">
-                MXN ${totalMXN.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
+                {fmtMoneda(totalMXN, 'MXN')}
               </span>
             </div>
           )}
@@ -332,7 +320,7 @@ export function GastosPage() {
             <div className="text-right">
               <span className="text-muted-foreground text-xs block">Total filtrado USD</span>
               <span className="font-semibold text-foreground">
-                USD ${totalUSD.toLocaleString('es-MX', { minimumFractionDigits: 2 })}
+                {fmtMoneda(totalUSD, 'USD')}
               </span>
             </div>
           )}

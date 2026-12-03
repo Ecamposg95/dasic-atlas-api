@@ -94,7 +94,11 @@ export type SaldoVencido = {
   empresa: string;
   contacto: string | null;
   saldo: number;
-  dias_sin_pago: number;
+  /** Días desde el último abono o, si nunca ha abonado, desde su cargo abierto
+   *  más antiguo. `null` cuando el saldo no tiene movimientos de dónde contar. */
+  dias_sin_pago: number | null;
+  /** El cliente nunca ha registrado un abono. */
+  sin_pagos?: boolean;
 };
 
 export type OcBorrador = {

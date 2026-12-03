@@ -2,6 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Modal } from '@/components/ui/modal';
 import { useCardex } from '../hooks/useProductos';
 import type { Producto } from '../types';
+import { fmtCantidad } from '@/lib/formato';
 
 type BadgeVariant = 'emerald' | 'rose' | 'amber' | 'sky' | 'slate';
 
@@ -12,11 +13,6 @@ const TIPO_VARIANT: Record<string, BadgeVariant> = {
   RESERVA: 'sky',
   LIBERACION: 'slate',
 };
-
-function fmt(n: number | null | undefined) {
-  if (n == null) return '—';
-  return Number(n).toLocaleString('es-MX');
-}
 
 export function KardexModal({ producto, onClose }: { producto: Producto; onClose: () => void }) {
   const { data, isLoading } = useCardex(producto.id);
@@ -32,7 +28,7 @@ export function KardexModal({ producto, onClose }: { producto: Producto; onClose
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 py-3 border-b border-border text-xs">
             <div>
               <div className="text-muted-foreground uppercase font-bold text-[10px]">Stock actual</div>
-              <div className="text-lg font-medium">{fmt(data.inventario.stock_actual)}</div>
+              <div className="text-lg font-medium">{fmtCantidad(data.inventario.stock_actual)}</div>
             </div>
             <div>
               <div className="text-muted-foreground uppercase font-bold text-[10px]">Total movs.</div>
@@ -87,9 +83,9 @@ export function KardexModal({ producto, onClose }: { producto: Producto; onClose
                       <Badge variant={TIPO_VARIANT[tipo] ?? 'slate'}>{tipo}</Badge>
                     </td>
                     <td className={`p-3 text-right font-mono font-semibold ${esEgreso ? 'text-danger' : 'text-success'}`}>
-                      {esEgreso ? '−' : '+'}{fmt(Math.abs(m.cantidad))}
+                      {esEgreso ? '−' : '+'}{fmtCantidad(Math.abs(m.cantidad))}
                     </td>
-                    <td className="p-3 text-right font-mono">{fmt(m.stock_resultante)}</td>
+                    <td className="p-3 text-right font-mono">{fmtCantidad(m.stock_resultante)}</td>
                     <td className="p-3 text-muted-foreground">
                       {m.referencia_tipo
                         ? `${m.referencia_tipo}${m.referencia_id ? ` #${m.referencia_id}` : ''}`

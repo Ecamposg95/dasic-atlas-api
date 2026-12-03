@@ -1,20 +1,18 @@
 import { useEmpresaResumen } from '../../hooks/useEmpresa360';
-
-// El signo va antes del símbolo: «-$189.38», no «$-189.38».
-const money = (n: number) =>
-  `${n < 0 ? '-' : ''}$${Math.abs(n).toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+import { fmtMoneda } from '@/lib/formato';
+import { formatFechaDoc } from '@/lib/fechas';
 
 export function ResumenTab({ clienteId }: { clienteId: number }) {
   const { data, isLoading } = useEmpresaResumen(clienteId);
   if (isLoading || !data) return <div className="text-sm text-muted-foreground p-4">Cargando métricas…</div>;
   const cards: [string, string][] = [
-    ['Total vendido', money(data.total_vendido)],
+    ['Total vendido', fmtMoneda(data.total_vendido)],
     ['Ventas', String(data.n_ventas)],
     ['Cotizaciones', String(data.n_cotizaciones)],
-    ['Ticket promedio', money(data.ticket_promedio)],
-    ['Última compra', data.ultima_compra ? new Date(data.ultima_compra).toLocaleDateString('es-MX') : '—'],
-    ['Saldo actual', money(data.saldo_actual)],
-    ['Crédito disponible', money(data.credito_disponible)],
+    ['Ticket promedio', fmtMoneda(data.ticket_promedio)],
+    ['Última compra', formatFechaDoc(data.ultima_compra)],
+    ['Saldo actual', fmtMoneda(data.saldo_actual)],
+    ['Crédito disponible', fmtMoneda(data.credito_disponible)],
   ];
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3 p-1">

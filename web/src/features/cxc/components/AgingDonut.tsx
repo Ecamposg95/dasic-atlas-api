@@ -7,6 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { Clock } from 'lucide-react';
 import { CHART, chartTooltipItemStyle, chartTooltipStyle } from '@/lib/chart-theme';
 import type { AgingBucket } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 const BUCKET_CONFIG: Record<
   string,
@@ -17,13 +18,6 @@ const BUCKET_CONFIG: Record<
   '61-90': { label: '61 – 90 días', color: 'color-mix(in srgb, var(--chart-warning) 55%, var(--chart-danger))', dotClass: 'bg-warning-solid' },
   '90+': { label: '90+ días', color: CHART.danger, dotClass: 'bg-danger-solid' },
 };
-
-function fmtMXN(n: number): string {
-  return `$${Number(n || 0).toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
-}
 
 interface Props {
   buckets: AgingBucket[];
@@ -74,7 +68,7 @@ export function AgingDonut({ buckets, loading }: Props) {
                   </Pie>
                   <Tooltip
                     formatter={(val, _n, p) => [
-                      fmtMXN(Number(val)),
+                      fmtMoneda(Number(val)),
                       (p?.payload as { label?: string })?.label ?? '',
                     ]}
                     contentStyle={chartTooltipStyle}
@@ -100,7 +94,7 @@ export function AgingDonut({ buckets, loading }: Props) {
                   <span className="text-muted-foreground flex-1 min-w-0 truncate">{d.label}</span>
                   <span className="text-muted-foreground">{d.count} cargos</span>
                   <span className="font-mono text-foreground text-right whitespace-nowrap">
-                    {fmtMXN(d.value)}
+                    {fmtMoneda(d.value)}
                   </span>
                 </li>
               ))}

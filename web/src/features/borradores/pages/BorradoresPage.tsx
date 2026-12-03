@@ -19,6 +19,7 @@ import {
   DataTableEmpty,
 } from '@/components/ui/data-table';
 import type { BorradorItem } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 const PAGE_SIZE = BORRADORES_PAGE_SIZE;
 
@@ -44,14 +45,6 @@ function formatDistancia(isoString: string | null): string {
   return `hace ${diffM} meses`;
 }
 
-function formatTotal(total: number, moneda: string): string {
-  const formatted = total.toLocaleString('es-MX', {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
-  return `${moneda === 'USD' ? '$' : '$'} ${formatted} ${moneda}`;
-}
-
 // ---------------------------------------------------------------------------
 // Fila de borrador
 // ---------------------------------------------------------------------------
@@ -71,7 +64,7 @@ function BorradorRow({ item, onDiscard, isDiscarding, onContinuar }: RowProps) {
         {item.cliente_nombre ?? <span className="text-muted-foreground/70 italic">Sin cliente</span>}
       </td>
       <td className="px-4 py-3 text-right tabular-nums">
-        {formatTotal(item.total, item.moneda)}
+        {fmtMoneda(item.total, item.moneda)}
       </td>
       <td className="px-4 py-3 text-muted-foreground text-xs">{formatDistancia(item.actualizado_en)}</td>
       <td className="px-4 py-3">

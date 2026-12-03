@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { confirm } from '@/lib/confirm';
 import { useFocusTrap } from '@/lib/useFocusTrap';
+import { useEscapeStack } from '@/lib/useEscapeStack';
 import { Ghost, X, Building2, DollarSign, Hash, Percent, Recycle } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { SatCombobox } from '@/components/ui/sat-combobox';
@@ -9,6 +10,7 @@ import { useCotizador } from '../store';
 import { ProveedorPicker } from './ProveedorPicker';
 import { useFantasmasSearch, type FantasmaPrevio } from '../hooks/useFantasmasSearch';
 import type { Moneda } from '../types';
+import { fmtMoneda } from '@/lib/formato';
 
 /**
  * Modal para agregar una línea fantasma al cart. Escucha el evento
@@ -73,17 +75,8 @@ export function AgregarFantasmaModal() {
       setReusingFantasma(null);
       setOpen(true);
     }
-    function onEsc(e: KeyboardEvent) {
-      // Esc cuenta como intento de cierre: pasa por la guarda de datos
-      // capturados (vía ref para no leer estado obsoleto del closure).
-      if (e.key === 'Escape') requestCloseRef.current();
-    }
     window.addEventListener('cot:open-add-fantasma', onOpen);
-    document.addEventListener('keydown', onEsc);
-    return () => {
-      window.removeEventListener('cot:open-add-fantasma', onOpen);
-      document.removeEventListener('keydown', onEsc);
-    };
+    return () => window.removeEventListener('cot:open-add-fantasma', onOpen);
   }, [monedaCot]);
 
   function onPickSugerencia(f: FantasmaPrevio) {
@@ -161,11 +154,10 @@ export function AgregarFantasmaModal() {
     setOpen(false);
   }
 
-  // El listener de Esc vive en un effect con deps estables; usamos un ref para
-  // que siempre invoque la versión más reciente de requestClose (con el estado
-  // actual del formulario), sin re-registrar el listener en cada keystroke.
-  const requestCloseRef = useRef(requestClose);
-  requestCloseRef.current = requestClose;
+  // Esc cuenta como intento de cierre y pasa por la guarda de datos capturados.
+  // Va por la pila de capas: si la confirmación de descarte está abierta encima,
+  // Escape la cierra a ella y no vuelve a disparar esta guarda.
+  useEscapeStack(() => void requestClose(), open);
 
   const panelRef = useRef<HTMLDivElement>(null);
   useFocusTrap(panelRef, open);
@@ -175,19 +167,19 @@ export function AgregarFantasmaModal() {
   return (
     <div
       data-overlay
-      className="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-foreground/30 dark:bg-black/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4"
       // El click fuera NO cierra: evita perder datos capturados por accidente.
       // El cierre solo ocurre vía Esc / X / Cancelar (con guarda) o Guardar.
     >
-      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="fantasma-title" className="bg-card border border-warning/30 rounded-xl shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col">
+      <div ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="fantasma-title" className="modal-in bg-card border border-warning/30 text-foreground rounded-t-2xl sm:rounded-2xl shadow-elev-3 max-w-xl w-full max-h-[92dvh] sm:max-h-[90vh] flex flex-col">
         {/* US-004: header y footer fijos (shrink-0), cuerpo scrolleable. El
             modal nunca excede 90vh y los botones quedan siempre visibles. */}
         <div className="flex items-center justify-between px-5 pt-5 pb-3 shrink-0 border-b border-border">
-          <h3 id="fantasma-title" className="text-lg font-semibold flex items-center gap-2">
+          <h3 id="fantasma-title" className="text-lg font-medium tracking-tight flex items-center gap-2">
             <Ghost className="h-4 w-4 text-warning" />
             {reusingFantasma ? 'Reusar fantasma previo' : 'Agregar producto fantasma'}
           </h3>
-          <button type="button" onClick={requestClose} aria-label="Cerrar" className="text-muted-foreground hover:text-foreground">
+          <button type="button" onClick={requestClose} aria-label="Cerrar" className="-mr-1.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-surface-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -286,7 +278,7 @@ export function AgregarFantasmaModal() {
                         <div className="text-[11px] text-foreground truncate">{f.descripcion}</div>
                       </div>
                       <div className="text-[11px] text-muted-foreground font-mono whitespace-nowrap">
-                        {(f.moneda || 'MXN').toUpperCase()} ${Number(f.costo_referencia).toLocaleString('es-MX', { minimumFractionDigits: 2 })}
+                        {fmtMoneda(f.costo_referencia, f.moneda || 'MXN')}
                       </div>
                     </button>
                   ))}
@@ -387,7 +379,7 @@ export function AgregarFantasmaModal() {
         )}
         </div>
 
-        <div className="flex justify-end gap-2 px-5 py-4 shrink-0 border-t border-border">
+        <div className="flex flex-col-reverse gap-2 px-5 py-4 shrink-0 border-t border-border sm:flex-row sm:justify-end">
           <Button variant="ghost" size="sm" onClick={requestClose}>Cancelar</Button>
           <Button size="sm" onClick={onSave} className="bg-warning-solid hover:bg-warning-solid/90 text-white">
             {reusingFantasma ? (
