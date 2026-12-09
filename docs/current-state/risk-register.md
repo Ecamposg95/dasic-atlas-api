@@ -1,13 +1,13 @@
 # Registro de riesgos
 
-> Auditoría Task Pack 00 · 2026-08-03 · **estados revisados 2026-11-23**. Sistema **en producción con autodeploy desde `main`** — ese es el contexto de todo riesgo.
+> Auditoría Task Pack 00 · 2026-08-03 · **estados revisados 2026-12-06**. Sistema **en producción con autodeploy desde `main`** — ese es el contexto de todo riesgo.
 
 ## Críticos
 
 | ID | Riesgo | Mitigación |
 |---|---|---|
-| R1 | ~~**Todo push a `main` despliega a producción sin tests.**~~ **Mitigado (2026-08-05).** CI corre pytest sobre PostgreSQL 16 + typecheck + vitest + build en cada push y PR, y existe environment `staging` con base propia. **Residual:** CI no bloquea el deploy —Railway despliega en paralelo— y staging aún apunta a `main` (paso manual pendiente, ver backlog P0 "Operativos"; la rama `staging` va 73 commits detrás de `main` al 2026-11-23). | Mantener commits pequeños; validar en staging antes de mergear; smoke manual post-deploy. |
-| R2 | ~~**Cero cobertura de tests** sobre lógica de dinero~~ **Parcialmente mitigado.** El motor de cálculo del cotizador está cubierto (58 tests de vitest, valores derivados a mano) y la concurrencia de remisiones también. **Actualización 2026-11-23:** totales, redondeo, fechas, stock y cobranza del backend ya tienen pruebas (185 funciones de prueba sobre PostgreSQL en CI). **Residual:** no hay suite E2E del golden path, y CRM y compras siguen sin pruebas dedicadas. | Montar las pruebas del área **antes** de refactorizarla, no después. |
+| R1 | ~~**Todo push a `main` despliega a producción sin tests.**~~ **Mitigado (2026-08-05).** CI corre pytest sobre PostgreSQL 16 + typecheck + vitest + build en cada push y PR, y existe environment `staging` con base propia. **Residual:** CI no bloquea el deploy —Railway despliega en paralelo— y staging aún apunta a `main` (paso manual pendiente, ver backlog P0 "Operativos"; la rama `staging` ya está al día con `main` desde el 2026-12-03; falta confirmar a qué rama apunta el servicio). | Mantener commits pequeños; validar en staging antes de mergear; smoke manual post-deploy. |
+| R2 | ~~**Cero cobertura de tests** sobre lógica de dinero~~ **Parcialmente mitigado.** El motor de cálculo del cotizador está cubierto (58 tests de vitest, valores derivados a mano) y la concurrencia de remisiones también. **Actualización 2026-11-23:** totales, redondeo, fechas, stock y cobranza del backend ya tienen pruebas (214 funciones de prueba sobre PostgreSQL en CI al 2026-12-06). **Residual:** no hay suite E2E del golden path, y CRM y compras siguen sin pruebas dedicadas. | Montar las pruebas del área **antes** de refactorizarla, no después. |
 | R3 | **Esquema de DB con doble vía** (Alembic + `_BACKFILL_DDL` + `create_all`); Railway no corre Alembic. Columna nueva sin backfill → 500 en todos los endpoints que carguen la fila. | Regla vigente: toda columna en tabla existente = migración + entrada `_BACKFILL_DDL` + re-export. No introducir cambios de esquema en la fase visual salvo indispensables. |
 
 ## Importantes
