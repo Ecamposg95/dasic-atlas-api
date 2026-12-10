@@ -13,6 +13,7 @@ auditorías y specs históricos que se consultan por necesidad, no de corrido.
 | 1 | [`README.md`](../README.md) (raíz) | Qué es el producto, capacidades, arquitectura en una página, comandos mínimos | Primer contacto con el repo |
 | 2 | [`CLAUDE.md`](../CLAUDE.md) (raíz) | **Reglas operativas para agentes de IA** y humanos: stack real, convenciones no negociables, estado transitorio | Antes de tocar cualquier línea de código |
 | 3 | [`Atlas-ONE-Proyecto.md`](Atlas-ONE-Proyecto.md) | Panorama generoso del sistema: stack, bootstrap, modelos por dominio, design system, módulo por módulo, gotchas y roadmap | Para entender *el producto completo*, no solo el código |
+| 3b | [`RECAP.md`](RECAP.md) | Recap del proyecto con cifras medidas: qué se construyó, con qué tecnología y herramientas, cómo se trabajó, cuánto (código, commits, esfuerzo) y qué falta | Para explicar el proyecto a alguien o reportar su tamaño |
 | 4 | [`development/local-setup.md`](development/local-setup.md) | Puesta en marcha verificada: requisitos, variables de entorno completas, DB, primer arranque, seeds, credenciales, frontend, tests, troubleshooting | Al configurar tu máquina |
 | 5 | [`development/coding-standards.md`](development/coding-standards.md) | Convenciones reales extraídas del código: backend, frontend, commits, build | Antes del primer PR |
 
@@ -24,7 +25,7 @@ auditorías y specs históricos que se consultan por necesidad, no de corrido.
 |---|---|---|
 | [`local-setup.md`](development/local-setup.md) | Setup local end-to-end + tabla completa de env vars con default y propósito | Primera vez, y al depurar un arranque roto |
 | [`coding-standards.md`](development/coding-standards.md) | Modelos por dominio y re-exports, patrón `app/domains/<x>/`, Alembic + `_BACKFILL_DDL`, permisos con `require()`, estructura `features/<x>/`, tokens semánticos, TanStack Query, commits | Al escribir código nuevo o revisar un PR |
-| [`testing.md`](development/testing.md) | Harness de pruebas: vitest (frontend) y su cobertura del motor de cálculo | Al agregar pruebas. **Nota:** su sección "Estrategia pendiente: backend (pytest)" quedó desactualizada — el harness pytest ya existe en `tests/` (ver `local-setup.md` §7) |
+| [`testing.md`](development/testing.md) | Las dos suites (pytest con modo dual SQLite / PostgreSQL y vitest), qué cubre cada archivo y cómo corre CI | Al agregar pruebas |
 | [`deployment.md`](development/deployment.md) | Cómo se despliega de verdad en Railway, por qué `dist/` va commiteado, Alembic fuera del deploy, verificación y rollback | Antes de tu primer push a `main` (que despliega a producción) |
 
 ---
@@ -33,7 +34,7 @@ auditorías y specs históricos que se consultan por necesidad, no de corrido.
 
 | Documento | Qué contiene | Cuándo leerlo |
 |---|---|---|
-| [`documentacion-tecnica.md`](reference/documentacion-tecnica.md) | **Referencia técnica completa generada desde el código** (2026-08-19): arquitectura, mapa de routers/servicios/features, modelos por dominio, enums, diagramas ER y diccionario de las 47 tablas con columnas, tipos, defaults y FKs | Al buscar una tabla/columna concreta o dar onboarding técnico. El diccionario (§7) se regenera desde `Base.metadata` — no editarlo a mano |
+| [`documentacion-tecnica.md`](reference/documentacion-tecnica.md) | **Referencia técnica completa generada desde el código** (2026-08-19): arquitectura, mapa de routers/servicios/features, modelos por dominio, enums, diagramas ER y diccionario de las 47 tablas con columnas, tipos, defaults y FKs | Al buscar una tabla/columna concreta o dar onboarding técnico. Hoy son 48 tablas: falta regenerarlo con la de noviembre. El diccionario (§7) se regenera desde `Base.metadata` — no editarlo a mano |
 | [`referencia-tecnica-atlas-one.pdf`](reference/referencia-tecnica-atlas-one.pdf) | Versión PDF del documento anterior (27 págs., con los 4 diagramas en vectorial) — generada con fpdf2 desde el markdown | Para compartir fuera del repo o revisar offline. Se regenera junto con el `.md` |
 | [`referencia-tecnica-atlas-one.html`](reference/referencia-tecnica-atlas-one.html) | Versión web interactiva (misma fuente): TOC lateral, diagramas mermaid, tema claro/oscuro y botón de descarga del PDF embebido. Es el fuente del [artifact publicado](https://claude.ai/code/artifact/475fdb9c-df8b-4a10-99ac-450c5df8401d) y también abre standalone en cualquier navegador | Para consultar con navegación cómoda o compartir como página |
 
@@ -56,10 +57,13 @@ que digan lo contrario.
 
 Fotografía del repo hecha en la auditoría de agosto 2026. Útil para ubicarte
 rápido; **envejece con el código**, así que verifica contra el código antes de
-apoyar una decisión en estos documentos.
+apoyar una decisión en estos documentos. Los tres que se mantienen al día son
+`backlog.md`, `risk-register.md` y `bugs-funcionales.md` (revisados en
+diciembre de 2026); el resto conserva las cifras de agosto.
 
 | Documento | Qué contiene | Cuándo leerlo |
 |---|---|---|
+| [`backlog.md`](current-state/backlog.md) | **Fuente única y priorizada de qué falta**, con lo cerrado en el anexo | Antes de decidir qué sigue |
 | [`repository-overview.md`](current-state/repository-overview.md) | Qué es el repo, fuentes canónicas, estructura | Onboarding rápido |
 | [`architecture-current.md`](current-state/architecture-current.md) | Arquitectura backend/frontend tal como está | Antes de un refactor estructural |
 | [`module-inventory.md`](current-state/module-inventory.md) | Módulos en producción ↔ módulos objetivo del producto SaaS | Al planear roadmap |
@@ -124,6 +128,8 @@ siempre contra `app/security/permissions.py`), más los archivos de datos reales
 | Saber cómo se nombra/estructura el código nuevo | [`development/coding-standards.md`](development/coding-standards.md) |
 | Subir un cambio a producción | [`development/deployment.md`](development/deployment.md) |
 | Correr o escribir pruebas | [`development/testing.md`](development/testing.md) |
+| Explicar el proyecto o reportar su tamaño | [`RECAP.md`](RECAP.md) |
+| Saber qué falta | [`current-state/backlog.md`](current-state/backlog.md) |
 | Entender un módulo de negocio | [`Atlas-ONE-Proyecto.md`](Atlas-ONE-Proyecto.md) §4 |
 | Encontrar un endpoint | [`current-state/api-consumption-map.md`](current-state/api-consumption-map.md) |
 | Saber qué puede hacer cada rol | `app/security/permissions.py` + [`onboarding/70_rbac_y_roles.md`](onboarding/70_rbac_y_roles.md) |

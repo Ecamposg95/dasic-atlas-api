@@ -9,6 +9,7 @@ Este directorio contiene documentación del proyecto. La referencia de arquitect
 - **`CLAUDE.md` (raíz)** — stack real, reglas, arquitectura.
 - **`docs/Atlas-ONE-Proyecto.md`** — overview completo (módulos, dominios, design system, gotchas, roadmap).
 - **`02_REPO_CURRENT_STATE.md`** — fotografía del repo con cifras verificadas.
+- **`docs/RECAP.md`** — recap del proyecto: qué se construyó, con qué, cómo y cuánto.
 - `RBAC.md` — permisos (la implementación real vive en `app/security/permissions.py`).
 - `CRM_SPEC.md` — spec de dominio; parcialmente realizado (Pipeline/Stage/Deal/DealActividad ya existen en `app/models/crm.py`).
 - `docs/development/testing.md` — guía vigente de las dos suites y de CI.
@@ -18,7 +19,7 @@ Este directorio contiene documentación del proyecto. La referencia de arquitect
 
 `CLAUDE.md` (este directorio, no la raíz) · `UI_PATTERNS.md` · `ROADMAP.md` · `DASIC_Plataforma_Base.md` · `STACK_ADOPTION_CHECKLIST.md`.
 
-## Golden Rules (actualizadas 2026-08-04)
+## Golden Rules (actualizadas 2026-12-06)
 
 1. **SPA React, no SSR** (migrado 2026-05-22): toda UI nueva en `web/src/features/<x>/`. NO crear `.html` nuevos en `app/templates/` (legacy de respaldo, `_SSR_ROUTES` está vacía). ~~Jinja/Alpine~~.
 2. **Módulos backend nuevos = `app/domains/<x>/`** con `router.py` (HTTP/permisos) + `service.py` (reglas + transacciones) + `repository.py` (queries) + `schemas.py`. Referencia: `app/domains/remisiones/`. NO engordar `app/routers/`.
@@ -30,20 +31,21 @@ Este directorio contiene documentación del proyecto. La referencia de arquitect
 8. **Auth con cookie HttpOnly** (`access_token`). No mover al cliente.
 9. **Permisos con `require()`** de `app/security/permissions.py` en endpoints nuevos (los decoradores `allow_*` de `jwt.py` son compatibilidad).
 10. **Marca del cliente vía `web/src/lib/branding.ts`** (preset por `VITE_TENANT`), nunca hardcodeada en componentes.
-11. **Correr los tests + build antes de push**: ver abajo; `cd web && npm run build` y commitear `app/static/dist/`.
+11. **Formato y diálogos en un solo lugar** (2026-12-03): dinero y números con `@/lib/formato`, fechas con `@/lib/fechas` (`formatFechaDoc` para `DATE`, `formatFechaInstante`/`formatFechaHora` para `timestamptz`), errores de consulta con `QueryError`, diálogos con `Modal`. Tokens semánticos y de estado, cero colores crudos.
+12. **Correr los tests + build antes de push**: ver abajo; `cd web && npm run build` y commitear `app/static/dist/`.
 
 ## Tests — sí existen (desde 2026-08)
 
 ```bash
-pytest                     # backend: 185 funciones de prueba en tests/ (pytest.ini → testpaths=tests)
-cd web && npm run test     # frontend: 117 bloques it/test en 9 archivos (vitest run)
+pytest                     # backend: 214 funciones de prueba en tests/ (pytest.ini → testpaths=tests)
+cd web && npm run test     # frontend: 161 pruebas en 11 archivos (vitest run)
 cd web && npm run test:watch
 cd web && npm run typecheck
 ```
 
 - **`pytest` NO está en `requirements.txt`** — vive en `requirements-dev.txt` (Railway no lo instala): `pip install -r requirements.txt -r requirements-dev.txt`.
 - Sin `TEST_DATABASE_URL`, los tests de backend usan **SQLite en memoria** (`tests/conftest.py`; con ella corren sobre PostgreSQL real, como en CI), que shimea `hashtext` y `pg_advisory_xact_lock` como funciones no-op para ejercitar el código real sin Postgres. Es una **excepción exclusiva de tests**: la aplicación sigue siendo Postgres-only.
-- Los tests de frontend corren en entorno `node` por defecto; los archivos que montan React declaran `// @vitest-environment jsdom`. Cubren el motor de cálculo y el store del cotizador, helpers de fechas y algunos componentes.
+- Los tests de frontend corren en entorno `node` por defecto; los archivos que montan React declaran `// @vitest-environment jsdom`. Cubren el motor de cálculo y el store del cotizador, helpers de fechas y de formato, el contraste de los tokens y algunos componentes.
 - El backend cubre remisiones, folios, totales, fechas, stock, cobranza, auditoría y los GET de dashboard y reportes. Faltan suite E2E del golden path y pruebas dedicadas de CRM y compras.
 
 ## Lectura recomendada (orden)

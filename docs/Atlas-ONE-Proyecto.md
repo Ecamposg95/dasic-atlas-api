@@ -1,7 +1,7 @@
 ---
 title: Atlas ONE — DASIC Industrial (ERP/CRM)
 tags: [proyecto, dasic, atlas-one, erp, crm, fastapi, react, documentacion]
-updated: 2026-11-23
+updated: 2026-12-06
 repo: dasic-atlas-api
 estado: producción (Railway, autodeploy desde main)
 ---
@@ -33,7 +33,7 @@ estado: producción (Railway, autodeploy desde main)
 | **Deploy** | Railway (builder **Railpack**: solo `pip install`, **NO compila la SPA** — el `dist/` commiteado es el frontend de producción); Procfile = `uvicorn`. **`alembic` NO corre en el deploy.** |
 
 > [!tip] Dónde vive el código del front
-> Toda página del sistema vive en `web/src/features/<feature>/` (25 features, 35 páginas). Build a `app/static/dist/` (commiteado a git). Cookie auth se preserva entre Vite dev (`:5173` proxy a `:8000`) y producción.
+> Toda página del sistema vive en `web/src/features/<feature>/` (25 features, 36 páginas). Build a `app/static/dist/` (commiteado a git). Cookie auth se preserva entre Vite dev (`:5173` proxy a `:8000`) y producción.
 
 ---
 
@@ -47,7 +47,7 @@ estado: producción (Railway, autodeploy desde main)
    - `seed_dedicated_superadmin` — superadmin DEDICADO desde env (`SUPERADMIN_EMAIL`/`SUPERADMIN_PASSWORD`).
    - `promote_superadmin_from_env` — promueve `BOOTSTRAP_SUPERADMIN_EMAIL`.
    - `seed_marcas`, `seed_sat_*`, `seed_contactos_principal`, `seed_default_pipeline`.
-3. Routers bajo `/api/*` (25 en `app/routers/` + el router del dominio remisiones). Las rutas `/spa/*` sirven el `index.html` del SPA (`Cache-Control: no-cache`); `_SSR_ROUTES` está **vacía** a propósito.
+3. Routers bajo `/api/*` (24 en `app/routers/` + el router del dominio remisiones; 252 endpoints). Las rutas `/spa/*` sirven el `index.html` del SPA (`Cache-Control: no-cache`); `_SSR_ROUTES` está **vacía** a propósito.
 
 ### Modelos por dominio (`app/models/` — "design by domain", sin archivos todólogos)
 `enums`, `users`, `catalog`, `clients`, `sales`, `purchases`, `finance`, `quote_events`, `inventory`, `fx`, `expenses`, `plantillas`, `sat`, `services`, `fantasmas`, `precios`, `remisiones`, **`unidades`** (UnidadMedida), `reportes_servicio`, `platform`, `crm` (Pipeline/PipelineStage/Deal/**DealActividad**), `recordatorios`, **`instalaciones`** (Planta/ActivoInstalado).
@@ -76,22 +76,28 @@ Los routers viejos (`ventas.py`, `productos.py`, `compras.py`) siguen mezclando 
 - **Primitivas** en `components/ui/`: `button`, `card`, `input`, `select`, `textarea`, `modal`, `tabs`, `badge`, `status-badge`, `data-table`, `pagination`, `list-toolbar`, `toaster`, `sat-combobox`, `CollapsibleCard` + las nuevas **`page-header`, `empty-state`, `skeleton`, `drawer`, `timeline`, `form-field`**.
 - **Componentes de documento compartidos** en `components/document/`: `ProductSearchPanel`, `DocumentCartTable`, `DocumentRow`, `DocumentTotalsBar`, `DocumentSectionDivider` — la base común del cotizador y del editor de remisiones.
 - Chrome en `components/layout/` (Sidebar, Header, Footer, ThemeToggle, Layout).
-- `lib/branding.ts` (marca por tenant), `lib/permissions.ts`, `lib/api.ts`, `lib/status-tones.ts`.
+- `lib/branding.ts` (marca por tenant), `lib/permissions.ts`, `lib/api.ts`, `lib/status-tones.ts`, `lib/formato.ts` (dinero y números), `lib/fechas.ts` (fechas), `lib/chart-theme.ts`.
 - Router en `router.tsx` (code-split lazy + auto-reload ante chunk stale tras deploy + redirects de URLs legacy).
 
 ---
 
-## 3. Design system CIRCUITO (2026-08-04)
+## 3. Design system (tema vigente desde 2026-12-03)
 
-> [!note] Identidad industrial fija
-> Reemplaza el "premium cyan" del 2026-06-04. Acento **esmeralda técnica `#2ee6a8`**; el **sidebar es negro absoluto (`#000000`) en ambos temas** — solo el área de contenido responde a claro/oscuro.
+> [!note] Estructura Atlas Tech, acento DASIC
+> Neutros **Niebla** en tema claro y **Horizon** en oscuro (skill `atlas-tech-brand`), con el **esmeralda de DASIC** como único acento. La consola super-admin (`.atlas-console`) es la única zona en ember. El **sidebar es negro en ambos temas**. Sustituye al design system CIRCUITO del 2026-08-04 (neutros verdosos), del que conserva el acento, el marco fijo y las primitivas.
 
-- **Tokens semánticos HSL** (`web/src/index.css` + `tailwind.config.ts`): `background`, `surface`, `surface-2`, `foreground`, `muted-foreground`, `border`, `border-strong`, `ring`, `primary`, `accent`, `shadow-color`.
-  - **Light:** neutros verdosos (`--background: 150 20% 97%`) + esmeralda profunda (`--primary: 161 90% 30%`).
-  - **Dark:** negro absoluto verdoso (`--background: 155 12% 5%`) + esmeralda brillante (`--primary: 160 79% 54%`).
-- **Marco fijo:** `.app-frame` = `100dvh` con `overflow-hidden`; solo el `<main class="app-canvas">` scrollea. El shell (sidebar/header/footer) nunca se mueve. `.app-canvas` lleva gradientes radiales `background-attachment: fixed`.
-- **Microinteracciones:** `modal-in`, `drawer-in`, animaciones escalonadas del login (`login-fade-up`, `login-blob`, `login-sweep`), todas anuladas bajo `prefers-reduced-motion`.
-- **Sidebar colapsable** (persistido en `localStorage`).
+- **Tokens semánticos** (`web/src/index.css` + `tailwind.config.ts`): `background`, `card`, `surface-2`, `foreground`, `muted-foreground`, `border`, `border-strong`, `ring`, `primary`, `accent`.
+  - **Claro (Niebla):** fondo gris niebla, tinta índigo. **Oscuro (Horizon):** negro `#050505`, blanco cálido.
+  - Texto de acento y enlaces con `text-primary`; `accent-glow` solo para rellenos, bordes y luz.
+- **Tokens de estado:** `success`, `warning`, `danger`, `info` y `apoyo` (segundo color, índigo), con variante `-solid` para relleno pleno. Sin `dark:` — los tokens cambian con el tema. `status-tones.test.ts` calcula el contraste AA de cada token en ambos temas.
+- **Tipografía:** Inter + JetBrains Mono, ligera. Nunca 700; títulos y cifras grandes en `font-light`. Botones en píldora, cards y modales `rounded-2xl`.
+- **Marco fijo:** `.app-frame` = `100dvh` con `overflow-hidden`; solo el `<main class="app-canvas">` scrollea. El lienzo lleva un velo de luz y grano sutil.
+- **Capas:** modales y drawers entran a `useEscapeStack` (Escape cierra solo la capa de arriba); el clic en el fondo cierra solo si empieza y termina en el fondo; en teléfono los modales son hoja inferior. Los diálogos usan `Modal` de `@/components/ui/modal`.
+- **Formato en un solo lugar:** dinero y números en `@/lib/formato` (`fmtMoneda(n, moneda?)` → «USD $1,200.00», signo antes del símbolo, «—» sin dato); fechas en `@/lib/fechas` (`formatFechaDoc` para días de calendario, `formatFechaInstante` y `formatFechaHora` para instantes). Elegir mal entre las dos primeras corre la fecha un día.
+- **Errores de consulta:** toda consulta muestra su error con `QueryError` y reintento; vacío y roto no son lo mismo.
+- **Gráficas:** colores de `@/lib/chart-theme`, nunca hex.
+- **Microinteracciones:** `modal-in`, `drawer-in` y las animaciones del login, anuladas bajo `prefers-reduced-motion`. **Sidebar colapsable** (persistido en `localStorage`).
+- **Firma:** Atlas Tech firma el producto (lockup en login, sidebar y pie; `web/src/components/brand/Atlas.tsx`).
 
 ### Branding por tenant (`web/src/lib/branding.ts`)
 Toda cadena de marca visible (nombre de organización, tagline, producto, versión, `poweredBy`, logo, placeholder de email, headline y bullets del login) sale de un **preset** seleccionado por `VITE_TENANT` (default `dasic`; existe también `atlas`, identidad neutra del producto SaaS). Regla: **nuevo tenant = nuevo preset, nunca un fork**. Helper `documentTitle(page)`.
@@ -101,7 +107,7 @@ Toda cadena de marca visible (nombre de organización, tagline, producto, versi�
 ## 4. Módulos
 
 ### Comercial
-- **Dashboard** — KPIs, sparklines, tendencia (recharts), pipeline donut, alertas, panel de recordatorios.
+- **Dashboard** — KPIs, sparklines, tendencia (recharts), pipeline donut, alertas, panel de recordatorios. La alerta de saldos vencidos cuenta los días desde el último abono (aviso a partir de 60) o, si el cliente nunca ha abonado, desde su cargo abierto más antiguo.
 - **CRM v2** (`/spa/crm`)
   - **Kanban** de deals por etapa con drag-and-drop y update optimista.
   - **Detalle de deal** (`/spa/crm/deals/:id`): datos comerciales (monto, moneda, probabilidad 0-100, cierre estimado, próximo paso, notas), cotización ligada y **actividades**.
@@ -148,7 +154,7 @@ Toda cadena de marca visible (nombre de organización, tagline, producto, versi�
 ## 5. Remisiones v2 (`app/domains/remisiones/`)
 
 > [!success] Primer dominio con la arquitectura por capas y con tests
-> Router legacy retirado. Fue el primer módulo con pruebas; hoy la suite de backend (185 funciones de prueba) cubre además totales, fechas, stock, cobranza, auditoría, dashboard y reportes.
+> Router legacy retirado. Fue el primer módulo con pruebas; hoy la suite de backend (214 funciones de prueba) cubre además totales, fechas, stock, cobranza, auditoría, dashboard y reportes.
 
 **Ciclo de vida** — `EstadoRemision`: `BORRADOR → EMITIDA → RECIBIDA`, con `CANCELADA` como salida. La emisión asigna folio bajo `pg_advisory_xact_lock` y descuenta stock; la cancelación revierte. Patrón obligatorio en toda mutación con estado: **lock → refresh → re-check** (nunca al revés: evita TOCTOU), con 404 explícito si otra transacción borró la fila mientras se esperaba el lock.
 
@@ -221,8 +227,8 @@ cd web && npm install && npm run dev    # Vite :5173 (proxy a :8000)
 cd web && npm run build                 # build a app/static/dist (pre-push)
 
 # Tests
-pytest                                  # backend: 185 funciones de prueba en tests/ (pytest.ini → testpaths=tests)
-cd web && npm run test                  # frontend: 117 bloques it/test en 9 archivos (vitest run)
+pytest                                  # backend: 214 funciones de prueba en tests/ (pytest.ini → testpaths=tests)
+cd web && npm run test                  # frontend: 161 pruebas en 11 archivos (vitest run)
 cd web && npm run test:watch            # modo watch
 
 # Alembic
@@ -261,16 +267,17 @@ alembic heads                           # debe devolver UN solo head
 > La lista priorizada y verificada vive en `docs/current-state/backlog.md`; esto es el resumen.
 > - **Decisiones de producto abiertas** (facturación en parcialidades, "autorizado" de la remisión, importes en la remisión, entre otras) — bloquean las olas 2 y 3 del golden path remisión → factura → pago.
 > - **Golden path, Ola 4:** retirar el editor legacy de remisiones, quitar la carga completa de catálogo del KPI legacy, suite E2E, segunda pasada de auditoría (upload-csv masivo, cambio de contraseña).
-> - **A medias:** estado de error en las 10 páginas que faltan, mitad abierta del bug #7 del cotizador, regla `B904` de ruff.
+> - **A medias:** estado de error en las páginas que aún no usan `QueryError` (cotizador, editor de remisión, detalle de empresa y de deal, catálogos, KPIs y consola), mitad abierta del bug #7 del cotizador, regla `B904` de ruff.
+> - **Prueba manual de diciembre:** nadie ha recorrido en navegador los flujos de guardar (cotización, pago, remisión) tras el cambio de tema y de formato.
 > - **Migrar más módulos al patrón `app/domains/`** (siguientes candidatos: ventas/cotizador, compras, inventario) y sacar lógica de los routers gordos.
 > - **RBAC:** completar la migración de decoradores `allow_*` a `require()` en endpoints viejos.
 > - **Fase 6 Alembic-only:** retirar `create_all()` del lifespan y el shim `_BACKFILL_DDL` (requiere que Railway corra migraciones).
 > - **Superadmin:** impersonación, feature flags, log de mantenimiento.
 > - **Aprobaciones de descuento** por rol; **WhatsApp nivel B** (API oficial).
-> - **Railway:** apuntar staging a la rama `staging` para que sea compuerta previa y no espejo de `main`.
+> - **Railway:** confirmar en el panel que el servicio de staging despliega la rama `staging` (la rama ya está al día con `main`), y poner un monitor externo de disponibilidad.
 
-> [!done] Cerrado recientemente (2026-08 a 2026-10)
-> Remisiones v2 completa (dominio, estados, entregas parciales, unidades, permisos, editor híbrido, remisión→cotización) · CRM v2 (detalle de deal, actividades + timeline automático, métricas, CRUD de etapas, deal→cotización) · Base instalada (plantas + activos) · Design system CIRCUITO · Branding por tenant · Primer harness de tests (pytest + vitest) · Modelo direccional de TC · Fase 1 móvil del cotizador · Golden path olas 0 y 1 (staging, CI con PostgreSQL 16, 15 bugs de la auditoría) · Cierre de seis endpoints sin autenticación · Fechas de orden a `DATE` y hotfix de octubre · Auditoría de mutaciones (`audit_log`) · `docs/development/testing.md` al día · `SECRET_KEY` fija en Railway.
+> [!done] Cerrado recientemente (2026-08 a 2026-12)
+> Remisiones v2 completa (dominio, estados, entregas parciales, unidades, permisos, editor híbrido, remisión→cotización) · CRM v2 (detalle de deal, actividades + timeline automático, métricas, CRUD de etapas, deal→cotización) · Base instalada (plantas + activos) · Design system CIRCUITO · Branding por tenant · Primer harness de tests (pytest + vitest) · Modelo direccional de TC · Fase 1 móvil del cotizador · Golden path olas 0 y 1 (staging, CI con PostgreSQL 16, 15 bugs de la auditoría) · Cierre de seis endpoints sin autenticación · Fechas de orden a `DATE` y hotfix de octubre · Auditoría de mutaciones (`audit_log`) · `docs/development/testing.md` al día · `SECRET_KEY` fija en Railway · **Nov–Dic:** interruptor de acceso a la plataforma · arreglos de la auditoría de noviembre (folios, Auto-OC, cobranza, accesos) · firma de Atlas Tech · tema con estructura Atlas Tech y acento DASIC · formato único de dinero y fechas · estados de error en FX y reportes · modales del cotizador sobre `Modal` · nueva regla de saldos vencidos.
 
 ---
 
@@ -283,7 +290,9 @@ alembic heads                           # debe devolver UN solo head
 | Patrón de dominios (referencia) | `app/domains/remisiones/` |
 | Modelos por dominio | `app/models/*.py` |
 | Matriz de permisos | `app/security/permissions.py` |
-| Tokens / tema CIRCUITO | `web/src/index.css`, `web/tailwind.config.ts` |
+| Tokens / tema | `web/src/index.css`, `web/tailwind.config.ts` |
+| Formato de dinero y fechas | `web/src/lib/formato.ts`, `web/src/lib/fechas.ts` |
+| Recap con cifras del proyecto | `docs/RECAP.md` |
 | Marca por tenant | `web/src/lib/branding.ts` |
 | Chrome / layout | `web/src/components/layout/` |
 | Primitivas UI | `web/src/components/ui/` |
@@ -298,4 +307,4 @@ alembic heads                           # debe devolver UN solo head
 ---
 
 > [!quote] TL;DR
-> SPA React + FastAPI, mono-tenant, cotizador costo+utilidad multimoneda como corazón, remisiones v2 con entregas parciales y arquitectura por dominios, CRM v2 con timeline y métricas, base instalada, cobranza con aging, consola de plataforma dev, design system CIRCUITO (esmeralda + sidebar negro), branding por tenant y primer harness de tests. Deploy continuo a Railway desde `main`.
+> SPA React + FastAPI, mono-tenant, cotizador costo+utilidad multimoneda como corazón, remisiones v2 con entregas parciales y arquitectura por dominios, CRM v2 con timeline y métricas, base instalada, cobranza con aging, consola de plataforma dev, tema con estructura Atlas Tech y acento esmeralda de DASIC (sidebar negro), branding por tenant y dos suites de pruebas con CI. Deploy continuo a Railway desde `main`.

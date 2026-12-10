@@ -181,8 +181,16 @@ Usa siempre los tokens definidos en `web/src/index.css` + `tailwind.config.ts`:
 
 Los tokens son HSL con canal separado, así que aceptan alpha
 (`bg-surface-2/60`). Un color crudo `slate-*` sin par `dark:` rompe el tema
-claro/oscuro. Quedan ~14 de 158 archivos `.tsx` con `slate-*` (islas heredadas
-del cotizador y superadmin): son deuda, no ejemplo a seguir.
+claro/oscuro. Desde el cambio de tema del 2026-12-03 no queda ningún `slate-*`
+en `web/src`: no lo reintroduzcas.
+
+Para estados usa los tokens de estado, sin `dark:`: texto `text-success`,
+`text-warning`, `text-danger`, `text-info`; tinte `bg-danger/10`; borde
+`border-danger/30`; relleno pleno con texto blanco `bg-danger-solid text-white`.
+El segundo color (fantasmas, series de apoyo) es `apoyo`. El texto de acento y
+los enlaces van en `text-primary`, nunca en `text-accent-glow`, que solo sirve
+para rellenos, bordes y luz. Tipografía ligera: nunca peso 700; títulos y cifras
+grandes en `font-light`. Gráficas con los colores de `@/lib/chart-theme`.
 
 Excepción consciente: el sidebar usa CSS vars propias (`--sidebar-*`) y es negro
 absoluto en ambos temas por decisión de identidad.
@@ -215,6 +223,31 @@ absoluto en ambos temas por decisión de identidad.
 
 - Estados vacíos con `EmptyState`, cargas con `Skeleton`, avisos con el toaster
   (`@/lib/toast`), confirmaciones con `@/lib/confirm`.
+- **Toda consulta muestra su error con `QueryError`** y su botón de reintento
+  (`asRow colSpan={n}` cuando va dentro de un `<tbody>`). Vacío y roto no son lo
+  mismo: una consulta caída no debe verse como «sin datos».
+- **Los diálogos usan `Modal` de `@/components/ui/modal`**, no overlays
+  `fixed inset-0` hechos a mano. `Modal` ya entra a `useEscapeStack` (Escape
+  cierra solo la capa de arriba), cierra con clic en el fondo solo si el clic
+  empieza y termina ahí, y en teléfono se vuelve hoja inferior. Un overlay
+  propio justificado debe llamar a `useEscapeStack` él mismo.
+
+### 2.5b Formato de dinero, números y fechas
+
+No escribas `toLocaleString`, `Intl.NumberFormat` ni un `fmtMoney` local en una
+pantalla. Hay un solo lugar para cada cosa:
+
+| Dato | Helper | Salida |
+|---|---|---|
+| Dinero | `fmtMoneda(n, moneda?)` de `@/lib/formato` | «$1,200.00», «USD $1,200.00», «MXN -$189.38», «—» sin dato |
+| Número, cantidad, entero, porcentaje | `fmtNumero`, `fmtCantidad`, `fmtEntero`, `fmtPorcentaje` | «1,234.50», «2.5», «12,480», «42.5%» |
+| Dinero abreviado (ejes, tarjetas) | `fmtMonedaCompacta` | «$1.2M», «$340k» |
+| Día de calendario (columna `DATE`: `fecha_creacion`, vencimientos, `ultima_compra`) | `formatFechaDoc` de `@/lib/fechas` | 03 dic 2026 |
+| Día de un instante (`timestamptz`: `creado_en`) | `formatFechaInstante` | 03 dic 2026 |
+| Instante con hora | `formatFechaHora` | 3 dic 2026, 2:05 p.m. |
+
+Elegir mal entre `formatFechaDoc` y `formatFechaInstante` corre la fecha un día
+en la zona horaria de México.
 
 ### 2.6 Datos de servidor: TanStack Query
 
